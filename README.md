@@ -1,6 +1,6 @@
 # Laplacian permanent frustration and extremal clique partitions of weighted graphs
 
-**Tom Maciejewski** · Preprint, 2026 · [Read the paper (PDF)](paper.pdf)
+**Tom Maciejewski** · Preprint, 2026 · [Read the paper (PDF)](paper.pdf) · [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25205728.svg)](https://doi.org/10.5281/zenodo.25205728)
 
 ## Abstract
 
@@ -40,7 +40,7 @@ python3 anc/verify_laplacian_frustration.py
   title  = {Laplacian permanent frustration and extremal clique partitions of weighted graphs},
   year   = {2026},
   note   = {Preprint},
-  url    = {https://github.com/tommac/laplacian-permanent-frustration},
+  doi    = {10.5281/zenodo.25205728},
 }
 ```
 

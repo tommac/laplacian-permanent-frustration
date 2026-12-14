@@ -8,6 +8,7 @@ authors:
   - family-names: "Maciejewski"
     given-names: "Tom"
     orcid: "https://orcid.org/0009-0004-5702-5302"
+doi: "10.5281/zenodo.25205728"
 keywords:
   - "matrix permanent"
   - "combinatorial Laplacian"
@@ -28,4 +29,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0004-5702-5302"
   year: 2026
   notes: "Preprint"
-  url: "https://github.com/tommac/laplacian-permanent-frustration"
+  doi: "10.5281/zenodo.25205728"
