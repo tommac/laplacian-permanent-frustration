@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Laplacian permanent frustration and extremal clique partitions of weighted graphs"
+version: "1.0.0"
+repository-code: "https://github.com/tommac/laplacian-permanent-frustration"
+license: CC-BY-4.0
+authors:
+  - family-names: "Maciejewski"
+    given-names: "Tom"
+    orcid: "https://orcid.org/0009-0004-5702-5302"
+keywords:
+  - "matrix permanent"
+  - "combinatorial Laplacian"
+  - "signless Laplacian"
+  - "Laplacian permanent frustration conjecture"
+  - "reversible Markov chains"
+  - "Hilbert non-SOS polynomials"
+  - "Artin sum of squares"
+  - "clique partitions"
+  - "Lean 4"
+  - "formal verification"
+preferred-citation:
+  type: generic
+  title: "Laplacian permanent frustration and extremal clique partitions of weighted graphs"
+  authors:
+    - family-names: "Maciejewski"
+      given-names: "Tom"
+      orcid: "https://orcid.org/0009-0004-5702-5302"
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/tommac/laplacian-permanent-frustration"

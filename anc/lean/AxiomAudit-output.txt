@@ -1,0 +1,30 @@
+'LaplacianFrustration.LaplacianPermanentFrustrationConjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LaplacianFrustration.unit_clique_permanents_n2_to_n6' does not depend on any axioms
+'LaplacianFrustration.conjecture_n2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.directed_c3_collapse' does not depend on any axioms
+'LaplacianFrustration.gap3_sos_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.conjecture_n3_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.conjecture_n3_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.unicyclic_triangle_matching_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.unicyclic_pentagon_matching_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.gap4_eq_two_P4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.P4_edge_symmetries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.P4_shift_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.Q2_nonneg_and_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.Q3_artin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.Q3_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.Q4_artin_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.Q4_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.Q4_pos_when_min_zero_and_pos_deg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.conjecture_n4_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.conjecture_n4_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.hilbert_dual_nonneg_on_all_parity_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LaplacianFrustration.hilbert_dual_strictly_neg_on_P4' does not depend on any axioms
+'LaplacianFrustration.clique_splitting_strict_inequalities' does not depend on any axioms
+'LaplacianFrustration.frustrationFloor_cube_ge_three_quarters_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

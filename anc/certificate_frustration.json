@@ -1,0 +1,286 @@
+{
+  "cliques_n2_to_12": [
+    {
+      "floor_den": 1,
+      "floor_float": 1.0,
+      "floor_num": 1,
+      "n": 2,
+      "per_L": 2,
+      "per_Q": 2,
+      "phi_den": 1,
+      "phi_float": 1.0,
+      "phi_num": 1
+    },
+    {
+      "floor_den": 4,
+      "floor_float": 0.75,
+      "floor_num": 3,
+      "n": 3,
+      "per_L": 12,
+      "per_Q": 16,
+      "phi_den": 4,
+      "phi_float": 0.75,
+      "phi_num": 3
+    },
+    {
+      "floor_den": 7,
+      "floor_float": 0.7142857143,
+      "floor_num": 5,
+      "n": 4,
+      "per_L": 120,
+      "per_Q": 168,
+      "phi_den": 7,
+      "phi_float": 0.7142857143,
+      "phi_num": 5
+    },
+    {
+      "floor_den": 276,
+      "floor_float": 0.6702898551,
+      "floor_num": 185,
+      "n": 5,
+      "per_L": 1480,
+      "per_Q": 2208,
+      "phi_den": 276,
+      "phi_float": 0.6702898551,
+      "phi_num": 185
+    },
+    {
+      "floor_den": 16,
+      "floor_float": 0.5625,
+      "floor_num": 9,
+      "n": 6,
+      "per_L": 22320,
+      "per_Q": 34960,
+      "phi_den": 437,
+      "phi_float": 0.6384439359,
+      "phi_num": 279
+    },
+    {
+      "floor_den": 28,
+      "floor_float": 0.5357142857,
+      "floor_num": 15,
+      "n": 7,
+      "per_L": 396564,
+      "per_Q": 648240,
+      "phi_den": 54020,
+      "phi_float": 0.6117549056,
+      "phi_num": 33047
+    },
+    {
+      "floor_den": 368,
+      "floor_float": 0.5027173913,
+      "floor_num": 185,
+      "n": 8,
+      "per_L": 8118656,
+      "per_Q": 13781376,
+      "phi_den": 15381,
+      "phi_float": 0.5891034393,
+      "phi_num": 9061
+    },
+    {
+      "floor_den": 64,
+      "floor_float": 0.421875,
+      "floor_num": 27,
+      "n": 9,
+      "per_L": 188185680,
+      "per_Q": 330492736,
+      "phi_den": 20655796,
+      "phi_float": 0.5694094287,
+      "phi_num": 11761605
+    },
+    {
+      "floor_den": 112,
+      "floor_float": 0.4017857143,
+      "floor_num": 45,
+      "n": 10,
+      "per_L": 4871980800,
+      "per_Q": 8825681664,
+      "phi_den": 3830591,
+      "phi_float": 0.5520231734,
+      "phi_num": 2114575
+    },
+    {
+      "floor_den": 1472,
+      "floor_float": 0.3770380435,
+      "floor_num": 555,
+      "n": 11,
+      "per_L": 139342178140,
+      "per_Q": 259732403280,
+      "phi_den": 12986620164,
+      "phi_float": 0.5364836131,
+      "phi_num": 6967108907
+    },
+    {
+      "floor_den": 256,
+      "floor_float": 0.31640625,
+      "floor_num": 81,
+      "n": 12,
+      "per_L": 4363291266048,
+      "per_Q": 8351484697600,
+      "phi_den": 741431525,
+      "phi_float": 0.5224569551,
+      "phi_num": 387366057
+    }
+  ],
+  "conjecture": "Laplacian permanent frustration conjecture (Conjecture 1.1)",
+  "lean_files_hygiene_checked": 3,
+  "orbit_certified_census_n2_to_7": [
+    {
+      "bipartite_no_isolate_classes": 1,
+      "min_phi_den": 1,
+      "min_phi_num": 1,
+      "n": 2,
+      "no_isolate_classes": 1,
+      "no_isolate_labeled_graphs": 1,
+      "second_phi_den": null,
+      "second_phi_num": null,
+      "total_isomorphism_classes": 2,
+      "total_labeled_graphs": 2,
+      "unique_minimizer_degrees": [
+        1,
+        1
+      ]
+    },
+    {
+      "bipartite_no_isolate_classes": 1,
+      "min_phi_den": 4,
+      "min_phi_num": 3,
+      "n": 3,
+      "no_isolate_classes": 2,
+      "no_isolate_labeled_graphs": 4,
+      "second_phi_den": 1,
+      "second_phi_num": 1,
+      "total_isomorphism_classes": 4,
+      "total_labeled_graphs": 8,
+      "unique_minimizer_degrees": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "bipartite_no_isolate_classes": 4,
+      "min_phi_den": 7,
+      "min_phi_num": 5,
+      "n": 4,
+      "no_isolate_classes": 7,
+      "no_isolate_labeled_graphs": 41,
+      "second_phi_den": 19,
+      "second_phi_num": 15,
+      "total_isomorphism_classes": 11,
+      "total_labeled_graphs": 64,
+      "unique_minimizer_degrees": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "bipartite_no_isolate_classes": 6,
+      "min_phi_den": 276,
+      "min_phi_num": 185,
+      "n": 5,
+      "no_isolate_classes": 23,
+      "no_isolate_labeled_graphs": 768,
+      "second_phi_den": 105,
+      "second_phi_num": 74,
+      "total_isomorphism_classes": 34,
+      "total_labeled_graphs": 1024,
+      "unique_minimizer_degrees": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "bipartite_no_isolate_classes": 22,
+      "min_phi_den": 16,
+      "min_phi_num": 9,
+      "n": 6,
+      "no_isolate_classes": 122,
+      "no_isolate_labeled_graphs": 27449,
+      "second_phi_den": 437,
+      "second_phi_num": 279,
+      "total_isomorphism_classes": 156,
+      "total_labeled_graphs": 32768,
+      "unique_minimizer_degrees": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "bipartite_no_isolate_classes": 53,
+      "min_phi_den": 28,
+      "min_phi_num": 15,
+      "n": 7,
+      "no_isolate_classes": 888,
+      "no_isolate_labeled_graphs": 1887284,
+      "second_phi_den": 76,
+      "second_phi_num": 45,
+      "total_isomorphism_classes": 1044,
+      "total_labeled_graphs": 2097152,
+      "unique_minimizer_degrees": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "special_witnesses": {
+    "bridged_4_triangles_n12": {
+      "floor_12": "81/256",
+      "k12_phi_float": 0.5224569551,
+      "per_L": 212890,
+      "per_Q": 412778,
+      "phi_den": 206389,
+      "phi_float": 0.5157493859,
+      "phi_num": 106445
+    },
+    "directed_c3": {
+      "per_I_minus_C3": 0,
+      "per_I_plus_C3": 2
+    },
+    "odd_cycles": {
+      "C_3": "3/4",
+      "C_5": "20/21",
+      "C_7": "119/120"
+    },
+    "srg_16_6_2_2": {
+      "rook_4x4": {
+        "per_L": 7585657577472,
+        "per_Q": 12626380603392,
+        "phi_den": 513768742,
+        "phi_float": 0.600778466589,
+        "phi_num": 308661197
+      },
+      "shrikhande": {
+        "per_L": 7582872207360,
+        "per_Q": 12622306615296,
+        "phi_den": 513602971,
+        "phi_float": 0.600751703985,
+        "phi_num": 308547860
+      },
+      "triangles_each": 32
+    }
+  },
+  "symbolic_z_polynomial_checks": {
+    "b0_squares": 4,
+    "diff3_squares": 17,
+    "diff4_squares": 8,
+    "hilbert_dual_value_on_p4": -24,
+    "n3_sos_terms": 7,
+    "p4_monomial_count": 66,
+    "q2_squares": 6
+  }
+}
