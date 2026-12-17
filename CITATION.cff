@@ -1,32 +1,41 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite the paper."
+message: "If you use this work, please cite the certXiv article."
 title: "Laplacian permanent frustration and extremal clique partitions of weighted graphs"
-version: "1.0.0"
+version: "1.1.0"
+url: "https://certxiv.org/abs/certxiv:2612.00104"
 repository-code: "https://github.com/tommac/laplacian-permanent-frustration"
 license: CC-BY-4.0
 authors:
   - family-names: "Maciejewski"
     given-names: "Tom"
     orcid: "https://orcid.org/0009-0004-5702-5302"
-doi: "10.5281/zenodo.25205728"
 keywords:
   - "matrix permanent"
   - "combinatorial Laplacian"
   - "signless Laplacian"
   - "Laplacian permanent frustration conjecture"
+  - "cactus graphs"
   - "reversible Markov chains"
   - "Hilbert non-SOS polynomials"
   - "Artin sum of squares"
   - "clique partitions"
   - "Lean 4"
-  - "formal verification"
 preferred-citation:
-  type: generic
+  type: article
   title: "Laplacian permanent frustration and extremal clique partitions of weighted graphs"
+  journal: "certXiv: Journal of Certified and Reproducible Science"
+  volume: 1
+  issue: 12
+  year: 2026
+  url: "https://certxiv.org/abs/certxiv:2612.00104"
   authors:
     - family-names: "Maciejewski"
       given-names: "Tom"
       orcid: "https://orcid.org/0009-0004-5702-5302"
-  year: 2026
-  notes: "Preprint"
-  doi: "10.5281/zenodo.25205728"
+  identifiers:
+    - type: url
+      value: "https://certxiv.org/abs/certxiv:2612.00104"
+      description: "Primary certXiv article page"
+    - type: doi
+      value: "10.5281/zenodo.25205728"
+      description: "Secondary v1.0.0 Zenodo archive"

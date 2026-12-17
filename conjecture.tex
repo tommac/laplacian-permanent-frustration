@@ -1,0 +1,202 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{
+  pdftitle={Open Challenge: Laplacian Permanent Frustration and Extremal Clique Partitions of Weighted Graphs},
+  pdfauthor={Tom Maciejewski}
+}
+
+\emergencystretch=2.0em
+\raggedbottom
+
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{proposition}[conjecture]{Proposition}
+\newtheorem{question}[conjecture]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[conjecture]{Remark}
+
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareRobustCommand{\code}[1]{{\ttfamily\let\codeus\_\def\_{\codeus\allowbreak}#1}}
+
+\title[Conjecture: Laplacian permanent frustration of weighted graphs]{Open Challenge: Laplacian permanent frustration and\\extremal clique partitions of weighted graphs}
+\author{Tom Maciejewski}
+\address{Independent researcher, New Jersey, USA}
+\email{tommaciejewski4@gmail.com}
+\date{14 December 2026}
+\subjclass[2020]{05C50, 15A15, 14P99, 60J10}
+\keywords{matrix permanent, combinatorial Laplacian, signless Laplacian, Laplacian permanent frustration conjecture, Hilbert seventeenth problem, clique partitions, Lean 4}
+
+\begin{document}
+
+\begin{abstract}
+For an undirected weighted graph $G = (V, W)$ of order $n \ge 2$ with symmetric zero-diagonal matrix $W \in \mathbb{R}_{\ge 0}^{n \times n}$ and strictly positive vertex degrees $D = \diag(d_1, \dots, d_n)$, $\det(D - W) = 0$ whereas $0 < \per(D - W) \le \per(D + W)$, with equality if and only if $G$ is bipartite. Conjecture~1.1 (the Laplacian permanent frustration conjecture) asserts that the scale-invariant frustration ratio $\Phi(G) := \per(D - W)/\per(D + W) = \per(I_n - P)/\per(I_n + P)$ ($P = D^{-1}W$) satisfies $\Phi(G) \ge f(n) \ge (3/4)^{n/3}$ for every $n \ge 2$, where $f(2) = 1$ and, for $n = 3q + r \ge 3$ ($q \ge 1$, $r \in \{0, 1, 2\}$), $f(3q) = (3/4)^q$, $f(3q + 1) = \frac{5}{7}(3/4)^{q-1}$, and $f(3q + 2) = \frac{185}{276}(3/4)^{q-1}$, attained for $n \ge 3$ uniquely by vertex-disjoint equilaterally weighted cliques from $\{K_3, K_4, K_5\}$. Here we: (i) prove that $f(n)$ is the unique minimum of $\Phi$ across all clique partitions of every order $n \ge 2$ and prove $\#\mathrm{P}$-hardness of $\per(D \mp A)$ on simple graphs via bipartite leaf-padding interpolation; (ii) prove via bridge cofactors on $K_4$-hub stars $T_q^{(4), r}$ that $K_n$ fails to minimize $\Phi$ among connected simple graphs for every $n \ge 8$ (starting at $\Phi(K_4 \text{---} K_4) = \frac{3109}{5485} < \Phi(K_8)$) with $\beta_{\mathrm{conn}} \le (77/103)^{1/4}$, while $\Phi \equiv 3/4$ on blade-weighted friendship windmills; (iii) audit the formal, analytical, and computational scope of the \code{TCB-2} baseline~\cite{certxiv_2612_00104}; and (iv) specify reproducible optimization and census protocols, exact algebraic controls, and claim-specific resolution criteria.
+\end{abstract}
+
+\maketitle
+
+\section{Formulation, Clique-Partition Uniqueness, and Complexity}\label{sec:statement}
+
+Let $G = (V, W)$ be an \emph{admissible weighted graph} on $n \ge 2$ vertices $V = \{1, \dots, n\}$: a symmetric matrix $W = (w_{ij})_{i,j=1}^n \in \mathbb{R}_{\ge 0}^{n \times n}$ with zero diagonal ($w_{ii} = 0$) and strictly positive vertex degrees $d_i := \sum_{j=1}^n w_{ij} > 0$ for all $i \in V$. Write $D := \diag(d_1, \dots, d_n)$, and follow standard terminology for the combinatorial Laplacian $L(G) := D - W$~\cite{Merris1994}, signless Laplacian $Q(G) := D + W$~\cite{CRS2007}, and reversible random-walk transition matrix $P := D^{-1}W$. Replacing $\det(L(G)) = 0$ by the matrix permanent $\per(M) := \sum_{\sigma \in S_n} \prod_{i=1}^n M_{i,\sigma(i)}$ yields positive invariants $0 < \per(D - W) \le \per(D + W)$~\cite{certxiv_2612_00104}. Exact permanent evaluation is $\#\mathrm{P}$-complete for general $\{0,1\}$-matrices~\cite{Valiant1979} (and remains $\#\mathrm{P}$-hard on $(L(G), Q(G))$ for simple graphs by Remark~\ref{rem:sharpP} below), whereas nonnegative matrices such as $Q(G)$ admit a fully polynomial randomized approximation scheme under standard finite binary encoding~\cite{JSV2004}. Brualdi and Goldwasser~\cite{BrualdiGoldwasser1984} studied Laplacian permanents of unweighted trees and bipartite graphs (establishing star-versus-path bounds on unweighted trees), and Faria~\cite{Faria1985} studied permanental roots and graph star degree. Unlike van der Waerden's permanent problem on nonnegative doubly stochastic matrices solved independently by Egorychev~\cite{Egorychev1981} and Falikman~\cite{Falikman1981}, the negative off-diagonal entries of $D - W$ induce odd-cycle sign cancellation against positive fixed points and even cycles.
+
+Factoring $\prod_{i=1}^n d_i > 0$ from every row defines the scale-invariant \emph{Laplacian permanent frustration ratio}
+\begin{equation}\label{eq:phi}
+  \Phi(G) := \frac{\per(D - W)}{\per(D + W)} = \frac{\per(I_n - P)}{\per(I_n + P)} \in (0, 1],
+\end{equation}
+which satisfies $\Phi(G_1 \sqcup G_2) = \Phi(G_1)\Phi(G_2)$ under vertex-disjoint union and $\Phi(G) = 1$ if and only if the support graph of $W$ is bipartite~\cite[Theorem~1]{certxiv_2612_00104}. On unit complete graphs $K_m$, exact evaluation gives $\Phi(K_2) = \frac{2}{2} = 1$, $\Phi(K_3) = \frac{12}{16} = \frac{3}{4}$, $\Phi(K_4) = \frac{120}{168} = \frac{5}{7}$, $\Phi(K_5) = \frac{1480}{2208} = \frac{185}{276}$, and $\Phi(K_6) = \frac{22320}{34960} = \frac{279}{437} \approx 0.63844 > \frac{9}{16} = \Phi(2K_3)$. Define $f : \{2, 3, \dots\} \to \mathbb{Q}_{>0}$ by $f(2) := 1$ and, for $n = 3q + r \ge 3$ with $q \ge 1$ and $r \in \{0, 1, 2\}$,
+\begin{equation}\label{eq:fn}
+  f(n) := \begin{cases}
+    (3/4)^q, & n = 3q,\\[2pt]
+    \frac{5}{7}(3/4)^{q-1}, & n = 3q + 1,\\[3pt]
+    \frac{185}{276}(3/4)^{q-1}, & n = 3q + 2.
+  \end{cases}
+\end{equation}
+Because $(5/7)^3 = \frac{125}{343} > \frac{81}{256} = (3/4)^4$ ($125 \cdot 256 = 32{,}000 > 27{,}783 = 81 \cdot 343$) and $(185/276)^3 > (3/4)^5$ ($185^3 \cdot 4^5 = 6{,}483{,}584{,}000 > 5{,}108{,}971{,}968 = 276^3 \cdot 3^5$), one has $f(n) \ge (3/4)^{n/3}$ for all $n \ge 2$, with equality if and only if $3 \mid n$~\cite[Theorem~1(3)]{certxiv_2612_00104}.
+
+\begin{conjecture}[Laplacian permanent frustration conjecture~{\cite[Conjecture~1.1]{certxiv_2612_00104}}]\label{conj:main}
+Every admissible weighted graph $G = (V, W)$ of order $n \ge 2$ satisfies
+\begin{equation}\label{eq:main}
+  \per(D - W) \ge f(n)\,\per(D + W),
+\end{equation}
+and hence $\Phi(G) \ge f(n) \ge (3/4)^{n/3}$, where $(3/4)^{1/3} \approx 0.9085603$. For $n = 2$, equality holds for every positive-weight edge $c K_2$ ($c > 0$). For $n = 3q + r \ge 3$ ($q \ge 1$, $r \in \{0, 1, 2\}$), equality holds in~\eqref{eq:main} if and only if $(V, W)$ is a vertex-disjoint union of equilaterally weighted complete graphs of component orders $(3, \dots, 3)$ when $r = 0$, $(3, \dots, 3, 4)$ when $r = 1$, and $(3, \dots, 3, 5)$ when $r = 2$, where each component $K_m$ has uniform positive edge weight $c_j > 0$ (which may vary independently across components).
+\end{conjecture}
+
+In analogy with Moon and Moser's period-$3$ decomposition into $\{2, 3, 4\}$ for maximal clique counts~\cite{MoonMoser1965} (shifted up by one vertex because $\Phi(K_2) = 1$), we prove unconditionally that $f(n)$ is the unique minimum of $\Phi$ across all clique partitions of every order $n \ge 2$:
+
+\begin{proposition}[All-order uniqueness of extremal clique partitions]\label{prop:cliques}
+For every $n \ge 2$ and every integer partition $n = \sum_{j=1}^s m_j$ with $m_j \ge 2$, $\prod_{j=1}^s \Phi(K_{m_j}) \ge f(n)$, with equality for $n \ge 3$ if and only if $(m_1, \dots, m_s)$ is a permutation of the $\{3, 4, 5\}$-partition defining~\eqref{eq:fn}.
+\end{proposition}
+
+\begin{proof}
+We first prove $\Phi(K_m) > f(m)$ for every $m \ge 6$. Using~\cite[Theorem~4(1)]{certxiv_2612_00104}, $\per(L(K_m)) = m!(-1)^m \sum_{k=0}^m (-m)^k / k!$ and $\per(Q(K_m)) = m! \sum_{k=0}^m (m - 2)^k / k!$. Exact rational evaluation for $6 \le m \le 12$ yields $\Phi(K_6) = \frac{279}{437} > \frac{9}{16} = f(6)$, $\Phi(K_7) = \frac{33047}{54020} > \frac{15}{28} = f(7)$, $\Phi(K_8) = \frac{9061}{15381} > \frac{185}{368} = f(8)$, $\Phi(K_9) = \frac{11761605}{20655796} > \frac{27}{64} = f(9)$, $\Phi(K_{10}) = \frac{2114575}{3830591} > \frac{45}{112} = f(10)$, $\Phi(K_{11}) = \frac{6967108907}{12986620164} > \frac{555}{1472} = f(11)$, and $\Phi(K_{12}) = \frac{387366057}{741431525} > \frac{81}{256} = f(12)$. For $m \ge 13$, Taylor's integral remainder for $e^{-m}$ gives $(-1)^m \sum_{k=0}^m (-m)^k / k! = \frac{m^{m+1}}{m!} \int_0^1 (1 - u)^m e^{-mu}\,\mathrm{d}u + (-1)^m e^{-m}$. Since $e^{-u} \ge 1 - u$ on $[0, 1]$, the integral is at least $\int_0^1 (1 - u)^{2m}\,\mathrm{d}u = \frac{1}{2m+1}$, whereas $\sum_{k=0}^m (m - 2)^k / k! < e^{m-2}$ and Robbins' Stirling bound $m! < \sqrt{2\pi m}\, m^m e^{-m + 1/(12m)}$ yield, for all $m \ge 13$,
+\begin{equation}\label{eq:bm}
+  \Phi(K_m) > \frac{e^2 m}{(2m + 1)\sqrt{2\pi m}\, e^{1/(12m)}} - e^{2 - 2m} > \frac{7}{5\sqrt{m}} > \left(\frac{3}{4}\right)^{(m-3)/3} \ge f(m),
+\end{equation}
+since at $m = 13$ one has $\frac{e^2 \cdot 13}{27\sqrt{26\pi}\, e^{1/156}} - e^{-24} > 0.3911 > \frac{7}{5\sqrt{13}} > 0.3882 > 0.3833 > (3/4)^{10/3}$, $\frac{m}{2m+1}e^{-1/(12m)}$ increases in $m$, and $\sqrt{m}(3/4)^{(m-3)/3}$ decreases strictly for $m \ge 6$ ($\frac{\mathrm{d}}{\mathrm{d}m}[\frac{1}{2}\ln m + \frac{m-3}{3}\ln(3/4)] = \frac{1}{2m} - \frac{1}{3}\ln(4/3) < \frac{1}{12} - 0.0958 < 0$). Replacing any part $m_j \ge 6$ by its $\{3, 4, 5\}$-partition therefore strictly reduces the product. Among parts in $\{2, 3, 4, 5\}$ for $n \ge 3$, strict exchanges eliminate every $2$ ($2+2$: $1 > \frac{5}{7}$; $2+3$: $\frac{3}{4} > \frac{185}{276}$; $2+4$: $\frac{5}{7} > \frac{9}{16}$; $2+5$: $\frac{185}{276} > \frac{15}{28}$), repeated $4$'s ($4+4$: $\frac{25}{49} > \frac{185}{368}$), repeated $5$'s ($5+5$: $\frac{34225}{76176} > \frac{45}{112}$), and mixed $4+5$ ($\frac{925}{1932} > \frac{27}{64}$), leaving uniquely the partition of~\eqref{eq:fn}.
+\end{proof}
+
+\begin{remark}[$\#\mathrm{P}$-hardness reduction to simple-graph Laplacians]\label{rem:sharpP}
+Let $B \in \{0, 1\}^{r \times r}$. If $B$ has a zero row or column, $\per(B) = 0$ immediately; otherwise, every vertex of the $2r$-vertex bipartite double cover $H_0$ with adjacency $A = \left(\begin{smallmatrix}0 & B\\ B^T & 0\end{smallmatrix}\right)$ has degree $d_i \in \{1, \dots, r\}$. For each integer $t \in \{0, 1, \dots, 2r\}$, construct the simple bipartite graph $H_t$ (at most $2r + 4r^3$ vertices) by attaching $t d_i$ pendant leaves to each original vertex $i$, raising its degree to $(1 + t)d_i$. Because every leaf has degree~$1$, any nonzero permutation term in $L(H_t)$ or $Q(H_t)$ either fixes all $t d_i$ leaves at $i$ (weight $+1$) or pairs $i$ with one of its $t d_i$ leaves in a $2$-cycle of weight $(\mp 1)^2 = +1$, shifting the effective diagonal entry at $i$ to $(1 + t)d_i + t d_i = (1 + 2t)d_i$. Hence $\per(L(H_t)) = \per(Q(H_t)) = \per((1 + 2t)D + A)$, a degree-$2r$ polynomial in $t$ whose evaluation at $t = -1/2$ via Lagrange interpolation across $t = 0, \dots, 2r$ equals $\per(A) = \per(B)^2$ (fixing $\per(B) \ge 0$), reducing $\#\mathrm{P}$-complete $\{0,1\}$-permanents~\cite{Valiant1979} in polynomial time to $\per(L(G))$ and $\per(Q(G))$.
+\end{remark}
+
+\section{Baseline Audit and Connected Simple-Graph Phase Transition}\label{sec:results}
+
+The verified baseline article~\cite{certxiv_2612_00104} (\code{certxiv:2612.00104v1}, \code{TCB-2}; repository \href{https://github.com/tommac/laplacian-permanent-frustration}{github.com/\allowbreak tommac/\allowbreak laplacian-\allowbreak permanent-\allowbreak frustration} at commit \code{59419b67}; archive \href{https://doi.org/10.5281/zenodo.25205728}{doi:\allowbreak 10.5281/\allowbreak zenodo.\allowbreak 25205728}) establishes five foundational theorems, whose exact formal versus analytical and computational boundaries are audited in Table~\ref{tab:baseline}:
+\begin{enumerate}
+\item \emph{Cycle-cover expectation, Bargmann--Fock positivity, and reversibility~\cite[Theorem~1]{certxiv_2612_00104}:} Writing $D \mp W = B_\mp^T B_\mp$ via weighted incidence matrices yields $\per(D \mp W) = \mathbb{E}_{Z \sim \mathcal{CN}(0, I_{|E|})}[\prod_{i=1}^n |\ell_i^\mp(Z)|^2] > 0$, proving $\Phi(G) \in (0, 1]$ with $\Phi(G) = 1 \iff G$ is bipartite, whereas the non-reversible directed $3$-cycle $C_3^{\mathrm{dir}}$ satisfies $\per(I_3 - C_3^{\mathrm{dir}}) = 0$.
+\item \emph{Weighted $n = 3$, connected unicyclic graphs, and pseudoforests~\cite[Theorem~2]{certxiv_2612_00104}:} With $a = w_{12}, b = w_{13}, c = w_{23} \ge 0$, the homogeneous cubic gap satisfies
+\begin{equation}\label{eq:tri}
+  4\per(D - W) - 3\per(D + W) = 2\bigl(c(a - b)^2 + b(a - c)^2 + a(b - c)^2\bigr) \ge 0,
+\end{equation}
+vanishing under $d_i > 0$ iff $a = b = c > 0$. Every \emph{connected} admissible weighted unicyclic graph with odd cycle length $k \ge 3$ satisfies $\Phi(G) \ge 3/4$ (strictly $> 3/4$ for $n \ge 4$), and $\Phi(G) \ge 20/21 = \Phi(C_5)$ when $k \ge 5$, proving Conjecture~\ref{conj:main} across all weighted pseudoforests of every order $n \ge 2$.
+\item \emph{Weighted $n = 4$ Artin SOS proof and restricted-support non-SOS octic~\cite[Theorem~3]{certxiv_2612_00104}:} On $n = 4$ ($6$ edge weights), $7\per(D - W) - 5\per(D + W) = 2 P_4(W) \ge 0$ on $\mathbb{R}_{\ge 0}^6$ (vanishing under $d_i > 0$ iff $G = c K_4$), proved via $S_4$ minimum-edge shifting and Artin rational-denominator binomial-SOS multipliers. While general background on positive semidefinite non-SOS forms and Artin's rational-square theorem is classical~\cite{ChoiLam1977,Reznick2000}, \cite[Theorem~3(2)]{certxiv_2612_00104} proves specifically that the degree-$8$ form $H_4(u_1, \dots, u_6) := P_4(u_1^2, \dots, u_6^2)$ is not a polynomial sum of squares: in any hypothetical decomposition $H_4 = \sum_r h_r^2$, $\deg_{u_i}(H_4) = 4$ forces $\deg_{u_i}(h_r) \le 2$, sign-flip averaging splits $h_r$ orthogonally into $\mathbb{F}_2^6$ parity blocks, and zero diagonal coefficients eliminate all $12$ adjacent-squared pairs in parity~$\emptyset$ and all $12$ triangle terms in adjacent $2$-edge blocks, confining every $h_r$ to a reduced quartic subspace $\mathcal{V}_4$. The $S_4$-invariant functional $\Lambda_4$ with weights $(4, 9, 8, 4, 4, 6)$ on the six surviving even-exponent orbits (and $0$ elsewhere) is a sum of squares on $h^2$ for every $h \in \mathcal{V}_4$ (not on unrestricted quartics outside $\mathcal{V}_4$), yet gives $\Lambda_4(H_4) = -24 < 0$.
+\item \emph{Cospectral separation and $2 \le n \le 7$ exact census~\cite[Theorems~4--5]{certxiv_2612_00104}:} On $\operatorname{SRG}(16, 6, 2, 2)$~\cite{Shrikhande1959}, $\Phi(K_4 \square K_4) = \frac{308{,}661{,}197}{513{,}768{,}742} \ne \frac{308{,}547{,}860}{513{,}602{,}971} = \Phi(\mathrm{Shrikhande})$; at order $n = 12$, the bridged chain satisfies $\Phi(G_{12}^{\mathrm{chain}}) = \frac{106445}{206389} < \frac{387366057}{741431525} = \Phi(K_{12})$; and all $1{,}043$ positive-degree simple-graph classes across $2 \le n \le 7$ ($1{,}915{,}547$ of $2{,}131{,}018$ labeled graphs, certified by $\sum_{[G]} n!/|\Aut(G)| = 2^{\binom{n}{2}}$ across all $1{,}253$ classes) satisfy~\eqref{eq:main}.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Audit of formal (\code{Int}/\code{Rat}), analytical ($\mathbb{R}$), and computational scope in the \code{TCB-2} baseline~\cite{certxiv_2612_00104} (commit \code{59419b67}, $24$ Lean~4.35.0~\cite{Lean4} declarations).}
+\label{tab:baseline}
+\smallskip
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Baseline Result & Lean 4.35.0 Declarations & Kernel-Checked Scope & Analytical / Python Scope \\
+\midrule
+Conjecture~\ref{conj:main} \& floor $f(n) \ge (3/4)^{n/3}$ & \code{Laplacian\allowbreak Permanent\allowbreak Frustration\allowbreak Conjecture}, \code{frustration\allowbreak Floor\_cube\_ge\_three\_quarters\_pow} & Inequality definition over \code{Rat}; $f(n)^3 \ge (3/4)^n$ for all $n \ge 2$ over \code{Nat}; $K_2..K_6$ values. & Real-weight inequality and $\{K_3, K_4, K_5\}$ equality rigidity remain open ($n \ge 5$). \\
+\addlinespace[2pt]
+Weighted $n = 3$ \& unicyclic / pseudoforest bounds & \code{gap3\_sos\_identity}, \code{conjecture\_n3\_weighted}, \code{conjecture\_n3\_eq\_iff}, \code{unicyclic\_*\_bound} & Cubic identity~\eqref{eq:tri} and equality over \code{Int}; $2$-variable polynomial bounds ($0 \le 2p \le q$) over \code{Int}. & Homogeneity and continuity to $\mathbb{R}_{\ge 0}^3$; matching factorization and AM--GM proved analytically. \\
+\addlinespace[2pt]
+Weighted $n = 4$ Artin SOS \& non-SOS octic $H_4$ & \code{conjecture\_n4\_weighted}, \code{conjecture\_n4\_eq\_iff}, \code{Q3\_artin\_identity}, \code{Q4\_artin\_identity}, \code{hilbert\_dual\_*} & $6$-variable \code{Int} Artin identities; square decompositions of $\Lambda_4$ on $\mathcal{V}_4$ parity blocks; $\Lambda_4(H_4) = -24$. & Real nonnegativity by density; real $c K_4$ equality via $Q_2 > 0$ and $4A_2 Q_4 > 0$; support reduction $h_r \in \mathcal{V}_4$ analytical. \\
+\addlinespace[2pt]
+$K_{12}$ crossing, $\operatorname{SRG}(16,6,2,2)$, $2 \le n \le 7$ census & \code{clique\_splitting\_strict\_\allowbreak inequalities}, \code{directed\_c3\_collapse} & Strict clique-product inequalities at $n = 6, 7, 8$; $\per(I_3 - C_3^{\mathrm{dir}}) = 0$. & Exact integer Ryser \& orbit-sum census ($2 \le n \le 7$) in \code{verify\_laplacian\_\allowbreak frustration.py}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+We now establish two new closed-form structural results directly motivating our open questions---the exact connected simple-graph threshold at $n = 8$ across \emph{all} orders $n \ge 8$, and blade-weighted windmill invariance:
+
+\begin{proposition}[Connected simple-graph failure of $K_n$ and windmills]\label{prop:conn}
+\begin{enumerate}
+\item For every integer $n \ge 8$, $K_n$ fails to minimize $\Phi(G)$ among connected simple graphs of order $n$. Specifically, for $8 \le n \le 11$, bridged clique pairs and stars satisfy
+\begin{gather*}
+  \Phi(K_4 \text{---} K_4) = \tfrac{3109}{5485} < \tfrac{9061}{15381} = \Phi(K_8), \qquad
+  \Phi(K_4 \text{---} K_5) = \tfrac{72443}{137685} < \tfrac{11761605}{20655796} = \Phi(K_9), \\
+  \Phi(K_5 \text{---} K_5) = \tfrac{1690361}{3459825} < \tfrac{2114575}{3830591} = \Phi(K_{10}), \quad
+  \Phi(K_4\text{-hub}(K_4, K_3)) = \tfrac{33626}{70313} < \tfrac{6967108907}{12986620164} = \Phi(K_{11}).
+\end{gather*}
+For every $n = 4q + r \ge 12$ ($q \ge 3$, $r \in \{0, 1, 2, 3\}$), joining one fixed hub vertex $u_0$ of a central $K_4$ by single bridges to $q - 1$ leaf copies of $K_4$ and $r$ pendant vertices defines a connected simple graph $T_q^{(4), r}$ on $4q + r$ vertices satisfying
+\begin{equation}\label{eq:star}
+  \Phi\bigl(T_q^{(4), r}\bigr) = \frac{(34q + 68r + 86)\cdot 154^{q-1} + 1156(q - 1)\cdot 154^{q-2}}{(38q + 76r + 130)\cdot 206^{q-1} + 1444(q - 1)\cdot 206^{q-2}} < \Phi(K_{4q+r}).
+\end{equation}
+Consequently, $\beta_{\mathrm{conn}} := \liminf_{n \to \infty} \min\{\Phi(G)^{1/n} : G\text{ conn.\ simple},\, |V| = n\} \le (77/103)^{1/4} \approx 0.929851$. Bridged $k$-triangle chains $G_{3k}^{\mathrm{chain}}$ likewise satisfy $2 \times 2$ transfer-matrix formulas $\per(L) = (17, 5)\,M_-^{k-2}\,(17, 5)^T$ and $\per(Q) = (21, 5)\,M_+^{k-2}\,(21, 5)^T$ with $M_- = \left(\begin{smallmatrix}24 & 7\\ 7 & 2\end{smallmatrix}\right)$ and $M_+ = \left(\begin{smallmatrix}28 & 7\\ 7 & 2\end{smallmatrix}\right)$, giving per-triangle multiplier $\frac{13 + \sqrt{170}}{15 + \sqrt{218}} \approx 0.874805$ and per-vertex rate $0.874805^{1/3} \approx 0.956394$.
+\item On any $(2m + 1)$-vertex friendship windmill $Wd(3, m; c_1, \dots, c_m)$ ($m \ge 1$, $c_j > 0$, $C := \sum_{j=1}^m c_j$) of $m$ equilateral triangles sharing one hub, $\per(L) = 12 \cdot 5^{m-1} C \prod_{j=1}^m c_j^2$ and $\per(Q) = 16 \cdot 5^{m-1} C \prod_{j=1}^m c_j^2$, so $\Phi(Wd) = 3/4$ identically.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) A bridge edge $e = \{u, v\}$ cannot lie in any cycle of length $\ge 3$, so permutations in $D \mp A$ either avoid $e$ or use $e$ as a $2$-cycle of weight $(\mp 1)^2 = +1$. For a leaf clique $K_m$ ($m \in \{3, 4, 5\}$) with one bridge vertex of degree $m$ and $m - 1$ internal vertices of degree $m - 1$, direct expansion gives $(L_{\mathrm{full}}, L_{\mathrm{sub}}; Q_{\mathrm{full}}, Q_{\mathrm{sub}}) = (17, 5; 21, 5)$ for $m = 3$, $(154, 34; 206, 38)$ for $m = 4$, and $(1809, 329; 2601, 393)$ for $m = 5$. Thus $K_4 \text{---} K_4$ gives $(154^2 + 34^2)/(206^2 + 38^2) = 24{,}872/43{,}880 = \frac{3109}{5485}$; $K_4 \text{---} K_5$ gives $(154 \cdot 1809 + 34 \cdot 329)/(206 \cdot 2601 + 38 \cdot 393) = \frac{72443}{137685}$; and $K_5 \text{---} K_5$ gives $(1809^2 + 329^2)/(2601^2 + 393^2) = \frac{1690361}{3459825}$. On a central $K_4$ whose hub $u_0$ has degree $3 + s$ ($s$ incident bridges) and other three vertices have degree~$3$, cofactor expansion at $u_0$ yields sub-permanents $(34, 38)$ when $u_0$ is matched along a bridge and $(120 + 34s, 168 + 38s)$ when $u_0$ is unmatched to leaves. Taking one $K_4$-leaf and one $K_3$-leaf ($s = 2$, $n = 11$) yields $\frac{188 \cdot 154 \cdot 17 + 34 \cdot 34 \cdot 17 + 34 \cdot 154 \cdot 5}{244 \cdot 206 \cdot 21 + 38 \cdot 38 \cdot 21 + 38 \cdot 206 \cdot 5} = \frac{33626}{70313} < \Phi(K_{11})$. Taking $q - 1$ leaf $K_4$'s and $r$ pendant vertices of degree~$1$ ($s = q - 1 + r$) gives $\per(L) = (34(q + r) + 86)154^{q-1} + (q - 1)34^2 \cdot 154^{q-2} + 34r \cdot 154^{q-1}$ and similarly for $Q$, proving the exact rational formula in~\eqref{eq:star}. For $q \in \{3, 4, 5\}$ ($12 \le n \le 23$), direct evaluation gives $\Phi(T_3^{(4), r}) \le \Phi(T_3^{(4), 3}) < 0.4681 < 0.4872 < \Phi(K_{15}) \le \Phi(K_{12+r})$, $\Phi(T_4^{(4), r}) \le \Phi(T_4^{(4), 3}) < 0.3529 < 0.4511 < \Phi(K_{19}) \le \Phi(K_{16+r})$, and $\Phi(T_5^{(4), r}) \le \Phi(T_5^{(4), 3}) < 0.2657 < 0.2919 < \frac{7}{5\sqrt{23}} < \Phi(K_{20+r})$ by~\eqref{eq:bm}. For all $q \ge 6$ ($n = 4q + r \le 4q + 3$), comparing corresponding summands in~\eqref{eq:star} gives $\frac{34q + 68r + 86}{38q + 76r + 130} < \frac{17}{19}$ (since $17 \cdot 130 = 2210 > 1634 = 19 \cdot 86$) and $\frac{1156 \cdot 103}{1444 \cdot 77} = \frac{29767}{27797} < \frac{15}{14}$, so the mediant bound yields $\Phi(T_q^{(4), r}) < \frac{15}{14}(77/103)^{q-1} \le \frac{15}{14}(77/103)^5 < 0.2501 < 0.2694 < \frac{7}{5\sqrt{27}}$, and since $(77/103)^{q-1}\sqrt{4q+3}$ decreases strictly for all $q \ge 2$, $\Phi(T_q^{(4), r}) < \frac{7}{5\sqrt{4q+r}} < \Phi(K_{4q+r})$ holds for all $q \ge 6$. On $G_{3k}^{\mathrm{chain}}$, internal $(3,2,3)$-triangles have $0$-, $1$-, and $2$-bridge-deleted permanents $(24, 7, 2)$ in $L$ and $(28, 7, 2)$ in $Q$, giving the stated $2 \times 2$ transfer matrices.
+
+(2) In $I_{2m+1} \mp P$ on $Wd(3, m; c_1, \dots, c_m)$, hub $v_0$ has degree $2C$ and blade-$j$ outer vertices have degree $2c_j$, so outer edges have $t_e^2 = 1/4$ (factor $5/4$ per untouched blade), spokes have $t_e^2 = c_j/(4C)$ (summing to $\frac{1}{2}(5/4)^{m-1}$), and directed blade $3$-cycles have $\mp 2\pi_{T_j} = \mp c_j/(4C)$ (summing to $\mp \frac{1}{4}(5/4)^{m-1}$), giving $\per(I \mp P) = (5/4)^{m-1}(\frac{7}{4} \mp \frac{1}{4})$ and multiplying by $2C \prod_{j=1}^m (2c_j)^2$ yields~(2).
+\end{proof}
+
+\section{Open Questions, Experimental Protocol, and Decisive Resolution Criteria}\label{sec:criteria}
+
+We separate six logically distinct open targets, each with its own confirmation and refutation condition:
+\begin{itemize}
+\item \textbf{Q1a (Global weighted inequality) \& Q1b (Real equality rigidity):} Does~\eqref{eq:main} hold for every admissible weighted graph $G = (V, W)$ over $\mathbb{R}$ (Q1a), and for $n \ge 3$ does equality hold over $\mathbb{R}$ if and only if $(V, W)$ is a disjoint union of equilaterally weighted $\{K_3, K_4, K_5\}$ cliques realizing~\eqref{eq:fn} (Q1b)?
+\item \textbf{Q2a (Weighted $n = 5$ inequality) \& Q2b (Positive-cone Artin SOS certificate):} Does $2 P_5(W) := 276\per(D - W) - 185\per(D + W) \ge 0$ hold across all $W \in \mathbb{R}_{\ge 0}^{10}$ (Q2a)? Does there exist a nonzero polynomial $0 \not\equiv D_5 \in \mathbb{Q}[w_1, \dots, w_{10}]$ with nonnegative rational coefficients (hence $D_5(W) > 0$ everywhere on the open positive cone $\mathbb{R}_{>0}^{10}$) such that $D_5(u_1^2, \dots, u_{10}^2) P_5(u_1^2, \dots, u_{10}^2) = \sum_{\ell=1}^M g_\ell(u)^2$ for polynomials $g_\ell \in \mathbb{Q}[u_1, \dots, u_{10}]$ (Q2b, implying Q2a on $\mathbb{R}_{>0}^{10}$ and on $\mathbb{R}_{\ge 0}^{10}$ by continuity)?
+\item \textbf{Q3a (Exponential floor), Q3b (Simple graphs at $n \in \{8, 9\}$), \& Q3c (Connected base $\beta_{\mathrm{conn}}$):} Does $4^n \per(D - W)^3 \ge 3^n \per(D + W)^3$ hold for all admissible weighted graphs of order $n \ge 2$ (Q3a)? Across all simple graphs at $n = 8$ ($12{,}346$ total classes; $11{,}302$ positive-degree no-isolate classes) and $n = 9$ ($274{,}668$ total classes), are $K_3 \sqcup K_5$ ($f(8) = \frac{185}{368}$) and $3K_3$ ($f(9) = \frac{27}{64}$) the unique positive-degree minimizers, with $K_4 \text{---} K_4$ ($\frac{3109}{5485}$) and $K_4 \text{---} K_5$ ($\frac{72443}{137685}$) minimizing $\Phi$ among connected simple graphs (Q3b)? Finally, does $\beta_{\mathrm{conn}} = (77/103)^{1/4}$ (Q3c)?
+\end{itemize}
+
+\textbf{Reproducible computational protocol and exact controls:}
+\begin{enumerate}
+\item \emph{Orbit-certified $n \in \{8, 9\}$ census:} Enumerate canonical $S_n$-minimal adjacency bitmasks across \emph{all} simple-graph isomorphism classes at order $n$, certifying catalog completeness independently of $\Phi$ by verifying $\sum_{i=1}^{c(n)} n!/|\Aut(G_i)| = 2^{\binom{n}{2}}$ ($2^{28} = 268{,}435{,}456$ over $c(8) = 12{,}346$ classes; $2^{36} = 68{,}719{,}476{,}736$ over $c(9) = 274{,}668$ classes) and pairwise bitmask distinctness; then restrict to positive-degree ($d_v \ge 1$) classes and evaluate $\per(D \mp A)$ in exact integer Ryser arithmetic. \emph{Omission negative control:} removing $K_3 \sqcup K_5$ ($|\Aut| = 3!\,5! = 720$) from the $n = 8$ catalog must reduce $\sum 8!/|\Aut(G_i)|$ by exactly $8!/720 = 56$ (to $268{,}435{,}400$) and trigger an explicit completeness failure.
+\item \emph{Normalized rational optimization and algebraic controls ($5 \le n \le 15$):} On the simplex $\Delta_m := \{W \in \mathbb{R}_{\ge 0}^{n \times n} : W = W^T,\, w_{ii} = 0,\, \sum_{i < j} w_{ij} = 1\}$, run $256$ deterministic restarts ($\mathrm{seed} \in \{0, \dots, 255\}$, uniform Dirichlet and $\varepsilon$-bridged $\{K_3, K_4, K_5\}$ initializations, $500$ projected gradient steps on $\log\Phi(W)$ with step size $10^{-2}$ and tolerance $10^{-12}$), rationalize each stationary point via continued-fraction approximation (denominator $\le 10^6$), clear the common denominator $M \ge 1$ to obtain integer matrices $M W \in \mathbb{Z}_{\ge 0}^{n \times n}$, and evaluate exact integer permanents via Ryser's formula. \emph{Exact polynomial controls:} setting one edge of unit $K_4$ or unit $K_5$ to weight $t \in \mathbb{Q}_{\ge 0}$ and clearing the denominator of $t$ must reproduce the exact quadratic identities $7\per(L(K_4(t))) - 5\per(Q(K_4(t))) = 40(t - 1)^2$ and $276\per(L(K_5(t))) - 185\per(Q(K_5(t))) = 11{,}988(t - 1)^2$.
+\end{enumerate}
+
+\textbf{Claim-specific machine-verifiable resolution criteria:}
+\begin{itemize}
+\item \textbf{Q1a / Q2a / Q3a inequality refutation (\code{TCB-2}):} A deterministic zero-dependency Python~3.12 script ($\le 45\text{ s}$, exact rational arithmetic) exhibiting a symmetric zero-diagonal matrix $W \in \mathbb{Q}_{\ge 0}^{n \times n}$ with all $d_i > 0$ such that: $\per(D - W) < f(n)\per(D + W)$ at any $n \ge 5$ (refutes Q1a; by polynomial continuity, any real strict violation implies a rational violation); $n = 5$ and $276\per(D - W) < 185\per(D + W)$ (refutes both Q2a and Q1a, and hence Q2b); or $4^n \per(D - W)^3 < 3^n \per(D + W)^3$ (refutes Q3a and Q1a).
+\item \textbf{Q1b equality-rigidity refutation (\code{TCB-2} / \code{TCB-0}):} An admissible matrix $W \in (\mathbb{R}_{\ge 0} \cap \overline{\mathbb{Q}})^{n \times n}$ ($n \ge 3$) verified in exact algebraic-number arithmetic (or Lean~4 over $\mathbb{R}$) to satisfy $\per(D - W) = f(n)\per(D + W)$ while its support components are not equilaterally weighted $\{K_3, K_4, K_5\}$ cliques realizing~\eqref{eq:fn} (refutes Q1b without refuting Q1a or Q3b).
+\item \textbf{Q1a+Q1b, Q2a, Q2b, or Q3a confirmation (\code{TCB-0}):} A standalone Lean~4 repository (\code{lake build} passing, zero \code{sorry}, no \code{native\_decide}, standard axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound} only) proving Q1a and Q1b over $\mathbb{R}$, proving Q2a over $\mathbb{R}_{\ge 0}^{10}$ (or exhibiting the nonzero nonnegative-coefficient multiplier $D_5$ and rational SOS identity settling Q2b and Q2a), or proving Q3a for all $n \ge 2$.
+\item \textbf{Q3b / Q3c resolution (\code{TCB-2} / \code{TCB-0}):} An orbit-sum-certified exact rational census script ($\sum n!/|\Aut(G)| = 2^{\binom{n}{2}}$) confirming or refuting the simple-graph global and connected minimizers at $n = 8$ and $n = 9$ (settling Q3b), or an explicit connected simple-graph family with $\limsup \Phi(G)^{1/|V|} < (77/103)^{1/4}$ (refuting $\beta_{\mathrm{conn}} = (77/103)^{1/4}$ in Q3c) versus a Lean~4 proof of $\beta_{\mathrm{conn}} = (77/103)^{1/4}$.
+\item \textbf{Inconclusive:} Floating-point optimization runs without exact rational permanent evaluation, failure of an unmultiplied SOS decomposition of $H_5$ alone (which leaves Q2a and Q2b open), or partial graph samples lacking an orbit-sum completeness certificate.
+\end{itemize}
+
+\begin{thebibliography}{14}
+
+\bibitem{certxiv_2612_00104} T.~Maciejewski, \emph{Laplacian permanent frustration and extremal clique partitions of weighted graphs}, certXiv: Journal of Certified and Reproducible Science \textbf{1}(12), certxiv:\allowbreak 2612.\allowbreak 00104 (2026), \href{https://certxiv.org/abs/certxiv:2612.00104v1}{certxiv.org/\allowbreak abs/\allowbreak certxiv:2612.00104v1}, \href{https://doi.org/10.5281/zenodo.25205728}{doi:\allowbreak 10.5281/\allowbreak zenodo.25205728}.
+
+\bibitem{BrualdiGoldwasser1984} R.~A. Brualdi and J.~L. Goldwasser, \emph{Permanent of the Laplacian matrix of trees and bipartite graphs}, Discrete Math. \textbf{48}, 1--21 (1984), \href{https://doi.org/10.1016/0012-365x(84)90127-4}{doi:10.1016/0012-365x(84)90127-4}.
+
+\bibitem{Faria1985} I.~Faria, \emph{Permanental roots and the star degree of a graph}, Linear Algebra Appl. \textbf{64}, 255--265 (1985), \href{https://doi.org/10.1016/0024-3795(85)90281-2}{doi:10.1016/0024-3795(85)90281-2}.
+
+\bibitem{Merris1994} R.~Merris, \emph{Laplacian matrices of graphs: a survey}, Linear Algebra Appl. \textbf{197--198}, 143--176 (1994), \href{https://doi.org/10.1016/0024-3795(94)90486-3}{doi:10.1016/0024-3795(94)90486-3}.
+
+\bibitem{CRS2007} D.~Cvetkovi{\'c}, P.~Rowlinson and S.~K. Simi{\'c}, \emph{Signless Laplacians of finite graphs}, Linear Algebra Appl. \textbf{423}, 155--171 (2007), \href{https://doi.org/10.1016/j.laa.2007.01.009}{doi:10.1016/j.laa.2007.01.009}.
+
+\bibitem{Egorychev1981} G.~P. Egorychev, \emph{The solution of van der Waerden's problem for permanents}, Adv. Math. \textbf{42}, 299--305 (1981), \href{https://doi.org/10.1016/0001-8708(81)90044-x}{doi:10.1016/0001-8708(81)90044-x}.
+
+\bibitem{Falikman1981} D.~I. Falikman, \emph{Proof of the van der Waerden conjecture regarding the permanent of a doubly stochastic matrix}, Math. Notes Acad. Sci. USSR \textbf{29}, 475--479 (1981), \href{https://doi.org/10.1007/bf01163285}{doi:10.1007/bf01163285}.
+
+\bibitem{Valiant1979} L.~G. Valiant, \emph{The complexity of computing the permanent}, Theor. Comput. Sci. \textbf{8}, 189--201 (1979), \href{https://doi.org/10.1016/0304-3975(79)90044-6}{doi:10.1016/0304-3975(79)90044-6}.
+
+\bibitem{JSV2004} M.~Jerrum, A.~Sinclair and E.~Vigoda, \emph{A polynomial-time approximation algorithm for the permanent of a matrix with nonnegative entries}, J. ACM \textbf{51}, 671--697 (2004), \href{https://doi.org/10.1145/1008731.1008738}{doi:10.1145/1008731.1008738}.
+
+\bibitem{MoonMoser1965} J.~W. Moon and L.~Moser, \emph{On cliques in graphs}, Israel J. Math. \textbf{3}, 23--28 (1965), \href{https://doi.org/10.1007/bf02760024}{doi:10.1007/bf02760024}.
+
+\bibitem{Shrikhande1959} S.~S. Shrikhande, \emph{The uniqueness of the $L_2$ association scheme}, Ann. Math. Statist. \textbf{30}, 781--798 (1959), \href{https://doi.org/10.1214/aoms/1177706207}{doi:10.1214/aoms/1177706207}.
+
+\bibitem{ChoiLam1977} M.-D. Choi and T.-Y. Lam, \emph{Extremal positive semidefinite forms}, Math.\ Ann.\ \textbf{231}, 1--18 (1977), \href{https://doi.org/10.1007/bf01360024}{doi:\allowbreak 10.1007/\allowbreak bf01360024}.
+
+\bibitem{Reznick2000} B.~Reznick, \emph{Some concrete aspects of Hilbert's 17th Problem}, Contemp. Math. \textbf{253}, 251--272 (2000), \href{https://doi.org/10.1090/conm/253/03936}{doi:10.1090/conm/253/03936}.
+
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci., vol.~12699, Springer, pp.~625--635 (2021), \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\end{thebibliography}
+
+\end{document}

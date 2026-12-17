@@ -28,3 +28,11 @@
 'LaplacianFrustration.frustrationFloor_cube_ge_three_quarters_pow' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+'LaplacianFrustration.cactus_triangle_inductive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.cactus_pentagon_inductive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.bowtie_weighted_permanent_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaplacianFrustration.hilbert_dual_n5_nonneg_on_all_parity_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LaplacianFrustration.hilbert_dual_n5_strictly_neg_on_P5' does not depend on any axioms
+'LaplacianFrustration.connected_phase_transition_n8_and_n12' does not depend on any axioms

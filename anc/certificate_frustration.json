@@ -124,9 +124,18 @@
   ],
   "conjecture": "Laplacian permanent frustration conjecture (Conjecture 1.1)",
   "lean_files_hygiene_checked": 3,
-  "orbit_certified_census_n2_to_7": [
+  "orbit_certified_census_n2_to_8": [
     {
       "bipartite_no_isolate_classes": 1,
+      "connected_classes": 1,
+      "connected_min_phi_den": 1,
+      "connected_min_phi_num": 1,
+      "connected_minimizer_degrees": [
+        1,
+        1
+      ],
+      "connected_second_phi_den": null,
+      "connected_second_phi_num": null,
       "min_phi_den": 1,
       "min_phi_num": 1,
       "n": 2,
@@ -143,6 +152,16 @@
     },
     {
       "bipartite_no_isolate_classes": 1,
+      "connected_classes": 2,
+      "connected_min_phi_den": 4,
+      "connected_min_phi_num": 3,
+      "connected_minimizer_degrees": [
+        2,
+        2,
+        2
+      ],
+      "connected_second_phi_den": 1,
+      "connected_second_phi_num": 1,
       "min_phi_den": 4,
       "min_phi_num": 3,
       "n": 3,
@@ -160,6 +179,17 @@
     },
     {
       "bipartite_no_isolate_classes": 4,
+      "connected_classes": 6,
+      "connected_min_phi_den": 7,
+      "connected_min_phi_num": 5,
+      "connected_minimizer_degrees": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "connected_second_phi_den": 19,
+      "connected_second_phi_num": 15,
       "min_phi_den": 7,
       "min_phi_num": 5,
       "n": 4,
@@ -178,6 +208,18 @@
     },
     {
       "bipartite_no_isolate_classes": 6,
+      "connected_classes": 21,
+      "connected_min_phi_den": 276,
+      "connected_min_phi_num": 185,
+      "connected_minimizer_degrees": [
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "connected_second_phi_den": 105,
+      "connected_second_phi_num": 74,
       "min_phi_den": 276,
       "min_phi_num": 185,
       "n": 5,
@@ -197,6 +239,19 @@
     },
     {
       "bipartite_no_isolate_classes": 22,
+      "connected_classes": 112,
+      "connected_min_phi_den": 437,
+      "connected_min_phi_num": 279,
+      "connected_minimizer_degrees": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "connected_second_phi_den": 707,
+      "connected_second_phi_num": 465,
       "min_phi_den": 16,
       "min_phi_num": 9,
       "n": 6,
@@ -217,6 +272,20 @@
     },
     {
       "bipartite_no_isolate_classes": 53,
+      "connected_classes": 853,
+      "connected_min_phi_den": 54020,
+      "connected_min_phi_num": 33047,
+      "connected_minimizer_degrees": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "connected_second_phi_den": 1129,
+      "connected_second_phi_num": 697,
       "min_phi_den": 28,
       "min_phi_num": 15,
       "n": 7,
@@ -235,6 +304,43 @@
         3,
         3
       ]
+    },
+    {
+      "bipartite_no_isolate_classes": 215,
+      "connected_classes": 11117,
+      "connected_min_phi_den": 5485,
+      "connected_min_phi_num": 3109,
+      "connected_minimizer_degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        4,
+        4
+      ],
+      "connected_second_phi_den": 28293,
+      "connected_second_phi_num": 16199,
+      "min_phi_den": 368,
+      "min_phi_num": 185,
+      "n": 8,
+      "no_isolate_classes": 11302,
+      "no_isolate_labeled_graphs": 252522481,
+      "second_phi_den": 49,
+      "second_phi_num": 25,
+      "total_isomorphism_classes": 12346,
+      "total_labeled_graphs": 268435456,
+      "unique_minimizer_degrees": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
     }
   ],
   "special_witnesses": {
@@ -245,12 +351,53 @@
       "per_Q": 412778,
       "phi_den": 206389,
       "phi_float": 0.5157493859,
-      "phi_num": 106445
+      "phi_num": 106445,
+      "t3_star_phi_den": 15553,
+      "t3_star_phi_float": 0.4397222401,
+      "t3_star_phi_num": 6839
     },
     "directed_c3": {
       "per_I_minus_C3": 0,
       "per_I_plus_C3": 2
     },
+    "k4_hub_stars": [
+      {
+        "n": 4,
+        "per_L": 120,
+        "per_Q": 168,
+        "phi_den": 7,
+        "phi_float": 0.7142857143,
+        "phi_num": 5,
+        "q": 1
+      },
+      {
+        "n": 8,
+        "per_L": 24872,
+        "per_Q": 43880,
+        "phi_den": 5485,
+        "phi_float": 0.5668185962,
+        "phi_num": 3109,
+        "q": 2
+      },
+      {
+        "n": 12,
+        "per_L": 4814656,
+        "per_Q": 10949312,
+        "phi_den": 15553,
+        "phi_float": 0.4397222401,
+        "phi_num": 6839,
+        "q": 3
+      },
+      {
+        "n": 16,
+        "per_L": 893049696,
+        "per_Q": 2649024864,
+        "phi_den": 9198003,
+        "phi_float": 0.3371239388,
+        "phi_num": 3100867,
+        "q": 4
+      }
+    ],
     "odd_cycles": {
       "C_3": "3/4",
       "C_5": "20/21",
@@ -272,14 +419,94 @@
         "phi_num": 308547860
       },
       "triangles_each": 32
-    }
+    },
+    "triangle_chains": [
+      {
+        "k": 2,
+        "n": 6,
+        "per_L": 314,
+        "per_Q": 466,
+        "phi_den": 233,
+        "phi_float": 0.6738197425,
+        "phi_num": 157
+      },
+      {
+        "k": 3,
+        "n": 9,
+        "per_L": 8176,
+        "per_Q": 13868,
+        "phi_den": 3467,
+        "phi_float": 0.5895586963,
+        "phi_num": 2044
+      },
+      {
+        "k": 4,
+        "n": 12,
+        "per_L": 212890,
+        "per_Q": 412778,
+        "phi_den": 206389,
+        "phi_float": 0.5157493859,
+        "phi_num": 106445
+      },
+      {
+        "k": 5,
+        "n": 15,
+        "per_L": 5543316,
+        "per_Q": 12286264,
+        "phi_den": 3071566,
+        "phi_float": 0.4511799519,
+        "phi_num": 1385829
+      }
+    ],
+    "windmills_wd3": [
+      {
+        "m": 1,
+        "n": 3,
+        "per_L": 12,
+        "per_Q": 16,
+        "phi": "3/4"
+      },
+      {
+        "m": 2,
+        "n": 5,
+        "per_L": 120,
+        "per_Q": 160,
+        "phi": "3/4"
+      },
+      {
+        "m": 3,
+        "n": 7,
+        "per_L": 900,
+        "per_Q": 1200,
+        "phi": "3/4"
+      },
+      {
+        "m": 4,
+        "n": 9,
+        "per_L": 6000,
+        "per_Q": 8000,
+        "phi": "3/4"
+      }
+    ]
   },
   "symbolic_z_polynomial_checks": {
     "b0_squares": 4,
+    "bowtie_weighted_identity": "4*per(L) == 3*per(Q) == 240*c1^2*c2^2*(c1+c2)",
     "diff3_squares": 17,
     "diff4_squares": 8,
     "hilbert_dual_value_on_p4": -24,
     "n3_sos_terms": 7,
+    "n5_hilbert_dual": {
+      "elimination_rounds": [
+        300,
+        330,
+        30
+      ],
+      "hilbert_dual_value_on_p5": -2180,
+      "p5_monomial_count": 792,
+      "surviving_parity_blocks_checked": 352,
+      "surviving_u_monomials": 792
+    },
     "p4_monomial_count": 66,
     "q2_squares": 6
   }

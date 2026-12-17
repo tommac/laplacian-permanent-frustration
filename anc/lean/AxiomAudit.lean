@@ -31,3 +31,9 @@ open LaplacianFrustration
 #print axioms hilbert_dual_strictly_neg_on_P4
 #print axioms clique_splitting_strict_inequalities
 #print axioms frustrationFloor_cube_ge_three_quarters_pow
+#print axioms cactus_triangle_inductive_step
+#print axioms cactus_pentagon_inductive_step
+#print axioms bowtie_weighted_permanent_identities
+#print axioms hilbert_dual_n5_nonneg_on_all_parity_blocks
+#print axioms hilbert_dual_n5_strictly_neg_on_P5
+#print axioms connected_phase_transition_n8_and_n12

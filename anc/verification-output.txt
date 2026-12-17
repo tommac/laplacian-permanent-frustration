@@ -1,8 +1,7 @@
-$ python3 anc/verify_laplacian_frustration.py
 Laplacian Permanent Frustration Verification Suite: ALL CHECKS PASSED
   1. Cliques K_2..K_12 (Ryser == closed form): Phi(K_3)=3/4, Phi(K_4)=5/7, Phi(K_5)=185/276, Phi(K_6)=279/437 > 9/16
-  2. Orbit-certified census 2 <= n <= 7: 1043 no-isolate classes (1,915,547 / 2,131,018 labeled graphs), 0 violations
-  3. Symbolic Z-polynomial identities: n=3 SOS, n=4 Artin SOS (6+17+8 squares), Hilbert dual Lambda(P_4) = -24
-  4. Connected crossing at n=12: bridged 4-triangle chain Phi = 106445/206389 (0.51574939) < Phi(K_12) (0.52245696)
+  2. Orbit-certified census 2 <= n <= 8: 12,345 no-isolate classes (254,438,028 / 270,566,474 labeled graphs), 0 violations
+  3. Symbolic Z-polynomial checks: n=3 SOS, weighted bowtie 3/4 invariance, n=4 Artin SOS, Hilbert duals Lambda_4=-24, Lambda_5=-2180
+  4. Connected crossing at n=8 & n=12: min_conn(8) = 3109/5485 < Phi(K_8); T_3^(4) = 6839/15553 < chain_12 = 106445/206389 < Phi(K_12)
   5. Cospectral SRG(16,6,2,2) separation: Phi(Rook_4x4) = 0.6007784666 != Phi(Shrikhande) = 0.6007517040
   6. Certificate & SHA-256 manifest (verified read-only): OK

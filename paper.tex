@@ -10,6 +10,7 @@
 \emergencystretch=1.5em
 
 \newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{question}[conjecture]{Question}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -28,17 +29,17 @@
 \email{tommaciejewski4@gmail.com}
 \date{14 December 2026}
 \subjclass[2020]{05C50, 15A15, 14P99, 60J10}
-\keywords{matrix permanent, combinatorial Laplacian, signless Laplacian, Laplacian permanent frustration conjecture, reversible Markov chains, Hilbert non-SOS polynomials, clique partitions, Lean 4}
+\keywords{matrix permanent, combinatorial Laplacian, signless Laplacian, Laplacian permanent frustration conjecture, cactus graphs, reversible Markov chains, Hilbert non-SOS polynomials, clique partitions, Lean 4}
 
 \begin{document}
 
 \begin{abstract}
-For an undirected weighted graph $G = (V, W)$ of order $n \ge 2$ with symmetric zero-diagonal matrix $W \in \mathbb{R}_{\ge 0}^{n \times n}$ and positive degrees $D = \operatorname{diag}(d_1, \dots, d_n)$, $\det(D - W) = 0$ whereas $0 < \per(D - W) \le \per(D + W)$, with equality iff $G$ is bipartite. How small can the frustration ratio $\Phi(G) := \per(D - W)/\per(D + W) = \per(I_n - P)/\per(I_n + P)$ ($P = D^{-1}W$) be? Conjecture~1.1 (the Laplacian permanent frustration conjecture) states that $\Phi(G) \ge f(n) \ge (3/4)^{n/3}$, where $f(2) = 1$ and, for $n = 3q + r \ge 3$ ($q \ge 1$, $r \in \{0, 1, 2\}$), $f(3q) = (3/4)^q$, $f(3q + 1) = \frac{5}{7}(3/4)^{q-1}$, and $f(3q + 2) = \frac{185}{276}(3/4)^{q-1}$, attained for $n \ge 3$ uniquely by disjoint equilaterally weighted cliques from $\{K_3, K_4, K_5\}$. We prove five theorems: (1) cycle-cover and Bargmann--Fock Gaussian norm formulas proving $\Phi(G) \in (0, 1]$, the bipartiteness dichotomy, and $\per(I_3 - C_3) = 0$ without reversibility; (2) weighted bounds for $n = 3$ ($\Phi \ge 3/4$) and all weighted unicyclic graphs and pseudoforests of every order ($\Phi \ge 20/21$ for odd cycle length $\ge 5$); (3) the weighted $n = 4$ bound $\Phi \ge 5/7$ (equality iff $c K_4$) via Artin rational-denominator sum-of-squares identities, plus an integer dual functional proving that the $n = 4$ gap octic is not a sum of squares; (4) $\Phi(K_n) = \frac{e^2}{\sqrt{2\pi n}}(1 + O(n^{-1/2}))$ and a connected $12$-vertex bridged-triangle graph with $\Phi = \frac{106445}{206389} < \Phi(K_{12})$; and (5) cospectral separation on $\operatorname{SRG}(16, 6, 2, 2)$ and an orbit-certified census of all $1{,}043$ no-isolate graph classes for $2 \le n \le 7$. All algebraic proofs are formalized in Lean~4.35.0.
+For an undirected weighted graph $G = (V, W)$ of order $n \ge 2$ with symmetric zero-diagonal $W \in \mathbb{R}_{\ge 0}^{n \times n}$ and positive degrees $D = \operatorname{diag}(d_1, \dots, d_n)$, $\det(D - W) = 0$ whereas $0 < \per(D - W) \le \per(D + W)$, with equality iff $G$ is bipartite. Conjecture~1.1 (the Laplacian permanent frustration conjecture) states that $\Phi(G) := \per(D - W)/\per(D + W) = \per(I_n - P)/\per(I_n + P)$ ($P = D^{-1}W$) obeys $\Phi(G) \ge f(n) \ge (3/4)^{n/3}$, where $f(2) = 1$ and, for $n = 3q + r \ge 3$ ($q \ge 1$, $r \in \{0, 1, 2\}$), $f(3q) = (3/4)^q$, $f(3q + 1) = \frac{5}{7}(3/4)^{q-1}$, and $f(3q + 2) = \frac{185}{276}(3/4)^{q-1}$, attained for $n \ge 3$ uniquely by disjoint equilateral cliques from $\{K_3, K_4, K_5\}$. We prove: (1) cycle-cover and Bargmann--Fock Gaussian norm identities giving substochastic positivity, the bipartiteness dichotomy, cut-vertex splitting, and $\per(I_3 - C_3) = 0$ without reversibility; (2) $\Phi(G) \ge (3/4)^{\nu_{\mathrm{odd}}(G)} \ge (3/4)^{\lfloor n/3 \rfloor} \ge f(n)$ on all weighted cacti ($(20/21)^{\nu_{\mathrm{odd}}(G)}$ if triangle-free) and $\Phi \equiv 3/4$ on blade-weighted windmills; (3) $\Phi \ge 5/7$ for weighted $n = 4$ (equality iff $c K_4$) via Artin SOS multipliers; (4) support-restricted dual functionals proving (after diagonal zero-elimination) that the $n = 4$ octic, $n = 5$ decic, and all gap forms $H_n$ ($n \ge 4$, $3 \nmid n$) are not sums of squares; (5) $\Phi(K_n) = \frac{e^2}{\sqrt{2\pi n}}(1 - \frac{16}{3\sqrt{2\pi n}} + O(n^{-1}))$, the exact connected crossing at $n = 8$ ($\Phi_{\mathrm{conn}}(8) = \frac{3109}{5485}$ on $K_4 \text{---} K_4$), and $\beta_{\mathrm{conn}} \le (77/103)^{1/4}$; and (6) $\operatorname{SRG}(16, 6, 2, 2)$ separation and an orbit-certified $n \le 8$ census ($12{,}345$ classes), with integer and rational identities kernel-checked in Lean~4.35.0 and finite censuses verified in exact Python arithmetic.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction and Statement of the Conjecture}\label{sec:intro}
+\section{Introduction and Extremal Formulations}\label{sec:intro}
 
 Let $G = (V, W)$ be an undirected weighted graph on $n \ge 2$ vertices $V = \{1, \dots, n\}$, specified by a symmetric matrix $W = (w_{ij})_{i,j=1}^n \in \mathbb{R}_{\ge 0}^{n \times n}$ with zero diagonal ($w_{ii} = 0$) and strictly positive vertex degrees $d_i := \sum_{j=1}^n w_{ij} > 0$ for every $i \in V$. We call such a pair $(V, W)$ an \emph{admissible weighted graph} of order $n$. Write $D := \diag(d_1, \dots, d_n)$ for the degree matrix,
 \[
@@ -50,7 +51,7 @@ Whereas the determinant of $L(G)$ vanishes identically because $L(G)\mathbf{1} =
 \[
   \per(M) := \sum_{\sigma \in S_n} \prod_{i=1}^n M_{i,\sigma(i)}
 \]
-turns $L(G)$ and $Q(G)$ into non-degenerate combinatorial invariants whose exact evaluation is $\#\mathrm{P}$-hard in general~\cite{Valiant1979}, although $Q(G) \in \mathbb{R}_{\ge 0}^{n \times n}$ admits a polynomial-time randomized approximation scheme~\cite{JSV2004}. Permanents of graph Laplacians were initiated by Brualdi and Goldwasser~\cite{BrualdiGoldwasser1984} and Faria~\cite{Faria1985}; as surveyed by Merris~\cite{Merris1994}, bipartite graphs satisfy $\per(D - W) = \per(D + W)$, and extremizing $\per(D - W)$ over trees of fixed order already yields sharp star-versus-path bounds~\cite{BrualdiGoldwasser1984}. Unlike the doubly stochastic permanent problem solved by Egorychev~\cite{Egorychev1981} and Falikman~\cite{Falikman1981}, however, $L(G) = D - W$ has negative off-diagonal entries, so odd directed cycles in the permutation expansion carry negative signs that compete against positive fixed points and even cycles.
+turns $L(G)$ and $Q(G)$ into non-degenerate combinatorial invariants. Exact permanent evaluation is $\#\mathrm{P}$-complete for general $\{0,1\}$-matrices~\cite{Valiant1979} and remains $\#\mathrm{P}$-hard when restricted to $L(G)$ and $Q(G)$ of simple graphs (Remark~\ref{rem:sharpP} below), although $Q(G) \in \mathbb{R}_{\ge 0}^{n \times n}$ admits a fully polynomial randomized approximation scheme under standard finite binary encoding~\cite{JSV2004}. Brualdi and Goldwasser~\cite{BrualdiGoldwasser1984} studied Laplacian permanents of unweighted trees and bipartite graphs (establishing star-versus-path bounds on unweighted trees), and Faria~\cite{Faria1985} studied permanental roots and the star degree of a graph. Unlike the nonnegative doubly stochastic permanent problem solved independently by Egorychev~\cite{Egorychev1981} and Falikman~\cite{Falikman1981}, $L(G) = D - W$ has negative off-diagonal entries, so odd directed cycles in the permutation expansion carry negative signs that compete against positive fixed points and even cycles.
 
 Factoring $\prod_{i=1}^n d_i > 0$ out of every row motivates the scale-invariant \emph{Laplacian permanent frustration ratio}
 \begin{equation}\label{eq:phi}
@@ -60,12 +61,12 @@ Theorem~\ref{thm:gibbs} shows that $0 < \Phi(G) \le 1$ for every admissible weig
 \[
   \Phi(K_2) = 1, \quad \Phi(K_3) = \frac{3}{4}, \quad \Phi(K_4) = \frac{5}{7}, \quad \Phi(K_5) = \frac{185}{276}, \quad \Phi(K_6) = \frac{279}{437}.
 \]
-At $n = 6$, a striking split occurs: two disjoint triangles achieve $\Phi(2K_3) = (3/4)^2 = \frac{9}{16} = 0.5625 < 0.63844\ldots = \frac{279}{437} = \Phi(K_6)$. Likewise, at $n = 7$ and $n = 8$,
+At $n = 6$, a decisive split occurs: two disjoint triangles achieve $\Phi(2K_3) = (3/4)^2 = \frac{9}{16} = 0.5625 < 0.63844\ldots = \frac{279}{437} = \Phi(K_6)$. Likewise, at $n = 7$ and $n = 8$,
 \[
   \Phi(K_3 \sqcup K_4) = \frac{15}{28} < \frac{33047}{54020} = \Phi(K_7), \qquad
-  \Phi(K_3 \sqcup K_5) = \frac{555}{1104} < \frac{25}{49} = \Phi(2K_4) < \frac{9061}{15381} = \Phi(K_8).
+  \Phi(K_3 \sqcup K_5) = \frac{185}{368} < \frac{25}{49} = \Phi(2K_4) < \frac{9061}{15381} = \Phi(K_8).
 \]
-Just as Moon and Moser~\cite{MoonMoser1965} found that maximal clique counts decompose integers $n \ge 2$ into parts from $\{2, 3, 4\}$ with period~$3$, minimizing $\Phi$ across cliques decomposes every order $n \ge 3$ uniquely into parts from $\{3, 4, 5\}$ (using at most one $K_4$ or one $K_5$, since $4 + 4 = 3 + 5$ and $\frac{25}{49} > \frac{555}{1104}$, while $2 + 3 = 5$ and $\Phi(K_2 \sqcup K_3) = \frac{3}{4} > \frac{185}{276} = \Phi(K_5)$). Define the clique-partition sequence $f : \{2, 3, \dots\} \to \mathbb{Q}_{>0}$ by $f(2) := 1$ and, for $n = 3q + r \ge 3$ with $q \ge 1$ and $r \in \{0, 1, 2\}$,
+Just as Moon and Moser~\cite{MoonMoser1965} found that maximal clique counts decompose integers $n \ge 2$ into parts from $\{2, 3, 4\}$ with period~$3$, minimizing $\Phi$ across all clique partitions decomposes every order $n \ge 3$ uniquely into parts from $\{3, 4, 5\}$ (proved unconditionally across all orders in Theorem~\ref{thm:kn}(1)). Define the clique-partition sequence $f : \{2, 3, \dots\} \to \mathbb{Q}_{>0}$ by $f(2) := 1$ and, for $n = 3q + r \ge 3$ with $q \ge 1$ and $r \in \{0, 1, 2\}$,
 \begin{equation}\label{eq:floor}
   f(n) := \begin{cases}
     (3/4)^q, & n = 3q,\\[3pt]
@@ -73,6 +74,10 @@ Just as Moon and Moser~\cite{MoonMoser1965} found that maximal clique counts dec
     \dfrac{185}{276}(3/4)^{q-1}, & n = 3q + 2.
   \end{cases}
 \end{equation}
+
+\begin{remark}[$\#\mathrm{P}$-hardness reduction to simple-graph Laplacians]\label{rem:sharpP}
+For $B \in \{0, 1\}^{r \times r}$ with no zero row or column (otherwise $\per(B) = 0$), every vertex of the $2r$-vertex bipartite double cover $H_0$ with adjacency $A = \left(\begin{smallmatrix}0 & B\\ B^T & 0\end{smallmatrix}\right)$ has degree $d_i \in \{1, \dots, r\}$. For each $t \in \{0, 1, \dots, 2r\}$, form the simple bipartite graph $H_t$ ($\le 2r + 4r^3$ vertices) by attaching $t d_i$ pendant leaves to each original vertex $i$, raising its degree to $(1 + t)d_i$. Since every leaf has degree~$1$, each nonzero permutation term in $L(H_t)$ or $Q(H_t)$ either fixes all $t d_i$ leaves at $i$ (weight $+1$) or pairs $i$ with one leaf in a $2$-cycle of weight $(\mp 1)^2 = +1$, shifting the effective diagonal entry at $i$ to $(1 + 2t)d_i$. Thus $\per(L(H_t)) = \per(Q(H_t)) = \per((1 + 2t)D + A)$, a degree-$2r$ polynomial in $t$ whose Lagrange interpolant at $t = -1/2$ across $t = 0, \dots, 2r$ equals $\per(A) = \per(B)^2$ ($\per(B) \ge 0$), reducing $\#\mathrm{P}$-complete $\{0,1\}$-permanents~\cite{Valiant1979} in polynomial time to $\per(L(G))$ and $\per(Q(G))$.
+\end{remark}
 
 \begin{conjecture}[Laplacian permanent frustration conjecture]\label{conj:main}
 Every admissible weighted graph $G = (V, W)$ of order $n \ge 2$ satisfies
@@ -82,157 +87,194 @@ Every admissible weighted graph $G = (V, W)$ of order $n \ge 2$ satisfies
 Moreover, for $n = 2$ equality holds for every positive-weight edge $c K_2$ ($c > 0$), and for $n = 3q + r \ge 3$ ($q \ge 1$, $r \in \{0, 1, 2\}$) equality $\Phi(G) = f(n)$ holds if and only if $(V, W)$ is a vertex-disjoint union of equilaterally weighted complete graphs of component orders $(3, \dots, 3)$ when $r = 0$, $(3, \dots, 3, 4)$ when $r = 1$, and $(3, \dots, 3, 5)$ when $r = 2$ (allowing distinct positive edge scales $c_m > 0$ on distinct connected components).
 \end{conjecture}
 
-Why is Conjecture~\ref{conj:main} resistant to standard spectral, convex, and polynomial-positivity methods? First, $\Phi(G)$ is non-convex on the cone of edge weights and is not determined by the Laplacian or signless Laplacian eigenvalues, nor even by eigenvalue spectrum together with triangle count (Theorem~\ref{thm:srg}). Second, clearing denominators at fixed $n$ asks whether the homogeneous degree-$n$ form $\per(D - W) - f(n)\per(D + W)$ is nonnegative on $\mathbb{R}_{\ge 0}^{\binom{n}{2}}$; substituting $w_{ij} = u_{ij}^2$ produces an even degree-$2n$ form in $\binom{n}{2}$ real variables. Already at $n = 4$ (six variables, degree~$8$), Theorem~\ref{thm:n4}(2) proves via an explicit integer separating functional that this octic form is \emph{not} a sum of squares of polynomials in $\mathbb{R}[u_1, \dots, u_6]$, placing the inequality directly into the Hilbert--Artin phenomenon~\cite{ChoiLam1977,Reznick2000} at the first nontrivial order beyond a single triangle. Third, even among \emph{connected} unweighted graphs, $K_n$ ceases to minimize $\Phi(G)$ for $n \ge 12$: Theorem~\ref{thm:kn}(2) exhibits a connected $12$-vertex graph of four bridged triangles achieving $\Phi < \Phi(K_{12})$, showing that global minimizers undergo spontaneous clustering into weakly coupled triangles before disconnecting at the boundary of the admissible weight cone.
+Restricting to \emph{connected} graphs exposes a sharp contrast between continuous and discrete edge weights. Over connected weighted graphs of order $n \ge 6$, linking the extremal disjoint cliques of~\eqref{eq:floor} by bridges of weight $\varepsilon \to 0^+$ yields $\inf_{G \text{ conn.\ wt.}} \Phi(G) = f(n)$ by polynomial continuity, so under Conjecture~\ref{conj:main} the connected weighted infimum is $f(n)$ and is never attained for $n \ge 6$. Over \emph{unweighted connected simple graphs} ($w_{ij} \in \{0, 1\}$), however, inter-clique bridges cannot degenerate to zero weight. Set
+\[
+  \Phi_{\mathrm{conn}}(n) := \min\bigl\{\Phi(G) : G \text{ is a connected simple graph on } n \text{ vertices}\bigr\} \qquad (n \ge 2).
+\]
+For $2 \le n \le 7$, $\Phi_{\mathrm{conn}}(n) = \Phi(K_n)$ is attained uniquely by $K_n$, tempting one to guess that $K_n$ minimizes $\Phi$ among all connected simple graphs. Theorem~\ref{thm:kn} refutes this at the exact threshold $n = 8$: out of all $11{,}117$ connected $8$-vertex simple graphs, precisely two beat $K_8$---the barbell $K_4 \text{---} K_4$ ($\Phi = \frac{3109}{5485}$, the unique connected minimizer) and $K_3 \text{---} K_5$ ($\Phi = \frac{16199}{28293} < \frac{9061}{15381} = \Phi(K_8)$)---reversing the disconnected ordering $K_3 \sqcup K_5 < 2K_4$. Generalizing $K_4 \text{---} K_4$ to a $4q$-vertex star $T_q^{(4)}$ of $q$ copies of $K_4$ bridged at one hub vertex forces $\Phi_{\mathrm{conn}}(n)$ to decay exponentially at rate at most $(77/103)^{1/4} \approx 0.929851$, motivating a companion extremal question:
+
+\begin{question}[Connected simple-graph frustration rate]\label{ques:conn}
+Determine $\Phi_{\mathrm{conn}}(n)$ for $n \ge 9$ and the asymptotic exponential base
+\[
+  \beta_{\mathrm{conn}} := \liminf_{n \to \infty} \Phi_{\mathrm{conn}}(n)^{1/n}.
+\]
+Does $\beta_{\mathrm{conn}} = (77/103)^{1/4} \approx 0.92985103$, the asymptotic per-vertex factor of $K_4$-hub stars $T_q^{(4)}$ (Theorem~\ref{thm:kn}(3))? Under Conjecture~\ref{conj:main}, $(3/4)^{1/3} \approx 0.9085603 \le \beta_{\mathrm{conn}} \le (77/103)^{1/4}$.
+\end{question}
+
+Why is Conjecture~\ref{conj:main} resistant to standard spectral, convex, and polynomial-positivity methods? First, $\Phi(G)$ is non-convex on the weight cone and is not determined by the $(L, Q)$-eigenvalue spectra even together with vertex degrees and triangle count (Theorem~\ref{thm:srg}). Second, clearing denominators asks whether the homogeneous degree-$n$ polynomial $\operatorname{den}(f(n))\per(D - W) - \operatorname{num}(f(n))\per(D + W)$ is nonnegative on $\mathbb{R}_{\ge 0}^{\binom{n}{2}}$; substituting $w_{ij} = u_{ij}^2$ yields an even degree-$2n$ form $H_n(u)$ in $\binom{n}{2}$ real variables. Theorem~\ref{thm:nonsos} proves via explicit integer separating functionals at $n = 4$ and $n = 5$, lifted by homogeneous triangle padding, that $H_n(u)$ is \emph{not} a sum of squares of polynomials for \emph{every} order $n \ge 4$ with $3 \nmid n$, placing the conjecture squarely inside the Hilbert--Artin phenomenon~\cite{ChoiLam1977,Reznick2000} across infinitely many orders.
 
 \textbf{Summary of proved results.}
 \begin{enumerate}
-\item \emph{Cycle-cover expectation, Bargmann--Fock positivity, and reversibility sharpness (Section~\ref{sec:gibbs}, Theorem~\ref{thm:gibbs}).} We express $\Phi(G)$ both as a signed odd-cycle expectation under a positive cycle-cover measure and as a ratio of squared Bargmann--Fock Gaussian polynomial norms, proving $0 < \Phi(G) \le 1$, $\Phi(G) = 1 \iff G$ is bipartite, component multiplicativity, $f(n) \ge (3/4)^{n/3}$, and collapse to $\per(I_3 - C_3) = 0$ when reversibility ($W = W^T$) is dropped.
-\item \emph{Weighted $n = 3$ and arbitrary-order weighted unicyclic graphs and pseudoforests (Section~\ref{sec:unicyclic}, Theorem~\ref{thm:unicyclic}).} We prove Conjecture~\ref{conj:main} with exact equality characterization for $n = 3$ and for all weighted pseudoforests of every order $n \ge 2$, showing that every connected weighted unicyclic graph satisfies $\Phi(G) \ge 3/4$ (strictly $> 3/4$ for $n \ge 4$) and $\Phi(G) \ge 20/21$ whenever its unique cycle is odd of length $k \ge 5$, alongside the exact companion-Pell formula for $\Phi(C_{2m+1})$.
-\item \emph{Complete weighted $n = 4$ solution and Hilbert non-SOS obstruction (Section~\ref{sec:n4}, Theorem~\ref{thm:n4}).} Using $S_4$ edge-minimum shifting and Artin rational-denominator binomial sum-of-squares identities, we prove $\Phi(G) \ge 5/7$ for all admissible weighted $4$-vertex graphs (with equality iff $G = c K_4$), and construct a single-digit $S_4$-invariant dual functional separating the $n = 4$ gap octic from the degree-$8$ sum-of-squares cone.
-\item \emph{Complete-graph asymptotics, connected crossing at $n = 12$, cospectral separation, and $n \le 7$ census (Section~\ref{sec:asymptotics}, Theorems~\ref{thm:kn}--\ref{thm:srg}).} We derive $\Phi(K_n) = \frac{e^2}{\sqrt{2\pi n}}\bigl(1 - \frac{16}{3\sqrt{2\pi n}} + O(n^{-1})\bigr)$, prove $\Phi(G_{12}^{\mathrm{chain}}) = \frac{106445}{206389} < \Phi(K_{12})$, separate the cospectral pair $\mathrm{Rook}_{4\times 4}$ and $\mathrm{Shrikhande}$ in $\operatorname{SRG}(16, 6, 2, 2)$~\cite{Shrikhande1959}, and certify Conjecture~\ref{conj:main} across all $1{,}043$ unweighted no-isolate isomorphism classes for $2 \le n \le 7$ ($1{,}915{,}547$ labeled graphs).
-\item \emph{Zero-dependency Lean~4.35.0 formalization and two-way open-problem resolution criteria (Section~\ref{sec:lean}).} Twenty-four declarations and theorems in Lean~4.35.0 core~\cite{Lean4} (Table~\ref{tab:ledger}) and a standalone Python~3 standard-library verifier (\code{anc/verify\_laplacian\_frustration.py}) audit every algebraic and finite claim.
+\item \emph{Cycle-cover expectation, substochastic Bargmann--Fock positivity, and reversibility sharpness (Section~\ref{sec:gibbs}, Theorem~\ref{thm:gibbs}).} We express $\Phi(G)$ via a positive cycle-cover measure and squared Bargmann--Fock Gaussian norms, proving principal-submatrix positivity $0 < \per((D - W)[S]) \le \per((D + W)[S])$, the bipartiteness dichotomy, cut-vertex degree splitting, $f(n) \ge (3/4)^{n/3}$, and collapse $\per(I_3 - C_3) = 0$ without reversibility.
+\item \emph{Weighted $n = 3$, arbitrary-order weighted cactus packing bounds, and windmill invariance (Section~\ref{sec:cactus}, Theorem~\ref{thm:cactus} and Proposition~\ref{prop:windmill}).} We prove $\Phi(G) \ge (3/4)^{\nu_{\mathrm{odd}}(G)} \ge (3/4)^{\lfloor n/3 \rfloor} \ge f(n)$ for every substochastic weighted cactus graph of any order $n \ge 2$ (and $(20/21)^{\nu_{\mathrm{odd}}(G)}$ when triangle-free), settling Conjecture~\ref{conj:main} with equality characterization for all weighted cacti and proving $\Phi(Wd(3, m; c_1, \dots, c_m)) = 3/4$ identically on all blade-weighted friendship windmills.
+\item \emph{Complete weighted $n = 4$ solution via Artin sum-of-squares multipliers (Section~\ref{sec:n4}, Theorem~\ref{thm:n4}).} Using $S_4$ edge-minimum shifting and Artin rational-denominator binomial-SOS discriminants, we prove $\Phi(G) \ge 5/7$ for all admissible weighted $4$-vertex graphs, with equality iff $G = c K_4$.
+\item \emph{Hilbert non-SOS obstructions at $n = 4$, $n = 5$, and all $n \not\equiv 0 \pmod 3$ (Section~\ref{sec:n4}, Theorem~\ref{thm:nonsos}).} We construct explicit $S_4$- and $S_5$-invariant integer linear functionals that are nonnegative on all squares in the support-restricted parity subspaces surviving diagonal elimination yet evaluate to $\Lambda_4(H_4) = -24 < 0$ on the $n = 4$ octic and $\Lambda_5(H_5) = -2180 < 0$ (weights in $\{4, 6, 9\}$) on the $n = 5$ decic, and lift non-SOSness to all orders $n \ge 4$ with $3 \nmid n$.
+\item \emph{Clique asymptotics, exact connected crossing at $n = 8$, transfer matrices, cospectral separation, and $n \le 8$ census (Section~\ref{sec:asymptotics}, Theorems~\ref{thm:kn}--\ref{thm:srg}).} We derive two-term asymptotics of $\Phi(K_n)$, prove that $K_4 \text{---} K_4$ is the unique connected simple-graph minimizer at the exact crossing threshold $n = 8$, prove closed-form $2 \times 2$ transfer-matrix and $K_4$-hub star formulas bounding $\beta_{\mathrm{conn}} \le (77/103)^{1/4}$, separate $\mathrm{Rook}_{4\times 4}$ from $\mathrm{Shrikhande}$ in $\operatorname{SRG}(16, 6, 2, 2)$~\cite{Shrikhande1959}, and certify all $12{,}345$ unweighted no-isolate classes for $2 \le n \le 8$ ($254{,}438{,}028$ labeled graphs).
+\item \emph{Zero-dependency Lean~4.35.0 formalization and two-way resolution protocol (Section~\ref{sec:lean}).} Thirty declarations in Lean~4.35.0 core~\cite{Lean4} (Table~\ref{tab:ledger}, Appendix~\ref{app:audit}) and a standalone Python~3 standard-library verifier (\code{anc/verify\_laplacian\_frustration.py}) audit all algebraic and finite claims.
 \end{enumerate}
 
-\section{Cycle-Cover Representation, Positivity, and Reversibility}\label{sec:gibbs}
+\section{Cycle-Cover Representation, Substochastic Positivity, and Reversibility}\label{sec:gibbs}
 
-For any permutation $\sigma \in S_n$, let $\mathcal{C}(\sigma)$ denote its set of disjoint cycles on $\{1, \dots, n\}$, and let $\operatorname{odd}(\sigma) := |\{C \in \mathcal{C}(\sigma) : |C| \ge 3 \text{ is odd}\}|$ count its odd cycles of length at least~$3$ (fixed points have $|C| = 1$ and lie on the positive diagonal of $D \mp W$).
+For $\sigma \in S_n$, let $\mathcal{C}(\sigma)$ denote its set of disjoint cycles on $\{1, \dots, n\}$, and let $\operatorname{odd}(\sigma) := |\{C \in \mathcal{C}(\sigma) : |C| \ge 3 \text{ is odd}\}|$ count its odd cycles of length at least~$3$. To support inductive vertex deletion on subgraphs, we call a triple $(V, W, D)$ a \emph{substochastic weighted graph} of order $n \ge 1$ if $W \in \mathbb{R}_{\ge 0}^{n \times n}$ is symmetric with zero diagonal and $D = \diag(d_1, \dots, d_n)$ satisfies $d_i > 0$ and $d_i \ge \sum_{j=1}^n w_{ij}$ for every $i \in V$ (writing $\Delta_i := d_i - \sum_{j=1}^n w_{ij} \ge 0$ for the diagonal slack; admissible weighted graphs correspond to $n \ge 2$ and $\Delta_i = 0$ for all $i$). Set $\Phi(V, W, D) := \per(D - W)/\per(D + W) = \per(I_n - P)/\per(I_n + P)$ where $P := D^{-1}W$.
 
-\begin{theorem}[Structural properties and reversibility dichotomy]\label{thm:gibbs}
-Let $G = (V, W)$ be an admissible weighted graph of order $n \ge 2$ with degree matrix $D = \diag(d_1, \dots, d_n)$ and edge set $E = \{\{i, j\} : 1 \le i < j \le n,\, w_{ij} > 0\}$.
+\begin{theorem}[Structural properties, substochastic positivity, and reversibility dichotomy]\label{thm:gibbs}
+Let $(V, W, D)$ be a substochastic weighted graph of order $n \ge 1$ with support edge set $E = \{\{i, j\} : 1 \le i < j \le n,\, w_{ij} > 0\}$ and diagonal slacks $\Delta_i = d_i - \sum_{j=1}^n w_{ij} \ge 0$.
 \begin{enumerate}
 \item \emph{Gibbs cycle-cover expectation:} Define nonnegative cycle weights on $S_n$ by
 \begin{equation}\label{eq:omega}
-  \Omega_G(\sigma) := \prod_{i : \sigma(i) = i} d_i \prod_{j : \sigma(j) \ne j} w_{j,\sigma(j)} \ge 0, \qquad Z_G := \sum_{\sigma \in S_n} \Omega_G(\sigma) = \per(D + W) \ge \prod_{i=1}^n d_i > 0.
+  \Omega(\sigma) := \prod_{i : \sigma(i) = i} d_i \prod_{j : \sigma(j) \ne j} w_{j,\sigma(j)} \ge 0, \qquad Z := \sum_{\sigma \in S_n} \Omega(\sigma) = \per(D + W) \ge \prod_{i=1}^n d_i > 0.
 \end{equation}
-Then $\per(D - W) = \sum_{\sigma \in S_n} (-1)^{\operatorname{odd}(\sigma)} \Omega_G(\sigma)$, so $\Phi(G) = \mathbb{E}_{\sigma \sim \mathbb{P}_G}[(-1)^{\operatorname{odd}(\sigma)}] \le 1$ under $\mathbb{P}_G(\sigma) := \Omega_G(\sigma)/Z_G$, with $\Phi(G) = 1$ if and only if $(V, E)$ is bipartite.
-\item \emph{Bargmann--Fock norm representation and strict positivity:} Fix an arbitrary orientation $e = (u_e \to v_e)$ for each $e \in E$, and on $\mathbb{C}^E$ define the linear forms
+Then $\per(D - W) = \sum_{\sigma \in S_n} (-1)^{\operatorname{odd}(\sigma)} \Omega(\sigma)$, so $\Phi(V, W, D) = \mathbb{E}_{\sigma \sim \mathbb{P}}[(-1)^{\operatorname{odd}(\sigma)}] \le 1$ under $\mathbb{P}(\sigma) := \Omega(\sigma)/Z$, with $\Phi(V, W, D) = 1$ if and only if $(V, E)$ is bipartite.
+\item \emph{Bargmann--Fock norm representation and principal-submatrix positivity:} Fix an orientation $e = (u_e \to v_e)$ for each $e \in E$. On $\mathbb{C}^E \times \mathbb{C}^V$ define
 \[
-  \ell_i^-(z) := \sum_{e \in E : u_e = i} \sqrt{w_e}\, z_e - \sum_{e \in E : v_e = i} \sqrt{w_e}\, z_e, \qquad
-  \ell_i^+(z) := \sum_{e \in E : i \in e} \sqrt{w_e}\, z_e \qquad (1 \le i \le n).
+  \ell_i^-(z, \zeta) := \sqrt{\Delta_i}\,\zeta_i + \sum_{e : u_e = i} \sqrt{w_e}\, z_e - \sum_{e : v_e = i} \sqrt{w_e}\, z_e, \qquad
+  \ell_i^+(z, \zeta) := \sqrt{\Delta_i}\,\zeta_i + \sum_{e : i \in e} \sqrt{w_e}\, z_e.
 \]
-For i.i.d.\ standard circularly symmetric complex normal variables $Z = (Z_e)_{e \in E} \sim \mathcal{CN}(0, I_{|E|})$,
+For i.i.d.\ standard circularly symmetric complex normal variables $(Z, \mathcal{Z}) \sim \mathcal{CN}(0, I_{|E| + n})$ and every nonempty subset $S \subseteq V$,
 \begin{equation}\label{eq:fock}
-  \per(D - W) = \mathbb{E}\!\left[\prod_{i=1}^n \bigl|\ell_i^-(Z)\bigr|^2\right] > 0, \qquad
-  \per(D + W) = \mathbb{E}\!\left[\prod_{i=1}^n \bigl|\ell_i^+(Z)\bigr|^2\right] > 0,
+  \per\bigl((D - W)[S]\bigr) = \mathbb{E}\!\left[\prod_{i \in S} \bigl|\ell_i^-(Z, \mathcal{Z})\bigr|^2\right] > 0, \quad
+  \per\bigl((D + W)[S]\bigr) = \mathbb{E}\!\left[\prod_{i \in S} \bigl|\ell_i^+(Z, \mathcal{Z})\bigr|^2\right] > 0.
 \end{equation}
-so $\Phi(G) \in (0, 1]$ holds strictly for every admissible weighted graph.
-\item \emph{Scale invariance, multiplicativity, and universal exponential floor:} $\Phi(V, cW) = \Phi(V, W)$ for every $c > 0$, $\Phi(G_1 \sqcup G_2) = \Phi(G_1)\Phi(G_2)$ for disjoint unions, and the sequence $f(n)$ in~\eqref{eq:floor} satisfies $f(n) \ge (3/4)^{n/3}$ for all $n \ge 2$ (with equality if and only if $3 \mid n$).
+In particular, $\Phi(V, W, D) \in (0, 1]$ holds strictly, and for any vertex $v_0 \in V$ whose diagonal is written as $d_{v_0} = \tilde{d}_{v_0} + \delta$ with $\tilde{d}_{v_0} \ge \sum_j w_{v_0 j}$ and $\alpha := \delta / d_{v_0} \in [0, 1]$, normalized sub-permanents $L_0 := \per(I_n - P)$, $Q_0 := \per(I_n + P)$ satisfy the convex degree-splitting identity
+\begin{equation}\label{eq:split}
+  L_0 = (1 - \alpha)\widetilde{L}_0 + \alpha L_0', \qquad Q_0 = (1 - \alpha)\widetilde{Q}_0 + \alpha Q_0',
+\end{equation}
+where $L_0', Q_0'$ delete row and column $v_0$, and $\widetilde{L}_0, \widetilde{Q}_0$ replace $d_{v_0}$ by $\tilde{d}_{v_0}$ when $\alpha < 1$ (with $(1 - \alpha)\widetilde{L}_0 := 0$ when $\alpha = 1$).
+\item \emph{Scale invariance, multiplicativity, and universal exponential floor:} $\Phi(V, cW, cD) = \Phi(V, W, D)$ for all $c > 0$, $\Phi(G_1 \sqcup G_2) = \Phi(G_1)\Phi(G_2)$ for disjoint unions, and $f(n)$ in~\eqref{eq:floor} satisfies $f(n) \ge (3/4)^{n/3}$ for all $n \ge 2$ (equality iff $3 \mid n$).
 \item \emph{Necessity of reversibility:} Dropping symmetry of $W$ allows $\per(I_n - P)$ to vanish on irreducible stochastic matrices: for the directed $3$-cycle permutation matrix $C_3$ ($P_{12} = P_{23} = P_{31} = 1$, other entries~$0$), $\per(I_3 - C_3) = 0$ whereas $\per(I_3 + C_3) = 2$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) For each $\sigma \in S_n$, a fixed point $i = \sigma(i)$ contributes $+d_i$ in both $D - W$ and $D + W$, while a cycle $C = (i_1, \dots, i_k)$ of length $k \ge 2$ contributes $\prod_{r=1}^k (-w_{i_r, i_{r+1}}) = (-1)^k \prod_{r=1}^k w_{i_r, i_{r+1}}$ in $D - W$. Since $(-1)^k = +1$ for even $k$ and $-1$ for odd $k \ge 3$, multiplying over $C \in \mathcal{C}(\sigma)$ gives $(-1)^{\operatorname{odd}(\sigma)} \Omega_G(\sigma)$, whence $\Phi(G) = \mathbb{E}_{\mathbb{P}_G}[(-1)^{\operatorname{odd}(\sigma)}] \le 1$. Notice $\Omega_G(\mathrm{id}) = \prod_{i=1}^n d_i > 0$. If $(V, E)$ is bipartite, it has no odd cycles, so $\Omega_G(\sigma) > 0 \implies \operatorname{odd}(\sigma) = 0$, giving $\Phi(G) = 1$. Conversely, if $(V, E)$ is not bipartite, choose a simple odd cycle $C = (v_1, \dots, v_{2m+1})$ in $(V, E)$ and define $\sigma_C \in S_n$ to cycle $v_1 \mapsto v_2 \mapsto \dots \mapsto v_{2m+1} \mapsto v_1$ while fixing every $v \notin C$. Because $d_v > 0$ for all $v \notin C$ and $w_{v_r, v_{r+1}} > 0$ along $C$, we have $\Omega_G(\sigma_C) > 0$ and $\operatorname{odd}(\sigma_C) = 1$, so $\per(D - W) \le Z_G - 2\Omega_G(\sigma_C) < Z_G$ and $\Phi(G) < 1$.
+(1) Fixed points $i = \sigma(i)$ contribute $+d_i$ in both $D - W$ and $D + W$, while a cycle $C = (i_1, \dots, i_k)$ of length $k \ge 2$ contributes $(-1)^k \prod_{r=1}^k w_{i_r, i_{r+1}}$ in $D - W$, which has sign $+1$ for even $k$ and $-1$ for odd $k \ge 3$. Multiplying over $C \in \mathcal{C}(\sigma)$ gives $\per(D - W) = \sum_{\sigma \in S_n} (-1)^{\operatorname{odd}(\sigma)} \Omega(\sigma)$ and $\Phi \le 1$. Note $\Omega(\mathrm{id}) = \prod_{i=1}^n d_i > 0$. If $(V, E)$ is bipartite, $\Omega(\sigma) > 0 \implies \operatorname{odd}(\sigma) = 0$, so $\Phi = 1$; conversely, if $(V, E)$ contains a simple odd cycle $C = (v_1, \dots, v_{2m+1})$, cycling $C$ and fixing $V \setminus V(C)$ gives $\sigma_C \in S_n$ with $\Omega(\sigma_C) > 0$ and $\operatorname{odd}(\sigma_C) = 1$, so $\per(D - W) \le Z - 2\Omega(\sigma_C) < Z$.
 
-(2) Let $B_-, B_+ \in \mathbb{R}^{|E| \times n}$ be the oriented and unoriented weighted incidence matrices with columns $b_i^-, b_i^+$ defined by $\ell_i^\mp(z) = \langle b_i^\mp, z \rangle$. Direct inner-product evaluation gives $B_-^T B_- = D - W$ and $B_+^T B_+ = D + W$. Under $Z \sim \mathcal{CN}(0, I_{|E|})$, the vector $X^\mp := (\ell_1^\mp(Z), \dots, \ell_n^\mp(Z))$ is zero-mean circularly symmetric complex normal with covariance $\mathbb{E}[X_i^\mp \overline{X_j^\mp}] = (B_\mp^T B_\mp)_{ij}$. By the complex Wick (Isserlis) theorem, $\mathbb{E}[\prod_{i=1}^n |X_i^\mp|^2] = \sum_{\sigma \in S_n} \prod_{i=1}^n \mathbb{E}[X_i^\mp \overline{X_{\sigma(i)}^\mp}] = \per(B_\mp^T B_\mp)$, proving both identities in~\eqref{eq:fock}. Since $d_i = \|b_i^\mp\|_2^2 > 0$ for every $i$, each linear form $\ell_i^-(z)$ is not identically zero on $\mathbb{C}^E$. Because $\mathbb{C}[z_e : e \in E]$ is an integral domain, $F_-(z) := \prod_{i=1}^n \ell_i^-(z)$ is a nonzero homogeneous polynomial, so $\{z \in \mathbb{C}^E : F_-(z) = 0\}$ has Lebesgue measure zero and $\mathbb{E}[|F_-(Z)|^2] > 0$.
+(2) Writing $\ell_i^\mp(z, \zeta) = \langle b_i^\mp, (z, \zeta) \rangle$ for real columns $b_i^\mp \in \mathbb{R}^{|E| + n}$, direct inner products give $\langle b_i^-, b_j^- \rangle = (D - W)_{ij}$ and $\langle b_i^+, b_j^+ \rangle = (D + W)_{ij}$, with $\|b_i^\mp\|_2^2 = \Delta_i + \sum_{j=1}^n w_{ij} = d_i > 0$. Restricted to $S \subseteq V$, $(X_i^\mp)_{i \in S} = (\ell_i^\mp(Z, \mathcal{Z}))_{i \in S}$ is zero-mean circularly symmetric complex normal with covariance $(D \mp W)[S]$, so the complex Wick (Isserlis) theorem gives~\eqref{eq:fock}. Since $\|b_i^-\|_2^2 = d_i > 0$, each linear form $\ell_i^-$ is nonzero; because $\mathbb{C}[z, \zeta]$ is an integral domain, $\prod_{i \in S} \ell_i^-$ vanishes only on a Lebesgue-null set, proving strict positivity in~\eqref{eq:fock}. For~\eqref{eq:split}, cofactor expansion of $\per(D \mp W)$ along row $v_0$ using $d_{v_0} = \tilde{d}_{v_0} + \delta$ gives $\per(D \mp W) = \per(\widetilde{D} \mp W) + \delta \per((D \mp W)[V \setminus \{v_0\}])$; dividing by $\prod_{i=1}^n d_i = \frac{d_{v_0}}{\tilde{d}_{v_0}} (\tilde{d}_{v_0} \prod_{i \ne v_0} d_i)$ when $\alpha < 1$ (and noting $\tilde{d}_{v_0} = 0 \implies w_{v_0 j} = 0$ for all $j \implies L_0 = L_0', Q_0 = Q_0'$ when $\alpha = 1$) yields~\eqref{eq:split}.
 
-(3) Homogeneous scaling $\per(cM) = c^n \per(M)$ gives $\Phi(V, cW) = \Phi(V, W)$, and block-diagonal permanent factorization $\per(M_1 \oplus M_2) = \per(M_1)\per(M_2)$ gives $\Phi(G_1 \sqcup G_2) = \Phi(G_1)\Phi(G_2)$. For $f(n) \ge (3/4)^{n/3}$: at $n = 2$, $1^3 > (3/4)^2 = 9/16$; for $n = 3q$ ($q \ge 1$), $f(3q)^3 = (3/4)^{3q}$; for $n = 3q + 1$, $7^3 \cdot 3^4 = 27{,}783 < 32{,}000 = 5^3 \cdot 4^4$, so $(5/7)^3 > (3/4)^4$; and for $n = 3q + 2$, $276^3 \cdot 3^5 = 5{,}108{,}971{,}968 < 6{,}483{,}584{,}000 = 185^3 \cdot 4^5$, so $(185/276)^3 > (3/4)^5$ (verified for all $n \ge 2$ in Lean as \code{frustrationFloor\_cube\_ge\_three\_quarters\_pow}).
-
-(4) For $I_3 \mp C_3$, the only two permutations in $S_3$ avoiding zero entries are the identity (product $1^3 = 1$) and the $3$-cycle $(1\,2\,3)$ (product $(\mp 1)^3 = \mp 1$), yielding $\per(I_3 - C_3) = 1 - 1 = 0$ and $\per(I_3 + C_3) = 1 + 1 = 2$.
+(3)--(4) Homogeneous scaling and block-diagonal permanent factorization give scale invariance and component multiplicativity. As in Lean theorem \code{frustrationFloor\_cube\_ge\_three\_quarters\_pow}, $f(2)^3 = 1 > (3/4)^2$, $f(3q)^3 = (3/4)^{3q}$, $(5/7)^3 = \frac{125}{343} > \frac{81}{256} = (3/4)^4$ ($32{,}000 > 27{,}783$), and $(185/276)^3 > (3/4)^5$ ($6{,}483{,}584{,}000 > 5{,}108{,}971{,}968$). Finally, on $I_3 \mp C_3$, only the identity (product $1$) and $(1\,2\,3)$ (product $\mp 1$) avoid zero entries, giving $\per(I_3 - C_3) = 0$ and $\per(I_3 + C_3) = 2$.
 \end{proof}
 
-\section{Weighted Order \texorpdfstring{$n = 3$}{n = 3} and Arbitrary-Order Weighted Pseudoforests}\label{sec:unicyclic}
+\section{Weighted Order \texorpdfstring{$n = 3$}{n = 3}, Arbitrary-Order Weighted Cacti, and Windmills}\label{sec:cactus}
 
-A graph is a \emph{unicyclic graph} if it is connected and contains exactly one cycle, and a \emph{pseudoforest} if every connected component contains at most one cycle.
+A graph is \emph{unicyclic} if it is connected and contains exactly one simple cycle, and a \emph{cactus graph} if every edge belongs to at most one simple cycle (equivalently, every biconnected block is either a bridge edge or a simple cycle). For any graph $G$, let $\nu_{\mathrm{odd}}(G)$ denote its \emph{odd-cycle vertex-packing number}: the maximum number of pairwise vertex-disjoint odd cycles in $G$. Clearly $\nu_{\mathrm{odd}}(G) \le \lfloor n/3 \rfloor$ on $n$ vertices, and $\nu_{\mathrm{odd}}(G) \le \lfloor n/5 \rfloor$ if $G$ is triangle-free.
 
-\begin{theorem}[Weighted $n = 3$, weighted unicyclic graphs, and pseudoforests]\label{thm:unicyclic}
+\begin{theorem}[Weighted $n = 3$, unicyclic graphs, and weighted cacti]\label{thm:cactus}
 \begin{enumerate}
 \item \emph{Weighted $n = 3$:} For every admissible weighted $3$-vertex graph $G$ with edge weights $a = w_{12}, b = w_{13}, c = w_{23} \ge 0$,
 \begin{equation}\label{eq:n3sos}
   4\per(D - W) - 3\per(D + W) = 2\bigl(c(a - b)^2 + b(a - c)^2 + a(b - c)^2\bigr) \ge 0,
 \end{equation}
 so $\Phi(G) \ge 3/4 = f(3)$, with equality if and only if $a = b = c > 0$.
-\item \emph{Weighted unicyclic graphs of arbitrary order:} Let $G = (V, W)$ be a connected admissible weighted unicyclic graph of order $n \ge 3$ whose unique cycle $C = (v_1, \dots, v_k)$ has length $k \ge 3$.
+\item \emph{Weighted unicyclic graphs:} Let $G = (V, W)$ be a connected admissible weighted unicyclic graph of order $n \ge 3$ whose unique cycle $C = (v_1, \dots, v_k)$ has length $k \ge 3$.
 \begin{itemize}
 \item If $k$ is even, $\Phi(G) = 1$.
-\item If $k = 2m + 1 \ge 3$ is odd, then $\Phi(G) \ge 3/4$, with equality if and only if $n = 3$ and $G = c K_3$ ($c > 0$). In particular, $\Phi(G) > 3/4 > f(n)$ strictly for every $n \ge 4$.
-\item If $k = 2m + 1 \ge 5$ is odd, then $\Phi(G) \ge \frac{20}{21} = \Phi(C_5)$, with equality if and only if $n = 5$ and $G = c C_5$ ($c > 0$). More generally, the unweighted odd cycle $C_{2m+1}$ satisfies the companion-Pell formula
+\item If $k = 2m + 1 \ge 3$ is odd, $\Phi(G) \ge 3/4$ (equality iff $n = 3$ and $G = c K_3$), and if $k = 2m + 1 \ge 5$, $\Phi(G) \ge 20/21 = \Phi(C_5)$ (equality iff $n = 5$ and $G = c C_5$). On unweighted $C_{2m+1}$,
 \begin{equation}\label{eq:pell}
   \Phi(C_{2m+1}) = \frac{(1 + \sqrt{2})^{2m+1} + (1 - \sqrt{2})^{2m+1} - 2}{(1 + \sqrt{2})^{2m+1} + (1 - \sqrt{2})^{2m+1} + 2}.
 \end{equation}
 \end{itemize}
-\item \emph{Weighted pseudoforests:} Conjecture~\ref{conj:main} (both inequality~\eqref{eq:conj} and its equality characterization) holds unconditionally for every admissible weighted pseudoforest of every order $n \ge 2$.
+\item \emph{Weighted cactus packing bound and Conjecture~\ref{conj:main} on cacti:} Every substochastic weighted cactus graph $(V, W, D)$ of order $n \ge 1$ satisfies
+\begin{equation}\label{eq:cactus_pack}
+  \Phi(V, W, D) \ge \left(\frac{3}{4}\right)^{\nu_{\mathrm{odd}}(G)}, \qquad \text{and} \qquad
+  \Phi(V, W, D) \ge \left(\frac{20}{21}\right)^{\nu_{\mathrm{odd}}(G)} \text{ if } G \text{ is triangle-free}.
+\end{equation}
+Consequently, every admissible weighted cactus graph $G = (V, W)$ of order $n \ge 2$ satisfies Conjecture~\ref{conj:main}: $\Phi(G) \ge (3/4)^{\lfloor n/3 \rfloor} \ge f(n)$, with equality $\Phi(G) = f(n)$ for $n \ge 3$ if and only if $3 \mid n$ and $(V, W)$ is a vertex-disjoint union of $n/3$ equilaterally weighted triangles $c_1 K_3 \sqcup \dots \sqcup c_q K_3$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) Expanding the six permutations of $S_3$ on $D \mp W$ gives
-\[
-  \per(D \mp W) = (a + b)(a + c)(b + c) + a^2(b + c) + b^2(a + c) + c^2(a + b) \mp 2abc.
-\]
-Hence $4\per(D - W) - 3\per(D + W) = (a+b)(a+c)(b+c) + a^2(b+c) + b^2(a+c) + c^2(a+b) - 14abc = 2\bigl(c(a^2 - 2ab + b^2) + b(a^2 - 2ac + c^2) + a(b^2 - 2bc + c^2)\bigr)$, proving~\eqref{eq:n3sos}. Under $d_1 = a+b > 0$, $d_2 = a+c > 0$, $d_3 = b+c > 0$, at most one of $a, b, c$ can vanish; if say $c = 0$, then $a > 0$ and $b > 0$, so $b(a-c)^2 + a(b-c)^2 = ba^2 + ab^2 > 0$. Thus~\eqref{eq:n3sos} vanishes if and only if $a = b = c > 0$.
+(1) Direct $S_3$ expansion gives $\per(D \mp W) = (a+b)(a+c)(b+c) + a^2(b+c) + b^2(a+c) + c^2(a+b) \mp 2abc$, yielding~\eqref{eq:n3sos} (\code{gap3\_sos\_identity}). Since $d_1 = a+b > 0, d_2 = a+c > 0, d_3 = b+c > 0$, at most one weight can vanish; if $c = 0$, then $a, b > 0$ and $ba^2 + ab^2 > 0$, so equality holds iff $a = b = c > 0$ (\code{conjecture\_n3\_eq\_iff}).
 
-(2) Let $P = D^{-1}W$. For each edge $e = \{x, y\} \in E(G)$, set $t_e := w_{xy}/\sqrt{d_x d_y} \in (0, 1)$, so $P_{xy}P_{yx} = t_e^2$. In $\per(I_n \mp P)$, every permutation $\sigma \in S_n$ with nonzero weight decomposes into fixed points, disjoint $2$-cycles $(x\,y)$ along edges of $G$ (each contributing $(\mp P_{xy})(\mp P_{yx}) = +t_e^2$ to \emph{both} $I_n - P$ and $I_n + P$), and---only when $\sigma$ traverses the unique cycle $C$---one of the two directed $k$-cycles on $C$ paired with a matching on the forest $G \setminus V(C)$. Writing $Z_{\mathrm{match}}(H) := \sum_{M \subseteq E(H)\text{ matching}} \prod_{e \in M} t_e^2 \ge 1$ for any subgraph $H$ and $\pi_C := \prod_{e \in C} t_e > 0$, when $k$ is even both orientations of $C$ have even length and contribute $+2 Z_{\mathrm{match}}(G \setminus V(C))\,\pi_C$ to both $\per(I_n - P)$ and $\per(I_n + P)$, so $\Phi(G) = 1$. Assume now that $k = 2m + 1 \ge 3$ is odd; then the two orientations of $C$ carry sign $(-1)^k = -1$ in $I_n - P$ and $+1$ in $I_n + P$, giving
-\[
+(2) Set $t_e := w_{xy}/\sqrt{d_x d_y} \in (0, 1)$ for $e = \{x, y\} \in E(G)$, and define the matching polynomial $Z_{\mathrm{match}}(H) := \sum_{M \subseteq E(H)} \prod_{e \in M} t_e^2 \ge 1$ summed over all matchings $M$ of $H$. On a unicyclic graph $G$ with unique cycle $C$ of length $k$ and $\pi_C := \prod_{e \in C} t_e$, every permutation in $\per(I_n \mp P)$ decomposes into fixed points and $2$-cycles (weight $+t_e^2$ in both $I_n - P$ and $I_n + P$), or one of the two directed $k$-cycles on $C$ paired with a matching of $G \setminus V(C)$. Even $k$ gives $\Phi(G) = 1$; odd $k = 2m + 1$ gives
+\begin{equation}\label{eq:uniphi}
   \Phi(G) = \frac{Z_{\mathrm{match}}(G) - 2 Z_{\mathrm{match}}(G \setminus V(C))\,\pi_C}{Z_{\mathrm{match}}(G) + 2 Z_{\mathrm{match}}(G \setminus V(C))\,\pi_C}.
-\]
-Every matching $M_1$ on $C$ and every matching $M_2$ on $G \setminus V(C)$ are vertex-disjoint, so $M_1 \cup M_2$ is a matching of $G$; therefore
-\begin{equation}\label{eq:zfact}
-  Z_{\mathrm{match}}(G) \ge Z_{\mathrm{match}}(G \setminus V(C))\,Z_{\mathrm{match}}(C),
 \end{equation}
-with equality if and only if $G$ has no edge connecting $V(C)$ to $V \setminus V(C)$, which by connectedness holds iff $V = V(C)$ ($n = k$). Set $u := \pi_C^{1/k} > 0$. Along $C$, each vertex $v_r$ has degree $d_{v_r} = w_{v_{r-1}v_r} + w_{v_r v_{r+1}} + s_r \ge 2\sqrt{w_{v_{r-1}v_r} w_{v_r v_{r+1}}}$ by AM--GM (where $s_r \ge 0$ is the weight of pendant edges at $v_r$). Multiplying over $r = 1, \dots, k$ gives $\pi_C = \prod_{r=1}^k (w_{v_r v_{r+1}}/d_{v_r}) \le 2^{-k}$, so $0 < u \le 1/2$, with $u = 1/2$ iff $s_1 = \dots = s_k = 0$ ($n = k$) and all cycle weights are equal.
+Disjointness of $C$ and $G \setminus V(C)$ yields $Z_{\mathrm{match}}(G) \ge Z_{\mathrm{match}}(G \setminus V(C)) Z_{\mathrm{match}}(C)$ (with equality for connected $G$ iff $V = V(C)$). At each $v_r \in V(C)$, AM--GM gives $d_{v_r} \ge w_{v_{r-1}v_r} + w_{v_r v_{r+1}} \ge 2\sqrt{w_{v_{r-1}v_r} w_{v_r v_{r+1}}}$, so $u := \pi_C^{1/k} \in (0, 1/2]$ (with $u = 1/2$ iff $V = V(C)$ and all cycle weights coincide). For $k \ge 3$, single-edge matchings on $C$ give $Z_{\mathrm{match}}(C) \ge 1 + \sum_{e \in C} t_e^2 \ge 1 + k u^2 \ge 1 + 3u^2$; since $u^k \le u^3$ on $(0, 1/2]$,
+\begin{equation}\label{eq:u3}
+  4(1 + 3u^2 - 2u^3) - 3(1 + 3u^2 + 2u^3) = 1 + 3u^2 - 14u^3 = (1 - 2u)(1 + 2u + 7u^2) \ge 0,
+\end{equation}
+vanishing iff $k = 3, u = 1/2, n = 3$, i.e.\ $G = c K_3$. For $k \ge 5$, the $\frac{k(k-3)}{2} \ge 5$ non-adjacent edge pairs on $C$ have geometric mean $u^4$, giving $Z_{\mathrm{match}}(C) \ge 1 + k u^2 + \frac{k(k-3)}{2}u^4 \ge 1 + 5u^2 + 5u^4$, and
+\begin{align}\label{eq:u5}
+  21(1 + 5u^2 + 5u^4 - 2u^5) - 20(1 + 5u^2 + 5u^4 + 2u^5) &= 1 + 5u^2 + 5u^4 - 82u^5 \\
+  &= (1 - 2u)(1 + 2u + 9u^2 + 18u^3 + 41u^4) \ge 0\nonumber
+\end{align}
+on $(0, 1/2]$, vanishing iff $k = 5, u = 1/2, n = 5$, i.e.\ $G = c C_5$ (\code{unicyclic\_triangle\_matching\_bound}, \code{unicyclic\_pentagon\_matching\_bound}). On unweighted $C_k$ ($t_e = 1/2$), the recurrence $a_k = 2a_{k-1} + a_{k-2}$ ($a_1 = 2, a_2 = 6$) gives $2^k Z_{\mathrm{match}}(C_k) = (1 + \sqrt{2})^k + (1 - \sqrt{2})^k$, yielding~\eqref{eq:pell}.
 
-For any odd $k \ge 3$, summing the empty matching and the $k$ single-edge matchings of $C$ and applying $k$-term AM--GM gives $Z_{\mathrm{match}}(C) \ge 1 + \sum_{e \in C} t_e^2 \ge 1 + k u^2 \ge 1 + 3 u^2$. Since $u^k \le u^3$ on $(0, 1/2]$, we have $\frac{2\pi_C}{Z_{\mathrm{match}}(G)/Z_{\mathrm{match}}(G\setminus V(C))} \le \frac{2u^3}{1 + 3u^2}$, and
-\[
-  4\bigl((1 + 3u^2) - 2u^3\bigr) - 3\bigl((1 + 3u^2) + 2u^3\bigr) = 1 + 3u^2 - 14u^3 = (1 - 2u)(1 + 2u + 7u^2) \ge 0
-\]
-for all $u \in (0, 1/2]$, vanishing iff $k = 3$, $u = 1/2$, and equality holds in~\eqref{eq:zfact} (which forces $n = 3$ and $G = c K_3$). For $k \ge 5$, $C$ also contains $\frac{k(k-3)}{2} \ge 5$ two-edge matchings (pairs of non-adjacent cycle edges). Because every edge of $C$ lies in exactly $k - 3$ such pairs, the product of $t_e^2 t_f^2$ over all $\frac{k(k-3)}{2}$ non-adjacent pairs equals $(\prod_{e \in C} t_e^2)^{k-3} = u^{2k(k-3)}$, so their geometric mean is $u^4$. By AM--GM across singletons and non-adjacent pairs, $Z_{\mathrm{match}}(C) \ge 1 + k u^2 + \frac{k(k-3)}{2} u^4 \ge 1 + 5u^2 + 5u^4$. Since $u^k \le u^5$ for $u \in (0, 1]$ and $k \ge 5$, we have $\frac{2u^k}{Z_{\mathrm{match}}(C)} \le \frac{2u^5}{1 + 5u^2 + 5u^4}$, and
-\[
-  21\bigl((1 + 5u^2 + 5u^4) - 2u^5\bigr) - 20\bigl((1 + 5u^2 + 5u^4) + 2u^5\bigr) = (1 - 2u)(1 + 2u + 9u^2 + 18u^3 + 41u^4) \ge 0
-\]
-for all $u \in (0, 1/2]$, with equality iff $k = 5$, $u = 1/2$, and $n = 5$, i.e.\ $G = c C_5$ (formalized as \code{unicyclic\_triangle\_matching\_bound} and \code{unicyclic\_pentagon\_matching\_bound}). Finally, on unweighted $C_k$ ($t_e = 1/2$), the Lucas matching sum $Z_{\mathrm{match}}(C_k) = \sum_{j=0}^{\lfloor k/2 \rfloor} \frac{k}{k-j}\binom{k-j}{j} 4^{-j}$ satisfies $2^k Z_{\mathrm{match}}(C_k) = (1 + \sqrt{2})^k + (1 - \sqrt{2})^k$ (both sides satisfy $a_k = 2 a_{k-1} + a_{k-2}$ with $a_1 = 2, a_2 = 6$), while $2^k(2\pi_C) = 2$, giving~\eqref{eq:pell}.
+(3) We prove~\eqref{eq:cactus_pack} by induction on the number $m_{\mathrm{odd}}(G)$ of odd cycles in the cactus $G$, writing $\gamma = 3/4$ in general and $\gamma = 20/21$ when $G$ is triangle-free (with constant $\kappa := 14$ for $\gamma = 3/4$ and $\kappa := 82$ for $\gamma = 20/21$, so $(1 + \gamma)/(1 - \gamma) = \kappa/2$). If $m_{\mathrm{odd}}(G) = 0$, then $\nu_{\mathrm{odd}}(G) = 0$, $G$ is bipartite, and $\Phi(V, W, D) = 1 = \gamma^0$ by Theorem~\ref{thm:gibbs}(1). By component multiplicativity and $\nu_{\mathrm{odd}}(G_1 \sqcup G_2) = \nu_{\mathrm{odd}}(G_1) + \nu_{\mathrm{odd}}(G_2)$, we may assume $G$ is connected with $m_{\mathrm{odd}}(G) \ge 1$ and $\nu := \nu_{\mathrm{odd}}(G) \ge 1$.
 
-(3) Observe first that $f(n)$ is strictly decreasing for all $n \ge 2$, since $f(2) = 1 > f(3) = \frac{3}{4} > f(4) = \frac{5}{7} > f(5) = \frac{185}{276} > f(6) = \frac{9}{16}$ and $f(n + 3) = \frac{3}{4}f(n)$ for every $n \ge 3$. Now let $G$ be an admissible weighted pseudoforest of order $n \ge 2$ (if $n = 2$, $G = c K_2$ and $\Phi(G) = 1 = f(2)$, so assume $n \ge 3$). Separate out the $t \ge 0$ connected components of $G$ that are $3$-vertex triangles (each contributing $\ge 3/4$ by~(1), with equality iff equilateral), and let $H_1, \dots, H_p$ be all remaining connected components, with orders $m_1, \dots, m_p \ge 2$ summing to $R := n - 3t$. If $R = 0$, then $n = 3t$ and $\Phi(G) \ge (3/4)^t = f(3t)$, with equality iff every component is $c_j K_3$. Suppose $R > 0$. Every $H_j$ of order $m_j \in \{2, 3\}$ is a tree ($\Phi(H_j) = 1$), whereas every $H_j$ of order $m_j \ge 4$ is either bipartite ($\Phi(H_j) = 1 > 3/4$) or unicyclic of order $\ge 4$ ($\Phi(H_j) > 3/4$ strictly by~(2)). Let $c := |\{j : m_j \ge 4\}|$. If $c = 0$, then $\Phi(G) \ge (3/4)^t$; for $R = 2$ and $t \ge 1$ ($n = 3(t-1) + 5$), $(3/4)^t = \frac{207}{276}(3/4)^{t-1} > \frac{185}{276}(3/4)^{t-1} = f(n)$, while for $R \ge 3$ strict decrease of $f$ gives $(3/4)^t = f(3t) > f(3t + R) = f(n)$ (with $(3/4)^0 = 1 > f(n)$ when $t = 0, n \ge 3$). If $c \ge 1$, then $R \ge 4c$, so $n = 3t + R \ge 3(t + c) + c \ge 3(t + c) + 1$; by strict decrease of $f$,
+In the block-cut tree of $G$, every simple cycle is a unique cycle block. Consider the minimal subtree of the block-cut tree spanning all odd-cycle blocks of $G$, and select a leaf block $C = (v_0, v_1, \dots, v_{k-1})$ ($k \ge 3$ odd; $k \ge 5$ if $G$ is triangle-free) of that subtree, letting $v_0 \in V(C)$ be its attachment vertex toward the remaining odd cycles (or an arbitrary vertex of $C$ if $m_{\mathrm{odd}}(G) = 1$). Because $G$ is a cactus, deleting the edges $E(C)$ disconnects $G$ into $k$ pairwise vertex-disjoint subgraphs $H_0, H_1, \dots, H_{k-1}$ with $v_i \in V(H_i)$. By our leaf choice of $C$, $H_1, \dots, H_{k-1}$ contain no odd cycles (each is bipartite), whereas $m_{\mathrm{odd}}(H_0) = m_{\mathrm{odd}}(G) - 1$.
+
+For any subset $S \subseteq V$, set $L(S) := \per((I_n - P)[S]) > 0$ and $Q(S) := \per((I_n + P)[S]) > 0$ (strictly positive by Theorem~\ref{thm:gibbs}(2), with $L(\emptyset) = Q(\emptyset) = 1$). Because $H_i$ ($1 \le i \le k-1$) is bipartite, $L(V(H_i)) = Q(V(H_i)) =: Z_i > 0$ and $L(V(H_i) \setminus \{v_i\}) = Q(V(H_i) \setminus \{v_i\}) =: Z_i' > 0$; fixing $v_i$ inside $Q(V(H_i))$ shows $\rho_i := Z_i / Z_i' \ge 1$. Since $v_i$ is a cut-vertex separating $V(H_i) \setminus \{v_i\}$ from the rest of $G$, any bijection $\sigma \in S_n$ avoiding zero entries either uses no edge of $E(C)$ at $v_i$ (restricting to a permutation of $V(H_i)$) or pairs $v_i$ along $E(C)$ via a $2$-cycle matching $M \subseteq E(C)$ or one of the two directed $k$-cycles around $C$ (restricting to a permutation of $V(H_i) \setminus \{v_i\}$). Setting $L_0 := L(V(H_0))$, $Q_0 := Q(V(H_0))$, $L_0' := L(V(H_0) \setminus \{v_0\})$, $Q_0' := Q(V(H_0) \setminus \{v_0\})$, and partitioning matchings $M \subseteq E(C)$ according to whether $v_0 \in V(M)$ defines
 \[
-  f(n) \le f\bigl(3(t + c) + 1\bigr) = \frac{5}{7}\left(\frac{3}{4}\right)^{t + c - 1} < \left(\frac{3}{4}\right)^{t + c} < \Phi(G).
+  A := \sum_{\substack{M \subseteq E(C) \\ v_0 \notin V(M)}} \left(\prod_{e \in M} t_e^2\right) \prod_{\substack{1 \le i \le k-1 \\ v_i \notin V(M)}} \rho_i \ge 1, \qquad
+  B := \sum_{\substack{M \subseteq E(C) \\ v_0 \in V(M)}} \left(\prod_{e \in M} t_e^2\right) \prod_{\substack{1 \le i \le k-1 \\ v_i \notin V(M)}} \rho_i > 0,
 \]
-Thus $\Phi(G) > f(n)$ strictly whenever $R > 0$ and $n \ge 3$.
+giving the exact block decomposition
+\[
+  \frac{\per(I_n + P)}{\prod_{i=1}^{k-1} Z_i'} = A Q_0 + (B + 2\pi_C) Q_0', \qquad
+  \frac{\per(I_n - P)}{\prod_{i=1}^{k-1} Z_i'} = A L_0 + (B - 2\pi_C) L_0'.
+\]
+Note first that $B > 2\pi_C$: keeping only the two single-edge matchings $\{v_0, v_1\}$ and $\{v_0, v_{k-1}\}$ in $B$ and using $\rho_i \ge 1$ and $t_e \in (0, 1)$ gives $B \ge t_{v_0 v_1}^2 + t_{v_0 v_{k-1}}^2 \ge 2 t_{v_0 v_1} t_{v_0 v_{k-1}} > 2\pi_C$.
+
+Next, split $d_{v_0} = \tilde{d}_{v_0} + (w_{v_0 v_1} + w_{v_0 v_{k-1}})$ and set $\alpha := (w_{v_0 v_1} + w_{v_0 v_{k-1}})/d_{v_0} \in (0, 1]$. Substituting the degree-splitting identity~\eqref{eq:split} on $H_0$ yields
+\begin{align}\label{eq:cactus_ab}
+  \frac{\per(I_n + P)}{\prod_{i=1}^{k-1} Z_i'} &= (1 - \alpha) A \widetilde{Q}_0 + \bigl(\alpha A + B + 2\pi_C\bigr) Q_0', \\
+  \frac{\per(I_n - P)}{\prod_{i=1}^{k-1} Z_i'} &= (1 - \alpha) A \widetilde{L}_0 + \bigl(\alpha A + B - 2\pi_C\bigr) L_0'.\nonumber
+\end{align}
+Rescale $d_{v_0}$ on the isolated cycle $C$ to $\hat{d}_{v_0} := \alpha d_{v_0} = w_{v_0 v_1} + w_{v_0 v_{k-1}}$ (keeping $\hat{d}_{v_i} = d_{v_i}$ for $i \ge 1$), defining intrinsic cycle parameters $\hat{t}_e$. Edges of $C$ not incident to $v_0$ satisfy $t_e = \hat{t}_e$, whereas the two edges incident to $v_0$ satisfy $t_e = \sqrt{\alpha}\,\hat{t}_e$. Thus $\pi_C = \alpha \hat{\pi}_C$; every matching in $B$ uses exactly one edge at $v_0$, so $B \ge \alpha \widehat{B}_{\rho=1}$; and matchings in $A$ use no edge at $v_0$, so $\alpha A \ge \alpha \widehat{A}_{\rho=1}$. Consequently, by~\eqref{eq:u3} (for $k \ge 3$, $\kappa = 14$) and~\eqref{eq:u5} (for $k \ge 5$, $\kappa = 82$),
+\begin{equation}\label{eq:alpha_cycle}
+  \alpha A + B \ge \alpha\bigl(\widehat{A}_{\rho=1} + \widehat{B}_{\rho=1}\bigr) = \alpha Z_{\mathrm{match}}(\widehat{C}) \ge \alpha (\kappa \hat{\pi}_C) = \kappa \pi_C.
+\end{equation}
+Now observe that $(V(H_0), W_{H_0}, \widetilde{D}_{H_0})$ (when $\alpha < 1$) and $(V(H_0) \setminus \{v_0\}, W_{H_0'}, D_{H_0'})$ are substochastic weighted cacti with strictly fewer odd cycles than $G$. Every odd-cycle packing in $H_0$ has size at most $\nu$, while adding $C$ to any odd-cycle packing in $H_0 \setminus \{v_0\}$ produces a vertex-disjoint odd-cycle packing in $G$, forcing $\nu_{\mathrm{odd}}(H_0 \setminus \{v_0\}) \le \nu - 1$. By the induction hypothesis, $\widetilde{L}_0 \ge \gamma^\nu \widetilde{Q}_0$ and $L_0' \ge \gamma^{\nu - 1} Q_0'$. Since $(1 - \alpha) A \ge 0$, $\alpha A + B - 2\pi_C > 0$, and~\eqref{eq:alpha_cycle} gives $(1/\gamma)(\alpha A + B - 2\pi_C) \ge \alpha A + B + 2\pi_C$, substituting into~\eqref{eq:cactus_ab} yields $\per(I_n - P) \ge \gamma^\nu \per(I_n + P)$ (verified algebraically in Lean as \code{cactus\_triangle\_inductive\_step} and \code{cactus\_pentagon\_inductive\_step}), proving~\eqref{eq:cactus_pack}.
+
+Finally, let $G = (V, W)$ be an admissible weighted cactus of order $n \ge 2$. Since $\nu_{\mathrm{odd}}(G) \le \lfloor n/3 \rfloor$, we have $\Phi(G) \ge (3/4)^{\nu_{\mathrm{odd}}(G)} \ge (3/4)^{\lfloor n/3 \rfloor} \ge f(n)$ (because $f(2) = 1 = (3/4)^0$, $f(3q) = (3/4)^q$, $f(3q+1) = \frac{5}{7}(3/4)^{q-1} < (3/4)^q$, and $f(3q+2) = \frac{185}{276}(3/4)^{q-1} < (3/4)^q$). For $n \ge 3$, equality $\Phi(G) = f(n)$ therefore forces $n = 3q$ ($q \ge 1$) and $\nu_{\mathrm{odd}}(G) = q$. A vertex-disjoint packing of $q$ odd cycles on $3q$ vertices must consist of $q$ vertex-disjoint triangles $C_1, \dots, C_q$ partitioning $V(G)$. Suppose some connected component $G_*$ of $G$ contained $r \ge 2$ of these triangles. Applying the decomposition~\eqref{eq:cactus_ab} to a leaf odd cycle $C = C_q$ of $G_*$, all remaining $r - 1$ disjoint triangles of $G_*$ are disjoint from $V(C) \ni v_0$ and hence lie entirely inside $H_0 \setminus \{v_0\}$, giving $\nu_{\mathrm{odd}}(H_0) = \nu_{\mathrm{odd}}(H_0 \setminus \{v_0\}) = r - 1$. Moreover, connectedness of $G_*$ with $r \ge 2$ gives at least one positive-weight edge from $v_0$ into $H_0 \setminus \{v_0\}$, so $1 - \alpha > 0$. Then the stronger inductive bound $\widetilde{L}_0 \ge (3/4)^{r-1} \widetilde{Q}_0 > (3/4)^r \widetilde{Q}_0$ in~\eqref{eq:cactus_ab} (with $(1 - \alpha) A \widetilde{Q}_0 > 0$) forces $\Phi(G_*) > (3/4)^r$ strictly, a contradiction. Hence every component of $G$ is a single $3$-vertex triangle, equilateral by~(1).
 \end{proof}
 
-\section{Weighted Order \texorpdfstring{$n = 4$}{n = 4} and the Hilbert Non-SOS Obstruction}\label{sec:n4}
+Whereas $\Phi(G) = (3/4)^{\lfloor n/3 \rfloor}$ requires disconnected triangles for $n \ge 6$, the odd-cycle packing bound $\Phi(G) \ge (3/4)^{\nu_{\mathrm{odd}}(G)}$ in~\eqref{eq:cactus_pack} is sharp on \emph{connected} cacti of arbitrarily large order:
+
+\begin{proposition}[Blade-weighted friendship windmill invariance]\label{prop:windmill}
+For any $m \ge 1$ and positive blade weights $c_1, \dots, c_m > 0$, let $Wd(3, m; c_1, \dots, c_m)$ be the $(2m + 1)$-vertex cactus formed by $m$ equilateral triangles $T_1, \dots, T_m$ (where all three edges of $T_j$ have weight $c_j$) sharing one universal hub vertex $v_0$. Writing $C := \sum_{j=1}^m c_j$, we have $\nu_{\mathrm{odd}} = 1$ and
+\begin{equation}\label{eq:windmill}
+  \per\bigl(L(Wd)\bigr) = 12 \cdot 5^{m-1} C \prod_{j=1}^m c_j^2, \qquad
+  \per\bigl(Q(Wd)\bigr) = 16 \cdot 5^{m-1} C \prod_{j=1}^m c_j^2, \qquad
+  \Phi(Wd) = \frac{3}{4}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Hub $v_0$ has degree $d_0 = 2C$, and both outer vertices $u_j, w_j$ of blade $T_j$ have degree $2c_j$. In $I_{2m+1} \mp P$, each outer edge has $t_{u_j w_j}^2 = c_j^2 / (4c_j^2) = 1/4$, so every blade untouched at $v_0$ contributes $1 + 1/4 = 5/4$ independently of $c_j$. At $v_0$, a permutation either fixes $v_0$ (weight $(5/4)^m$), pairs $v_0$ along one of the two spokes of some $T_j$ (each $t_{\mathrm{spoke},j}^2 = c_j^2 / (4C c_j) = c_j / (4C)$, summing over $2m$ spokes to $\frac{1}{2}(5/4)^{m-1}$), or traverses one of the two $3$-cycles on some $T_j$ ($2\pi_{T_j} = 2 \cdot \frac{c_j}{4C} \cdot \frac{1}{2} = \frac{c_j}{4C}$, summing over $j$ to $\mp \frac{1}{4}(5/4)^{m-1}$). Thus $\per(I \mp P) = (5/4)^{m-1}(\frac{5}{4} + \frac{1}{2} \mp \frac{1}{4})$, which equals $\frac{3}{2}(5/4)^{m-1}$ and $2(5/4)^{m-1}$ respectively; multiplying by $\prod_v d_v = 2C \prod_{j=1}^m (2c_j)^2 = 2^{2m+1} C \prod_{j=1}^m c_j^2$ gives~\eqref{eq:windmill} (formalized in Lean as \code{bowtie\_weighted\_permanent\_identities}).
+\end{proof}
+
+\section{Weighted Order \texorpdfstring{$n = 4$}{n = 4} and Hilbert Non-SOS Obstructions for \texorpdfstring{$3 \nmid n$}{3 not dividing n}}\label{sec:n4}
 
 Label the six edge weights of a $4$-vertex weighted graph $G$ in opposite-pair notation as
 \[
   a = w_{12}, \quad b = w_{13}, \quad c = w_{14}, \quad x = w_{34}, \quad y = w_{24}, \quad z = w_{23},
 \]
-so that $(a, x)$, $(b, y)$, and $(c, z)$ are the three pairs of non-incident (opposite) edges and the vertex degrees are
-\[
-  d_1 = a + b + c, \qquad d_2 = a + y + z, \qquad d_3 = b + x + z, \qquad d_4 = c + x + y.
-\]
-Summing over $S_4$ yields $7\per(D - W) - 5\per(D + W) = 2 P_4(a, b, c, x, y, z)$, where $P_4$ is the $66$-term homogeneous quartic
+so $(a, x)$, $(b, y)$, and $(c, z)$ are the three opposite edge pairs and $d_1 = a + b + c$, $d_2 = a + y + z$, $d_3 = b + x + z$, $d_4 = c + x + y$. Summing over $S_4$ yields $7\per(D - W) - 5\per(D + W) = 2 P_4(a, b, c, x, y, z)$, where $P_4$ is the $66$-term homogeneous quartic
 \begin{align}\label{eq:p4}
   P_4(a, b, c, x, y, z) &:= d_1 d_2 d_3 d_4 + \bigl(a^2 d_3 d_4 + x^2 d_1 d_2 + b^2 d_2 d_4 + y^2 d_1 d_3 + c^2 d_2 d_3 + z^2 d_1 d_4\bigr) \\
   &\quad + (a x + b y + c z)^2 - 12\bigl(a b z\, d_4 + a c y\, d_3 + b c x\, d_2 + x y z\, d_1\bigr).\nonumber
 \end{align}
 
-\begin{theorem}[Complete weighted $n = 4$ solution and non-SOS octic theorem]\label{thm:n4}
-\begin{enumerate}
-\item \emph{Weighted $n = 4$ frustration bound and equality:} For all $(a, b, c, x, y, z) \in \mathbb{R}_{\ge 0}^6$, $P_4(a, b, c, x, y, z) \ge 0$. Consequently, every admissible weighted $4$-vertex graph satisfies
+\begin{theorem}[Complete weighted $n = 4$ solution via Artin SOS multipliers]\label{thm:n4}
+For all $(a, b, c, x, y, z) \in \mathbb{R}_{\ge 0}^6$, $P_4(a, b, c, x, y, z) \ge 0$. Consequently, every admissible weighted $4$-vertex graph satisfies
 \begin{equation}\label{eq:n4bound}
   \Phi(G) = \frac{\per(D - W)}{\per(D + W)} \ge \frac{5}{7} = f(4),
 \end{equation}
 with equality (under $d_1, d_2, d_3, d_4 > 0$) if and only if $a = b = c = x = y = z > 0$ ($G = c K_4$).
-\item \emph{Hilbert non-SOS obstruction:} Define the homogeneous degree-$8$ form $H_4(u_1, \dots, u_6) := P_4(u_1^2, \dots, u_6^2) \in \mathbb{R}[u_1, \dots, u_6]$. Although $H_4(u) \ge 0$ for all $u \in \mathbb{R}^6$, $H_4$ is \emph{not} a sum of squares of polynomials in $\mathbb{R}[u_1, \dots, u_6]$.
-\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) By the transitive action of $S_4$ on the six edges of $K_4$ (specifically the five vertex permutations $(1\,3)(2\,4)$, $(1\,4)$, $(1\,3)$, $(2\,3)$, and $(2\,4)$ swapping $a, b, c, y, z$ respectively with $x$, verified in Lean as \code{P4\_edge\_symmetries}), we may assume without loss of generality that $x = \min(a, b, c, x, y, z) \ge 0$. Write
-\[
-  a = x + \delta_a, \quad b = x + \delta_b, \quad c = x + \delta_c, \quad y = x + \delta_y, \quad z = x + \delta_z \qquad (\delta_a, \delta_b, \delta_c, \delta_y, \delta_z \ge 0).
-\]
-Because $P_4(x, x, x, x, x, x) \equiv 0$ and $\nabla P_4(x, \dots, x) \equiv 0$, expanding $P_4$ in powers of $x$ eliminates the $x^4$ and $x^3$ terms identically and yields (\code{P4\_shift\_identity})
+By the transitive action of $S_4$ on the six edges of $K_4$ (swapping $a, b, c, y, z$ with $x$ via $(1\,3)(2\,4)$, $(1\,4)$, $(1\,3)$, $(2\,3)$, and $(2\,4)$, verified in Lean as \code{P4\_edge\_symmetries}), assume without loss of generality that $x = \min(a, b, c, x, y, z) \ge 0$, and write $a = x + \delta_a$, $b = x + \delta_b$, $c = x + \delta_c$, $y = x + \delta_y$, $z = x + \delta_z$ with $\delta \in \mathbb{R}_{\ge 0}^5$. Because $P_4(x, \dots, x) \equiv 0$ and $\nabla P_4(x, \dots, x) \equiv 0$, the $x^4$ and $x^3$ terms cancel identically (\code{P4\_shift\_identity}):
 \begin{equation}\label{eq:shift}
   P_4(x + \delta_a, x + \delta_b, x + \delta_c, x, x + \delta_y, x + \delta_z) = Q_2(\delta)\,x^2 + Q_3(\delta)\,x + Q_4(\delta).
 \end{equation}
-First, the quadratic coefficient $Q_2(\delta)$ is globally positive definite on all of $\mathbb{R}^5$ (\code{Q2\_nonneg\_and\_zero\_iff}):
+First, $Q_2(\delta)$ is globally positive definite on $\mathbb{R}^5$ (\code{Q2\_nonneg\_and\_zero\_iff}):
 \begin{align}\label{eq:q2}
   Q_2(\delta) &= 4\delta_a^2 + 4(\delta_b - \delta_y)^2 + 4(\delta_c - \delta_z)^2 + 8(\delta_a - \delta_b - \delta_y)^2 \\
   &\quad + 8(\delta_a - \delta_c - \delta_z)^2 + 8(\delta_b + \delta_y - \delta_c - \delta_z)^2 \ge 0,\nonumber
 \end{align}
-vanishing if and only if $\delta_a = \delta_b = \delta_c = \delta_y = \delta_z = 0$.
-
-Second, view $Q_3(\delta)$ and $Q_4(\delta)$ as univariate quadratics in $\delta_a \ge 0$, writing $(b, c, y, z)$ in place of $(\delta_b, \delta_c, \delta_y, \delta_z) \in \mathbb{R}_{\ge 0}^4$ for brevity:
+vanishing iff $\delta = 0$. Second, viewing $Q_3, Q_4$ as quadratics in $\delta_a \ge 0$ and writing $(b, c, y, z)$ for $(\delta_b, \delta_c, \delta_y, \delta_z) \in \mathbb{R}_{\ge 0}^4$,
 \begin{align*}
   Q_3 &= B_2 \delta_a^2 + \bigl(6(b - z)^2 + 6(c - y)^2 - \tilde{B}_1\bigr)\delta_a + B_0,\\
   Q_4 &= A_2 \delta_a^2 + \bigl(2(c + y)(b - z)^2 + 2(b + z)(c - y)^2 - \tilde{A}_1\bigr)\delta_a + A_0,
@@ -244,77 +286,95 @@ where $B_2 := 6(b + c + y + z)$, $\tilde{B}_1 := 18(bz + cy) + 18(bc + yz) + 4(b
   A_0 &:= (b+c)(y+z)(b+z)(c+y) + b^2(y+z)(c+y) + z^2(b+c)(c+y) \\
       &\quad + y^2(b+c)(b+z) + c^2(y+z)(b+z) + (by + cz)^2.
 \end{align*}
-If $B_2 = 0$, then $b = c = y = z = 0$ and $Q_3 = 0$. When $B_2 > 0$, completing the square against the Artin multiplier $4B_2 > 0$ gives (\code{Q3\_artin\_identity})
+If $B_2 = 0$, $Q_3 = 0$; when $B_2 > 0$, multiplying by the Artin denominator $4B_2 > 0$ gives (\code{Q3\_artin\_identity})
 \[
   4 B_2 Q_3 = (2 B_2 \delta_a - \tilde{B}_1)^2 + \Delta_3(b, c, y, z) + 24 B_2 \delta_a\bigl((b - z)^2 + (c - y)^2\bigr),
 \]
-where $\Delta_3 := 4 B_2 B_0 - \tilde{B}_1^2$ admits the exact positive-integer binomial sum-of-squares decomposition (\code{diff3\_eq\_sos})
+where $\Delta_3 := 4 B_2 B_0 - \tilde{B}_1^2$ decomposes as the positive-integer binomial sum of squares (\code{diff3\_eq\_sos})
 \begin{align*}
   \Delta_3 &= 384(cz^3 + c^3z + by^3 + b^3y) + 568(c^2z^2 + b^2y^2) + 184(by - cz)^2 \\
   &\quad + 24(cyz^2 + cy^3 + bz^3 + by^2z + bc^3 + b^3c) + 186\,bc(y-z)^2 \\
   &\quad + 162\bigl(yz(b-c)^2 + cy(b-z)^2 + bz(c-y)^2\bigr) \\
-  &\quad + 126\bigl(yz(b-z)^2 + yz(c-y)^2 + cy(b-c)^2 + bz(b-c)^2\bigr) \\
   &\quad + 18\bigl(yz(y-z)^2 + cy(c-y)^2 + bz(b-z)^2 + bc(b-c)^2\bigr) \\
+  &\quad + 126\bigl(yz(b-z)^2 + yz(c-y)^2 + (cy + bz)(b-c)^2\bigr) \\
   &\quad + 102\bigl((cy + bz)(y-z)^2 + bc(b-z)^2 + bc(c-y)^2\bigr) \ge 0.
 \end{align*}
-Hence $Q_3 \ge 0$ for all $\delta \in \mathbb{R}_{\ge 0}^5$. Similarly, if $A_2 = 0$, then either $b = z = 0$ or $c = y = 0$, and in both cases $Q_4 \equiv 0$. When $A_2 > 0$, multiplying by $4 A_2 > 0$ gives (\code{Q4\_artin\_identity})
+Similarly, $A_2 = 0 \implies Q_4 = 0$, while for $A_2 > 0$ multiplying by $4 A_2 > 0$ gives (\code{Q4\_artin\_identity})
 \begin{equation}\label{eq:q4artin}
   4 A_2 Q_4 = (2 A_2 \delta_a - \tilde{A}_1)^2 + \Delta_4(b, c, y, z) + 8 A_2 \delta_a\bigl((c + y)(b - z)^2 + (b + z)(c - y)^2\bigr),
 \end{equation}
 where $\Delta_4 := 4 A_2 A_0 - \tilde{A}_1^2$ is the $32$-term positive-integer binomial sum of squares (\code{diff4\_eq\_sos})
-\begin{align}\label{eq:delta4}
+\begin{align*}
   \Delta_4 &= 32(b^3 y^3 + c^3 z^3) + 48(c^2 y z^3 + b c^3 z^2 + b^2 y^3 z + b^3 c y^2) + 24(b c^2 y z^2 + b^2 c y^2 z) \\
-  &\quad + 28(b c y z^3 + b c y^3 z + b c^3 y z + b^3 c y z) + 16(c y^2 z^3 + b y^3 z^2 + b^2 c^3 z + b^3 c^2 y) \nonumber\\
-  &\quad + 14(c^3 y z^2 + b c^2 z^3 + b^2 c y^3 + b^3 y^2 z) + 10(c y^3 z^2 + b y^2 z^3 + b^2 c^3 y + b^3 c^2 z) \nonumber\\
-  &\quad + 2\bigl(c y z^2(c-y)^2 + b y^2 z(b-z)^2 + b c^2 z(b-z)^2 + b^2 c y(c-y)^2\bigr) \nonumber\\
-  &\quad + 4\bigl(b c y z(b-c)^2 + b c y z(y-z)^2 + (c y + b z)(b c - y z)^2\bigr) \ge 0.\nonumber
-\end{align}
-Thus $Q_4 \ge 0$, and~\eqref{eq:shift} gives $P_4 \ge 0$ across $\mathbb{R}_{\ge 0}^6$ (\code{conjecture\_n4\_weighted}).
-
-For the equality case under $d_1, d_2, d_3, d_4 > 0$, suppose $P_4 = Q_2 x^2 + Q_3 x + Q_4 = 0$. If $x > 0$, then $Q_2 x^2 = 0 \implies Q_2 = 0$, so~\eqref{eq:q2} forces $\delta_a = \delta_b = \delta_c = \delta_y = \delta_z = 0$ and all six edges equal $x > 0$. We claim $x = 0$ cannot occur when $d_1, d_2, d_3, d_4 > 0$. Indeed, at $x = 0$, $d_3 = b + z > 0$ and $d_4 = c + y > 0$, so $A_2 = 2(b + z)(c + y) > 0$. If $b > 0$ and $y > 0$, then $\Delta_4 \ge 32 b^3 y^3 > 0$; if $b > 0$ and $y = 0$, then $c = d_4 > 0$, so either $z > 0$ ($\Delta_4 \ge 32 c^3 z^3 > 0$) or $z = 0$, in which case $d_2 = \delta_a > 0$ and $\tilde{A}_1 = 0$, giving $(2 A_2 \delta_a - \tilde{A}_1)^2 = (4 b c \delta_a)^2 > 0$. Symmetrically, if $b = 0$, then $z = d_3 > 0$, so either $c > 0$ ($\Delta_4 \ge 32 c^3 z^3 > 0$) or $c = 0$, where $d_1 = \delta_a > 0$ and $\tilde{A}_1 = 0$ give $(2 A_2 \delta_a)^2 > 0$. In every case $4 A_2 Q_4 > 0$, contradicting $P_4 = Q_4 = 0$ (\code{Q4\_pos\_when\_min\_zero\_and\_pos\_deg}, \code{conjecture\_n4\_eq\_iff}).
-
-(2) Suppose toward a contradiction that $H_4(u_1, \dots, u_6) = P_4(u_1^2, \dots, u_6^2) = \sum_{r=1}^N h_r(u)^2$ for polynomials $h_r \in \mathbb{R}[u_1, \dots, u_6]$. Because $H_4$ is homogeneous of degree~$8$, each $h_r$ may be taken homogeneous of degree~$4$. In $P_4(e_1, \dots, e_6)$, no variable appears to degree~$3$ or~$4$, so $\deg_{u_i}(H_4) = 4$ for every $i$. If $\bigcup_r \operatorname{supp}(h_r)$ contained any monomial with $\deg_{u_i} \ge 3$, the highest-degree occurrence of $u_i$ would square to a strictly positive multiple of $u_i^6 u_j^2$ or $u_i^8$, impossible; thus every $u^\alpha$ in every $h_r$ satisfies $0 \le \alpha_i \le 2$ and $\sum_{i=1}^6 \alpha_i = 4$.
-
-Averaging $H_4(\epsilon_1 u_1, \dots, \epsilon_6 u_6) = H_4(u)$ over all $2^6$ sign flips $\epsilon \in \{\pm 1\}^6$ annihilates cross-products between distinct parity classes $\alpha \bmod 2 \in \mathbb{F}_2^6$, splitting each $h_r$ into orthogonal parity blocks $h_{r, S}$ indexed by $S = \{i : \alpha_i = 1\}$ with $|S| \in \{0, 2, 4\}$. Moreover, in $P_4$:
-\begin{itemize}
-\item $\operatorname{coeff}_{e_i^2 e_j^2}(P_4) = 0$ whenever $e_i, e_j$ share a vertex ($12$ adjacent pairs). Since $(u_i^2 u_j^2)^2 = u_i^4 u_j^4$ cannot arise as a product of any other pair of degree-$4$ monomials with exponents $\le 2$, the coefficient of $u_i^2 u_j^2$ in $h_{r,\emptyset}$ vanishes for all $12$ adjacent pairs, leaving only the $3$ opposite-pair monomials $u_1^2 u_4^2, u_2^2 u_5^2, u_3^2 u_6^2$ in $h_{r,\emptyset}$.
-\item $\operatorname{coeff}_{e_i e_j e_k^2}(P_4) = 0$ whenever $\{e_i, e_j, e_k\}$ forms a triangle (such as $a b z^2$). Since $u_i^2 u_j^2 u_k^4$ cannot come from $h_{r,\emptyset}^2$ (whose terms use either $2$ or $4$ variables, never $3$) or from any other parity-$S$ product, the triangle monomial $u_i u_j u_k^2$ has coefficient~$0$ in $h_{r,\{i,j\}}$ for all $12$ adjacent pairs $\{i, j\}$.
-\end{itemize}
-Under $S_4$ on the $4$ vertices, the remaining $66$ even-exponent degree-$8$ monomials partition into six orbits (written in $e_i = u_i^2$):
-\begin{center}
-\small
-\begin{tabular}{@{}llllr@{}}
-\toprule
-Orbit $k$ & Representative $m$ & Graph type & Size $|O_k|$ & $\operatorname{coeff}_m(P_4)$ \\
-\midrule
-$O_1$ & $a^2 x^2$ & Opposite pair squared & $3$ & $+4$ \\
-$O_3$ & $a b c^2$ & $3$-star ($K_{1,3}$) with one edge doubled & $12$ & $+2$ \\
-$O_4$ & $a^2 b y$ & $3$-edge path with middle edge doubled & $12$ & $+2$ \\
-$O_5$ & $a b^2 y$ & $3$-edge path with end edge doubled & $24$ & $+2$ \\
-$O_6$ & $a b x y$ & $4$-cycle ($C_4$) & $3$ & $+4$ \\
-$O_7$ & $a b c z$ & Triangle with pendant edge (paw) & $12$ & $-10$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-Define the $S_4$-invariant linear functional $\Lambda : \mathbb{R}[u_1, \dots, u_6]_8 \to \mathbb{R}$ to vanish outside $\bigcup_k O_k$ and assign the constant integer value $(l_1, l_3, l_4, l_5, l_6, l_7) := (4, 9, 8, 4, 4, 6)$ to each monomial in $(O_1, O_3, O_4, O_5, O_6, O_7)$. On each surviving parity block of $h_r$ (\code{hilbert\_dual\_nonneg\_on\_all\_parity\_blocks}):
-\begin{itemize}
-\item \emph{Parity $\emptyset$:} $h_{r,\emptyset} = \alpha_1 u_1^2 u_4^2 + \alpha_2 u_2^2 u_5^2 + \alpha_3 u_3^2 u_6^2$ has $\Lambda(h_{r,\emptyset}^2) = 4(\alpha_1^2 + \alpha_2^2 + \alpha_3^2) + 8(\alpha_1\alpha_2 + \alpha_2\alpha_3 + \alpha_3\alpha_1) = 4(\alpha_1 + \alpha_2 + \alpha_3)^2 \ge 0$.
-\item \emph{Adjacent parity $\{1, 2\}$ (and its $12$ conjugates):} $h_{r,\{1,2\}} = u_1 u_2(\beta_c u_3^2 + \beta_x u_4^2 + \beta_y u_5^2)$ has $\Lambda(h_{r,\{1,2\}}^2) = 9\beta_c^2 + 4(\beta_x^2 + \beta_y^2) + 8\beta_x\beta_y + 12\beta_c(\beta_x + \beta_y) = (2\beta_x + 2\beta_y + 3\beta_c)^2 \ge 0$.
-\item \emph{Opposite parity $\{1, 4\}$ (and its $3$ conjugates):} $h_{r,\{1,4\}} = u_1 u_4(\gamma_b u_2^2 + \gamma_c u_3^2 + \gamma_y u_5^2 + \gamma_z u_6^2)$ has $\Lambda(h_{r,\{1,4\}}^2) = 8(\gamma_b^2 + \gamma_c^2 + \gamma_y^2 + \gamma_z^2) + 8(\gamma_b\gamma_y + \gamma_c\gamma_z) + 12(\gamma_b + \gamma_y)(\gamma_c + \gamma_z) = 2(\gamma_b - \gamma_y)^2 + 2(\gamma_c - \gamma_z)^2 + 6(\gamma_b + \gamma_y + \gamma_c + \gamma_z)^2 \ge 0$.
-\item \emph{Four-edge parity $|S| = 4$ ($15$ blocks):} $\Lambda((\delta_S \prod_{i \in S} u_i)^2) \in \{4\delta_S^2, 6\delta_S^2\} \ge 0$.
-\end{itemize}
-Summing over all parity blocks and all $r$ forces $\Lambda(\sum_r h_r^2) \ge 0$. Yet direct summation over the six orbits of $H_4$ gives (\code{hilbert\_dual\_strictly\_neg\_on\_P4})
-\[
-  \Lambda(H_4) = 3(4)(4) + 12(2)(9) + 12(2)(8) + 24(2)(4) + 3(4)(4) + 12(-10)(6) = 696 - 720 = -24 < 0,
-\]
-a contradiction.
+  &\quad + 28(b c y z^3 + b c y^3 z + b c^3 y z + b^3 c y z) + 16(c y^2 z^3 + b y^3 z^2 + b^2 c^3 z + b^3 c^2 y) \\
+  &\quad + 14(c^3 y z^2 + b c^2 z^3 + b^2 c y^3 + b^3 y^2 z) + 10(c y^3 z^2 + b y^2 z^3 + b^2 c^3 y + b^3 c^2 z) \\
+  &\quad + 2\bigl(c y z^2(c-y)^2 + b y^2 z(b-z)^2 + b c^2 z(b-z)^2 + b^2 c y(c-y)^2\bigr) \\
+  &\quad + 4\bigl(b c y z(b-c)^2 + b c y z(y-z)^2 + (c y + b z)(b c - y z)^2\bigr) \ge 0.
+\end{align*}
+Thus $Q_3, Q_4 \ge 0$ and $P_4 \ge 0$ (\code{conjecture\_n4\_weighted}). If $P_4 = 0$ with $d_1, d_2, d_3, d_4 > 0$, then $x > 0$ forces $Q_2 = 0 \implies \delta = 0$, whereas $x = 0$ cannot occur: at $x = 0$, $d_3 = b + z > 0$ and $d_4 = c + y > 0$ give $A_2 > 0$, and in each case ($by > 0$, $cz > 0$, or $b, c > 0, y = z = 0$ with $d_2 = \delta_a > 0$, or $y, z > 0, b = c = 0$ with $d_1 = \delta_a > 0$) either $\Delta_4 > 0$ or $(2A_2\delta_a - \tilde{A}_1)^2 = (2A_2\delta_a)^2 > 0$, forcing $Q_4 > 0$ (\code{Q4\_pos\_when\_min\_zero\_and\_pos\_deg}, \code{conjecture\_n4\_eq\_iff}).
 \end{proof}
 
-\section{Complete-Graph Asymptotics and Cospectral Separation}\label{sec:asymptotics}
+To see why Artin denominators were unavoidable in Theorem~\ref{thm:n4}, write $f(n) = p_n / q_n$ in lowest terms for $n \ge 3$ and define the degree-$2n$ homogeneous gap form in $m = \binom{n}{2}$ real variables $u = (u_e)_{e \in E(K_n)}$ by
+\begin{equation}\label{eq:hn}
+  H_n(u) := \frac{1}{2}\Bigl(q_n \per\bigl(D(u^2) - W(u^2)\bigr) - p_n \per\bigl(D(u^2) + W(u^2)\bigr)\Bigr) \in \mathbb{Z}[u_1, \dots, u_m],
+\end{equation}
+so $H_4(u) = P_4(u_1^2, \dots, u_6^2)$ and $H_5(u) = P_5(u_1^2, \dots, u_{10}^2)$ with $2 P_5 = 276\per(D - W) - 185\per(D + W)$.
 
-\begin{theorem}[Complete-graph asymptotics and $n = 12$ crossing]\label{thm:kn}
+\begin{theorem}[Hilbert non-SOS obstruction for $n = 4$, $n = 5$, and $3 \nmid n$]\label{thm:nonsos}
 \begin{enumerate}
-\item \emph{Closed form and asymptotics:} For $n \ge 2$, the complete graph $K_n$ satisfies
+\item \emph{Order $n = 4$ octic:} Although $H_4(u) \ge 0$ for all $u \in \mathbb{R}^6$, $H_4$ is not a sum of squares in $\mathbb{R}[u_1, \dots, u_6]$.
+\item \emph{Order $n = 5$ decic:} $H_5(u) = P_5(u_1^2, \dots, u_{10}^2)$ is not a sum of squares in $\mathbb{R}[u_1, \dots, u_{10}]$.
+\item \emph{Infinite lifting to all $3 \nmid n$:} For every integer $n \ge 4$ with $n \not\equiv 0 \pmod 3$ ($n = 3q + 1$ or $n = 3q + 2$, $q \ge 1$), $H_n(u)$ is not a sum of squares of polynomials in $\mathbb{R}[u_1, \dots, u_{\binom{n}{2}}]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Suppose $H_n(u) = \sum_{r=1}^N h_r(u)^2$ for homogeneous degree-$n$ forms $h_r \in \mathbb{R}[u_1, \dots, u_m]$. Because every row $i$ of $D \mp W$ is linear in the edges at $i$ and an edge $\{i, j\}$ appears only in rows $i$ and $j$, every variable $e_k = u_k^2$ has degree at most~$2$ in $H_n$ ($\deg_{u_k}(H_n) = 4$), forcing every $u^\alpha \in \operatorname{supp}(h_r)$ to satisfy $0 \le \alpha_k \le 2$ and $\sum_k \alpha_k = n$. Averaging over all $2^m$ sign flips $u_k \mapsto \pm u_k$ annihilates cross-terms between distinct parity classes $S = \{k : \alpha_k = 1\} \subseteq \{1, \dots, m\}$, decomposing $H_n = \sum_r \sum_S h_{r,S}(u)^2$ orthogonally across parity blocks. Furthermore, every monomial in $\per(D \mp W)$ spans all $n$ vertices (row $i$ must pick an edge incident to $i$), never contains two adjacent squared edges $e_k^2 e_\ell^2$ (a shared vertex $v$ cannot supply four incidences across row $v$ and its two neighbors), and never doubles an edge inside a triangle $e_{12}^2 e_{13} e_{23} \cdots$ (a $2$-cycle on $\{1,2\}$ leaves only one factor $d_3$ to supply both $e_{13}$ and $e_{23}$).
+
+(1) At $n = 4$ ($|S| \in \{0, 2, 4\}$), the $12$ adjacent pairs $u_k^2 u_\ell^2$ vanish in $h_{r,\emptyset}$ (leaving only the $3$ opposite pairs $u_1^2 u_4^2, u_2^2 u_5^2, u_3^2 u_6^2$), and the $12$ triangle terms $u_k u_\ell u_j^2$ vanish in $h_{r,\{k,\ell\}}$. Under $S_4$, the $66$ nonzero monomials of $P_4$ partition into six orbits $(O_1, O_3, O_4, O_5, O_6, O_7)$: $3$ opposite-squared $a^2 x^2$ ($+4$), $12$ claws $a b c^2$ ($+2$), $12$ middle-doubled paths $a^2 b y$ ($+2$), $24$ end-doubled paths $a b^2 y$ ($+2$), $3$ four-cycles $a b x y$ ($+4$), and $12$ paws $a b c z$ ($-10$). Define the $S_4$-invariant linear functional $\Lambda_4$ on degree-$8$ forms by assigning $(4, 9, 8, 4, 4, 6)$ to $(O_1, O_3, O_4, O_5, O_6, O_7)$ and $0$ elsewhere. Then (\code{hilbert\_dual\_nonneg\_on\_all\_parity\_blocks})
+\begin{align*}
+  \Lambda_4(h_{r,\emptyset}^2) &= 4(\alpha_1 + \alpha_2 + \alpha_3)^2 \ge 0, \qquad
+  \Lambda_4(h_{r,\{1,2\}}^2) = (2\beta_x + 2\beta_y + 3\beta_c)^2 \ge 0, \\
+  \Lambda_4(h_{r,\{1,4\}}^2) &= 2(\gamma_b - \gamma_y)^2 + 2(\gamma_c - \gamma_z)^2 + 6(\gamma_b + \gamma_y + \gamma_c + \gamma_z)^2 \ge 0,
+\end{align*}
+and $\Lambda_4(h_{r,S}^2) \in \{4\delta_S^2, 6\delta_S^2\} \ge 0$ for $|S| = 4$, yet $\Lambda_4(H_4) = 3(4)(4) + 12(2)(9) + 12(2)(8) + 24(2)(4) + 3(4)(4) + 12(-10)(6) = 696 - 720 = -24 < 0$ (\code{hilbert\_dual\_strictly\_neg\_on\_P4}), a contradiction.
+
+(2) At $n = 5$ ($10$ variables, $1{,}452$ degree-$5$ monomials in $u$ with exponents $\le 2$, $|S| \in \{1, 3, 5\}$), three rounds of diagonal zero-elimination leave exactly $792$ surviving monomials:
+\begin{itemize}
+\item \emph{Round~1 ($|S| = 1$, $300$ eliminated):} Each $u_i^2 u_j^2 u_k$ uses three variables, so $u_i^4 u_j^4 u_k^2$ has no off-diagonal $|S| = 1$ source; eliminating adjacent-squared pairs ($240$) and $4$-vertex bridged pairs $e_{12}^2 e_{34}^2 e_{23}$ ($60$) leaves only the $60$ disjoint non-bridging terms $u_{12}^2 u_{45}^2 u_{34}$ ($6$ per edge $u_k$).
+\item \emph{Round~2 ($|S| = 3$, $330$ eliminated):} An off-diagonal source for $u_a^4 u_i^2 u_j^2 u_k^2$ could only come from $|S| = 1$ factors $(u_a^2 u_i^2 u_k)(u_a^2 u_j^2 u_k)$, requiring three pairwise disjoint edges $\{e_a, e_i, e_j\}$ on $5$ vertices---impossible. Thus every $|S| = 3$ monomial missing from $P_5$ ($180$ four-vertex terms and $150$ doubled-triangle terms) vanishes.
+\item \emph{Round~3 ($|S| = 5$, $30$ eliminated):} The $4$-vertex diamond $u_{12}u_{13}u_{14}u_{23}u_{24}$ omits vertex~$5$; all $|S| \in \{1, 3\}$ sub-monomials on $\{1,2,3,4\}$ vanished in Rounds~1--2, eliminating all $30$ diamonds.
+\end{itemize}
+The $792$ nonzero monomials of $P_5$ form $13$ orbits under $S_5$ (note $P_5(1, \dots, 1) = 0$): three special orbits
+\begin{align*}
+  O_0 &: e_{12}^2 e_{13} e_{14} e_{15}\; (|O_0| = 20,\text{ coeff } +91), \qquad
+  O_1 : e_{12}^2 e_{13} e_{14} e_{25}\; (|O_1| = 60,\text{ coeff } +91), \\
+  O_8 &: e_{12} e_{13} e_{14} e_{15} e_{23}\; (|O_8| = 30,\text{ coeff } -370),
+\end{align*}
+and ten remaining orbits ($4$-edge trees/paths, disjoint-squared $e_{12}^2 e_{45}^2 e_{13}$, $K_3 \sqcup 2e_{12}$, $4$-cycles with pendant, bowties, bull graphs, and $5$-cycles). Define the $S_5$-invariant functional $\Lambda_5$ on degree-$10$ forms to vanish outside these $13$ even-exponent orbits, assigning weight $9$ to $O_0$, weight $6$ to $O_1$ and $O_8$, and weight $4$ to all other $10$ orbits. Up to $S_5$ symmetry, only four multi-dimensional parity blocks survive (verified across all $382$ parity classes by \code{anc/verify\_laplacian\_frustration.py} and in Lean as \code{hilbert\_dual\_n5\_nonneg\_on\_all\_parity\_blocks}):
+\begin{itemize}
+\item $|S| = 1$ ($S = \{e_{34}\}$, dim~$6$): all entries lie in weight-$4$ orbits, so $\Lambda_5(h_{r,S}^2) = 4\bigl(\sum_{i=1}^6 \alpha_i\bigr)^2 \ge 0$.
+\item $|S| = 3$ path ($S = \{e_{25}, e_{34}, e_{35}\}$, dim~$4$): all entries have weight~$4$, so $\Lambda_5(h_{r,S}^2) = 4\bigl(\sum_{i=1}^4 \beta_i\bigr)^2 \ge 0$.
+\item $|S| = 3$ claw ($S = \{e_{25}, e_{35}, e_{45}\}$, dim~$4$, $u_{15}^2$ vs.\ $u_{12}^2, u_{13}^2, u_{14}^2$): Gram matrix $\left(\begin{smallmatrix} 9 & 6 & 6 & 6 \\ 6 & 4 & 4 & 4 \\ 6 & 4 & 4 & 4 \\ 6 & 4 & 4 & 4 \end{smallmatrix}\right)$ is rank~$1$, giving $\Lambda_5(h_{r,S}^2) = (3\gamma_0 + 2\gamma_1 + 2\gamma_2 + 2\gamma_3)^2 \ge 0$.
+\item $|S| = 3$ disconnected ($S = \{e_{15}, e_{25}, e_{34}\}$, dim~$6$): the two $u_{35}^2, u_{45}^2$ terms have mutual weight~$6$ and cross-weight~$4$ with the four remaining weight-$4$ terms, giving $\Lambda_5(h_{r,S}^2) = 2(\delta_0 + \delta_1)^2 + 4\bigl(\sum_{i=0}^5 \delta_i\bigr)^2 \ge 0$.
+\end{itemize}
+All $|S| = 5$ blocks and the triangle $|S| = 3$ block are $1$-dimensional with weight $4$ or $6$. Because $P_5(1, \dots, 1) = 0$, the baseline weight~$4$ contributes $4 P_5(1, \dots, 1) = 0$ to $\Lambda_5(H_5)$, leaving only $(w_k - 4)$ on $O_0, O_1, O_8$ (\code{hilbert\_dual\_n5\_strictly\_neg\_on\_P5}):
+\[
+  \Lambda_5(H_5) = (9 - 4)(20)(91) + (6 - 4)(60)(91) + (6 - 4)(30)(-370) = 9{,}100 + 10{,}920 - 22{,}200 = -2{,}180 < 0.
+\]
+
+(3) Observe first that if $F(u_1, \dots, u_r) \in \mathbb{R}[u_1, \dots, u_r]$ and $v$ is an independent variable such that $v^{2d} F(u) = \sum_{\ell=1}^N g_\ell(u, v)^2$ in $\mathbb{R}[u, v]$, expanding $g_\ell(u, v) = \sum_{j \ge 0} g_{\ell,j}(u) v^j$ forces $g_{\ell,j} \equiv 0$ for all $j < d$ (otherwise the minimal $j_0 < d$ with some $g_{\ell, j_0} \ne 0$ would yield $\sum_\ell g_{\ell, j_0}(u)^2 = 0$ as the $v^{2j_0}$ coefficient) and likewise for $j > d$, whence $F(u) = \sum_\ell g_{\ell,d}(u)^2$ is a sum of squares. Now let $n = 3(q - 1) + r_0$ with $q \ge 2$ and $r_0 \in \{4, 5\}$. Partition $\{1, \dots, n\}$ into one block $B_0$ of size $r_0$ (retaining edge variables $u_1, \dots, u_{\binom{r_0}{2}}$), $(q - 1)$ blocks $B_1, \dots, B_{q-1}$ of size~$3$ (setting all $3(q - 1)$ intra-triangle edge variables equal to a single independent variable $v$), and set all inter-block edge variables to~$0$. On each $v$-weighted $K_3$, $\per(L) = 12 v^6$ and $\per(Q) = 16 v^6$. Since $f(n) = (3/4)^{q-1} f(r_0)$, the rational fraction $p_n / q_n$ equals $(3^{q-1} p_{r_0})/(4^{q-1} q_{r_0})$ up to a positive integer $\gcd$ divisor $g_q \ge 1$, so specialization yields
+\[
+  H_n\big|_{B_0 \sqcup (q-1)(v K_3)} = \frac{48^{q-1}}{g_q}\, v^{6(q-1)} H_{r_0}(u_1, \dots, u_{\binom{r_0}{2}}).
+\]
+If $H_n$ were a sum of squares, so would be its specialization and hence $H_{r_0}$, contradicting~(1) for $r_0 = 4$ and~(2) for $r_0 = 5$. (By contrast, at $n = 6$, $2K_3$ sits on the boundary where cross-edges vanish, and expanding $16\per(D - W) - 9\per(D + W)$ around equilateral $2K_3$ yields a strictly positive linear slope $+480 w_{ij} > 0$ along each of the nine cross-edges.)
+\end{proof}
+
+\section{Clique Asymptotics, Connected Crossing at \texorpdfstring{$n = 8$}{n = 8}, and Cospectrality}\label{sec:asymptotics}
+
+\begin{theorem}[Clique asymptotics and $n = 8$ connected crossing]\label{thm:kn}
+\begin{enumerate}
+\item \emph{Closed form, asymptotics, and all-order clique-partition uniqueness:} For $n \ge 2$, the complete graph $K_n$ satisfies
 \begin{equation}\label{eq:knclosed}
   \per(L(K_n)) = n!\,(-1)^n \sum_{m=0}^n \frac{(-n)^m}{m!}, \qquad
   \per(Q(K_n)) = n! \sum_{m=0}^n \frac{(n - 2)^m}{m!},
@@ -323,69 +383,91 @@ and as $n \to \infty$,
 \begin{equation}\label{eq:knasymp}
   \Phi(K_n) = \frac{e^2}{\sqrt{2\pi n}}\!\left(1 - \frac{16}{3\sqrt{2\pi n}} + O(n^{-1})\right).
 \end{equation}
-\item \emph{Connected single-clique crossing at $n = 12$:} Let $G_{12}^{\mathrm{chain}}$ be the connected simple graph on $12$ vertices consisting of four vertex-disjoint triangles $(1,2,3), (4,5,6), (7,8,9), (10,11,12)$ linked by the three single bridge edges $\{3, 4\}$, $\{6, 7\}$, and $\{9, 10\}$ ($15$ edges in total). Then
-\begin{equation}\label{eq:chain12}
-  f(12) = \frac{81}{256} < \Phi(G_{12}^{\mathrm{chain}}) = \frac{106445}{206389} \approx 0.51574939 < 0.52245696 \approx \frac{387366057}{741431525} = \Phi(K_{12}).
+Moreover, for every $n \ge 2$ and every integer partition $n = \sum_{j=1}^s m_j$ ($m_j \ge 2$), $\prod_{j=1}^s \Phi(K_{m_j}) \ge f(n)$, with equality for $n \ge 3$ iff $(m_1, \dots, m_s)$ is a permutation of the $\{3, 4, 5\}$-partition defining~\eqref{eq:floor}.
+\item \emph{Exact connected simple-graph phase transition at $n = 8$ and all $n \ge 8$:} For every $2 \le n \le 7$, $K_n$ is the unique minimizer of $\Phi(G)$ among connected simple graphs of order $n$. For every $n \ge 8$, $K_n$ fails to minimize $\Phi(G)$ among connected simple graphs of order $n$; at $n = 8$, out of all $11{,}117$ non-isomorphic connected simple graphs, exactly two satisfy $\Phi(G) < \Phi(K_8)$: the single-bridge barbell $K_4 \text{---} K_4$ (unique connected minimizer) and the single-bridge $K_3 \text{---} K_5$, obeying
+\begin{align}\label{eq:n8cross}
+  f(8) = \frac{185}{368} < \Phi(2K_4) = \frac{25}{49} &< \Phi_{\mathrm{conn}}(8) = \Phi(K_4 \text{---} K_4) = \frac{3109}{5485} \\
+  &< \Phi(K_3 \text{---} K_5) = \frac{16199}{28293} < \frac{9061}{15381} = \Phi(K_8).\nonumber
+\end{align}
+\item \emph{Connected exponential decay via transfer matrices and $K_4$-hub stars:}
+\begin{itemize}
+\item Let $G_{3k}^{\mathrm{chain}}$ ($k \ge 2$, $n = 3k$) be the connected path of $k$ vertex-disjoint triangles linked by $k - 1$ bridge edges $\{3j, 3j + 1\}$. Then
+\begin{equation}\label{eq:tm}
+  \per\bigl(L(G_{3k}^{\mathrm{chain}})\bigr) = (17,\, 5)\!\begin{pmatrix} 24 & 7 \\ 7 & 2 \end{pmatrix}^{k-2}\!\begin{pmatrix} 17 \\ 5 \end{pmatrix}, \quad
+  \per\bigl(Q(G_{3k}^{\mathrm{chain}})\bigr) = (21,\, 5)\!\begin{pmatrix} 28 & 7 \\ 7 & 2 \end{pmatrix}^{k-2}\!\begin{pmatrix} 21 \\ 5 \end{pmatrix},
 \end{equation}
-In particular, $K_n$ does not minimize $\Phi(G)$ among connected unweighted graphs of order $n \ge 12$.
+so $\lim_{k \to \infty} \Phi(G_{3k}^{\mathrm{chain}})^{1/(3k)} = \bigl(\frac{13 + \sqrt{170}}{15 + \sqrt{218}}\bigr)^{1/3} \approx 0.956394$, crossing below $\Phi(K_{3k})$ at $k = 4$ ($n = 12$) with $\Phi(G_{12}^{\mathrm{chain}}) = \frac{106445}{206389} \approx 0.515749 < 0.522457 \approx \frac{387366057}{741431525} = \Phi(K_{12})$.
+\item Let $T_q^{(4)}$ ($q \ge 2$, $n = 4q$) be the connected $K_4$-hub star formed by joining one fixed vertex $u_0$ of a central $K_4$ by $q - 1$ single bridge edges to one vertex of each of $q - 1$ leaf copies of $K_4$ (so $T_2^{(4)} = K_4 \text{---} K_4$). Then
+\begin{equation}\label{eq:k4star}
+  \Phi\bigl(T_q^{(4)}\bigr) = \frac{(34q + 86)\cdot 154^{q-1} + 1156(q - 1)\cdot 154^{q-2}}{(38q + 130)\cdot 206^{q-1} + 1444(q - 1)\cdot 206^{q-2}} = \frac{17}{19}\left(\frac{77}{103}\right)^{q-1}\!\bigl(1 + O(q^{-1})\bigr),
+\end{equation}
+giving $\Phi(T_3^{(4)}) = \frac{6839}{15553} \approx 0.439722 < \Phi(G_{12}^{\mathrm{chain}}) < \Phi(K_{12})$ at $n = 12$ and proving unconditionally that $\beta_{\mathrm{conn}} = \liminf_{n \to \infty} \Phi_{\mathrm{conn}}(n)^{1/n} \le (77/103)^{1/4} \approx 0.92985103$.
+\end{itemize}
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-(1) Write $L(K_n) = (n-1)I_n - (J_n - I_n) = n I_n - J_n$ and $Q(K_n) = (n-2)I_n + J_n$, where $J_n$ is the all-ones matrix. For any $\alpha, \beta \in \mathbb{R}$ and $\sigma \in S_n$, expanding $\prod_{i=1}^n (\alpha \mathbf{1}_{\sigma(i)=i} + \beta)$ over subsets $S \subseteq \{i : \sigma(i) = i\}$ of size $m = |S|$ counts $(n - m)!$ permutations fixing $S$, giving $\per(\alpha I_n + \beta J_n) = \sum_{m=0}^n \binom{n}{m} \alpha^m \beta^{n-m} (n - m)! = n! \sum_{m=0}^n \alpha^m \beta^{n-m} / m!$. Specializing $(\alpha, \beta) = (n, -1)$ and $(n - 2, 1)$ gives~\eqref{eq:knclosed}.
+(1) Writing $L(K_n) = n I_n - J_n$ and $Q(K_n) = (n - 2)I_n + J_n$, expanding $\per(\alpha I_n + \beta J_n)$ by the number $m$ of fixed points chosen from $\alpha I_n$ gives $\sum_{m=0}^n \binom{n}{m}\alpha^m \beta^{n-m}(n - m)! = n!\sum_{m=0}^n \alpha^m \beta^{n-m}/m!$, proving~\eqref{eq:knclosed}. Taylor's integral remainder for $e^{-n}$ around~$0$ yields
+\[
+  e^{-n} - \sum_{m=0}^n \frac{(-n)^m}{m!} = \frac{(-1)^{n+1}n^{n+1}}{n!}\int_0^1 e^{-n(u - \ln(1 - u))}\,\mathrm{d}u;
+\]
+Laplace's method at $u = 0$ ($u - \ln(1-u) = 2u + \frac{1}{2}u^2 + \dots$) and Stirling's formula give $\frac{1}{n!}\per(L(K_n)) = \frac{e^n}{2\sqrt{2\pi n}}\bigl(1 - \frac{1}{3n} + O(n^{-2})\bigr)$. For $Y \sim \operatorname{Pois}(\lambda)$ with $\lambda = n - 2$ (sum of $n - 2$ i.i.d.\ $\operatorname{Pois}(1)$ variables, standardized jump $1/\sqrt{\lambda}$), $e^{-\lambda}\sum_{m=0}^n \lambda^m / m! = \mathbb{P}(Y \le \lambda + 2)$ equals $\frac{1}{2}\bigl(1 + \frac{16}{3\sqrt{2\pi n}} + O(n^{-1})\bigr)$ by Esseen's one-term lattice Central Limit Theorem expansion ($z = 2/\sqrt{\lambda}$ plus lattice continuity shift $+1/(2\sqrt{\lambda})$ and skewness term $+\frac{1 - z^2}{6\sqrt{\lambda}} = +\frac{1}{6\sqrt{\lambda}} + O(n^{-3/2})$, summing to $(2 + \frac{1}{2} + \frac{1}{6})/\sqrt{\lambda} = \frac{8}{3\sqrt{n}} + O(n^{-1})$), yielding~\eqref{eq:knasymp}. Furthermore, $e^{-u} \ge 1 - u$ on $[0, 1]$ gives $\int_0^1 (1 - u)^m e^{-mu}\,\mathrm{d}u \ge \frac{1}{2m+1}$ for all $m \ge 13$; combined with $\sum_{k=0}^m (m - 2)^k / k! < e^{m-2}$ and Robbins' bound $m! < \sqrt{2\pi m}\, m^m e^{-m + 1/(12m)}$, this yields $\Phi(K_m) > \frac{e^2 m}{(2m + 1)\sqrt{2\pi m}\, e^{1/(12m)}} - e^{2 - 2m} > \frac{7}{5\sqrt{m}} > (3/4)^{(m-3)/3} \ge f(m)$ for all $m \ge 13$, while exact evaluation confirms $\Phi(K_m) > f(m)$ for $6 \le m \le 12$. Strict local exchanges eliminate $2$-parts ($2+2, 2+3, 2+4, 2+5$), repeated $4$'s ($4+4$: $\frac{25}{49} > \frac{185}{368}$), repeated $5$'s ($5+5$: $\frac{34225}{76176} > \frac{45}{112}$), and $4+5$ ($\frac{925}{1932} > \frac{27}{64}$), proving all-order clique-partition uniqueness.
 
-For~\eqref{eq:knasymp}, Taylor's integral remainder for $e^{-n}$ around $0$ gives $e^{-n} - \sum_{m=0}^n \frac{(-n)^m}{m!} = \frac{1}{n!}\int_0^{-n} (-n - s)^n e^s\,\mathrm{d}s = \frac{(-1)^{n+1} n^{n+1}}{n!} \int_0^1 (1 - u)^n e^{-n u}\,\mathrm{d}u$. Writing $(1 - u)e^{-u} = e^{-\psi(u)}$ with $\psi(u) = u - \ln(1 - u) = 2u + \frac{1}{2}u^2 + \frac{1}{3}u^3 + \dots$ on $[0, 1)$, Laplace's method at $u = 0$ yields $\int_0^1 e^{-n\psi(u)}\,\mathrm{d}u = \frac{1}{2n}\bigl(1 - \frac{1}{4n} + O(n^{-2})\bigr)$; multiplying by $\frac{n^{n+1}}{n!} = \frac{e^n \sqrt{n}}{\sqrt{2\pi}}\bigl(1 - \frac{1}{12n} + O(n^{-2})\bigr)$ and neglecting the $e^{-n}$ term gives $\frac{1}{n!}\per(L(K_n)) = \frac{e^n}{2\sqrt{2\pi n}}\bigl(1 - \frac{1}{3n} + O(n^{-2})\bigr)$. For the denominator, let $Y \sim \operatorname{Pois}(\lambda)$ with $\lambda = n - 2$; then $e^{-\lambda} \sum_{m=0}^n \frac{\lambda^m}{m!} = \mathbb{P}(Y \le \lambda + 2)$. By the skewness-corrected Edgeworth expansion of $\operatorname{Pois}(\lambda)$ ($\mathbb{E}[Y] = \lambda$, $\operatorname{Var}(Y) = \lambda$, third cumulant $\kappa_3 = \lambda$, continuity correction $+1/2$ at integer cutoff $\lambda + 2$, so normalized cutoff $z = 2.5/\sqrt{\lambda}$ and Edgeworth correction $-\frac{\kappa_3}{6\lambda^{3/2}}(z^2 - 1)\phi(z) \sim +\frac{1}{6\sqrt{2\pi \lambda}}$), one obtains $\mathbb{P}(Y \le \lambda + 2) = \frac{1}{2} + \frac{5/2 + 1/6}{\sqrt{2\pi n}} + O(n^{-1}) = \frac{1}{2}\bigl(1 + \frac{16}{3\sqrt{2\pi n}} + O(n^{-1})\bigr)$. Dividing $\frac{1}{n!}\per(L(K_n))$ by $\frac{1}{n!} e^{n-2}\mathbb{P}(Y \le n)$ yields~\eqref{eq:knasymp}.
+(2) Exhaustive orbit-certified exact integer Ryser evaluation over all $1 + 2 + 6 + 21 + 112 + 853 + 11{,}117 = 12{,}112$ connected simple-graph isomorphism classes for $2 \le n \le 8$ (\code{anc/verify\_laplacian\_frustration.py}, Table~\ref{tab:census}) establishes uniqueness of $K_n$ for $2 \le n \le 7$ and~\eqref{eq:n8cross} at $n = 8$.
 
-(2) Exact integer Ryser evaluation on $G_{12}^{\mathrm{chain}}$ and $K_{12}$ (\code{anc/verify\_laplacian\_frustration.py}) gives $\per(L(G_{12}^{\mathrm{chain}})) = 212{,}890$, $\per(Q(G_{12}^{\mathrm{chain}})) = 412{,}778$, $\per(L(K_{12})) = 4{,}363{,}291{,}266{,}048$, and $\per(Q(K_{12})) = 8{,}351{,}484{,}697{,}600$, confirming~\eqref{eq:chain12}. (Attaching a single triangle by one bridge edge to a $k$-triangle chain multiplies $\Phi$ by approximately $0.793 < 1$ per added triangle, exponentially outpacing the $O(n^{-1/2})$ decay of $\Phi(K_n)$ by $n = 12$.)
+(3) Every bridge $e = \{u, v\}$ in $D \mp W$ cannot belong to a cycle of length $\ge 3$, so permutations either avoid $e$ or match $e$ as a $2$-cycle of weight $(\mp 1)^2 = +1$. In $G_{3k}^{\mathrm{chain}}$, end triangles have degrees $(2, 2, 3)$: full permanent $19 \mp 2 \in \{17, 21\}$, and permanent without the degree-$3$ bridge vertex equal to $\per\left(\begin{smallmatrix}2 & \mp 1\\ \mp 1 & 2\end{smallmatrix}\right) = 5$. Each internal triangle has degrees $(3, 2, 3)$: full permanent $26 \mp 2 \in \{24, 28\}$; deleting one degree-$3$ vertex gives $\per\left(\begin{smallmatrix}3 & \mp 1\\ \mp 1 & 2\end{smallmatrix}\right) = 7$; deleting both degree-$3$ vertices leaves $(2)$, giving the $2 \times 2$ transfer matrices $M_-, M_+$ in~\eqref{eq:tm} with Perron eigenvalues $13 + \sqrt{170}$ and $15 + \sqrt{218}$. At $k = 4$, $(17, 5)M_-^2(17, 5)^T = 212{,}890$ and $(21, 5)M_+^2(21, 5)^T = 412{,}778$, giving $\frac{106445}{206389}$.
+
+Similarly, in $T_q^{(4)}$, each of the $q - 1$ leaf copies of $K_4$ has degrees $(4, 3, 3, 3)$, with full permanents $(154, 206)$ ($154/206 = 77/103$) and $(3, 3, 3)$-triangle sub-permanents $(34, 38)$ when its bridge vertex is removed. The central $K_4$ has degree $3 + (q - 1) = q + 2$ at $u_0$ and degree~$3$ at its other three vertices; cofactor expansion at $u_0$ from $(120, 168)$ at $q = 1$ gives $(34q + 86,\, 38q + 130)$ when $u_0$ is unmatched to leaves, and $(34, 38)$ when $u_0$ is matched along one of the $q - 1$ leaf bridges, proving~\eqref{eq:k4star}. Padding $T_q^{(4)}$ by $r \in \{0, 1, 2, 3\}$ pendant edges at $u_0$ defines $T_q^{(4), r}$ on $n = 4q + r$ vertices with $\Phi(T_q^{(4), r}) = \frac{(34q + 68r + 86)154^{q-1} + 1156(q - 1)154^{q-2}}{(38q + 76r + 130)206^{q-1} + 1444(q - 1)206^{q-2}}$, which satisfies $\Phi(T_q^{(4), r}) < \Phi(K_{4q+r})$ by direct evaluation for $3 \le q \le 5$ ($12 \le n \le 23$) and via $\Phi(T_q^{(4), r}) < \frac{15}{14}(77/103)^{q-1} < \frac{7}{5\sqrt{4q+r}} < \Phi(K_{4q+r})$ for all $q \ge 6$, while $\Phi(K_4 \text{---} K_5) = \frac{72443}{137685} < \Phi(K_9)$, $\Phi(K_5 \text{---} K_5) = \frac{1690361}{3459825} < \Phi(K_{10})$, and $\Phi(K_4\text{-hub}(K_4, K_3)) = \frac{33626}{70313} < \Phi(K_{11})$ cover $n \in \{9, 10, 11\}$, proving $K_n$ fails to minimize $\Phi$ among connected simple graphs for every $n \ge 8$ and extending $\limsup \le (77/103)^{1/4}$ across all residue classes $n = 4q + r$ (\code{connected\_phase\_transition\_n8\_and\_n12} verifies why single-bridge $K_4$-leaves $(77/103)^{1/4} \approx 0.92985$ strictly beat $K_5$-leaves $(201/289)^{1/5} \approx 0.92995$ and $K_3$-leaves $(17/21)^{1/3} \approx 0.93199$).
 \end{proof}
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_frustration_spectrum.pdf}
-\caption{\textbf{(a)} Comparison of the single-clique frustration ratio $\Phi(K_n)$ (orange), the conjectured clique-partition floor $f(n)$ (blue), the exponential envelope $(3/4)^{n/3}$ (dashed), the second-smallest simple-graph value at each order $3 \le n \le 7$ (teal), and the connected $12$-vertex bridged $4$-triangle chain $\Phi(G_{12}^{\mathrm{chain}}) = 106445/206389 < \Phi(K_{12})$ (crimson). \textbf{(b)} Continuous $n = 4$ slices starting from bipartite $C_4$ ($t = 0$, $\Phi = 1$): adding both diagonals equally ($a = x = t$, blue) reaches the unique global minimum $f(4) = 5/7$ at $t = 1$ ($K_4$), whereas adding one chord ($a = t, x = 0$, teal) passes through the diamond $K_4 - e$ at $\Phi = 15/19$.}
+\caption{\textbf{(a)} Single-clique ratio $\Phi(K_n)$ (orange), conjectured clique-partition floor $f(n)$ (blue), universal envelope $(3/4)^{n/3}$ (dashed), second-smallest simple-graph value for $3 \le n \le 8$ (teal), connected $K_4$-hub stars $T_2^{(4)} = K_4 \text{---} K_4$ ($\Phi_{\mathrm{conn}}(8) = 3109/5485 < \Phi(K_8)$) and $T_3^{(4)}$ ($6839/15553$ at $n = 12$, crimson), and connected $4$-triangle chain $G_{12}^{\mathrm{chain}}$ ($106445/206389$, purple). \textbf{(b)} Continuous weighted slices: $n = 4$ chords from $C_4$ ($t = 0$) to $K_4$ ($5/7$, blue) and $K_4 - e$ ($15/19$, teal), alongside blade-weighted windmills $Wd(3, m; 1, t)$ ($\Phi \equiv 3/4$, purple).}
 \label{fig:spectrum}
 \end{figure}
 
 \begin{table}[ht]
 \centering
-\caption{Orbit-certified exact rational census of Conjecture~\ref{conj:main} over all simple graphs for $2 \le n \le 7$ (\code{anc/verify\_laplacian\_frustration.py}, \code{anc/certificate\_frustration.json}). Completeness at each order $n$ is certified by checking $\sum_{[G]} n!/|\Aut(G)| = 2^{\binom{n}{2}}$.}
+\caption{Orbit-certified exact rational census over all simple graphs for $2 \le n \le 8$ (\code{anc/verify\_laplacian\_frustration.py}, \code{anc/certificate\_frustration.json}), reporting both global ($\min \Phi = f(n)$) and connected ($\Phi_{\mathrm{conn}}(n)$) unique minimizers. Completeness at each order $n$ is certified by $\sum_{[G]} n!/|\Aut(G)| = 2^{\binom{n}{2}}$.}
 \label{tab:census}
 \smallskip
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}rrrrrrlll@{}}
+\begin{tabular}{@{}rrrrrrllll@{}}
 \toprule
-$n$ & Classes & $\sum \frac{n!}{|\Aut|}$ & No-iso.\ cls. & No-iso.\ labeled & Bip.\ cls. & $\min \Phi(G) = f(n)$ & Unique minimizer & 2nd smallest $\Phi$ \\
+$n$ & Classes & $\sum \frac{n!}{|\Aut|}$ & No-iso. & Conn. & Bip. & $\min \Phi(G) = f(n)$ (minimizer) & 2nd smallest $\Phi$ & $\Phi_{\mathrm{conn}}(n)$ (conn.\ min.) \\
 \midrule
-$2$ & $2$ & $2$ & $1$ & $1$ & $1$ & $1$ & $K_2$ & --- \\
-$3$ & $4$ & $8$ & $2$ & $4$ & $1$ & $3/4 = 0.7500$ & $K_3$ & $1$ ($P_3$) \\
-$4$ & $11$ & $64$ & $7$ & $41$ & $4$ & $5/7 \approx 0.7143$ & $K_4$ & $15/19 \approx 0.7895$ \\
-$5$ & $34$ & $1{,}024$ & $23$ & $768$ & $6$ & $185/276 \approx 0.6703$ & $K_5$ & $74/105 \approx 0.7048$ \\
-$6$ & $156$ & $32{,}768$ & $122$ & $27{,}449$ & $22$ & $9/16 = 0.5625$ & $2K_3$ & $279/437 \approx 0.6384$ \\
-$7$ & $1{,}044$ & $2{,}097{,}152$ & $888$ & $1{,}887{,}284$ & $53$ & $15/28 \approx 0.5357$ & $K_3 \sqcup K_4$ & $45/76 \approx 0.5921$ \\
+$2$ & $2$ & $2$ & $1$ & $1$ & $1$ & $1$ ($K_2$) & --- & $1$ ($K_2$) \\
+$3$ & $4$ & $8$ & $2$ & $2$ & $1$ & $3/4 = 0.7500$ ($K_3$) & $1$ ($P_3$) & $3/4$ ($K_3$) \\
+$4$ & $11$ & $64$ & $7$ & $6$ & $4$ & $5/7 \approx 0.7143$ ($K_4$) & $15/19$ ($K_4 - e$) & $5/7$ ($K_4$) \\
+$5$ & $34$ & $1{,}024$ & $23$ & $21$ & $6$ & $185/276 \approx 0.6703$ ($K_5$) & $74/105$ ($K_5 - e$) & $185/276$ ($K_5$) \\
+$6$ & $156$ & $32{,}768$ & $122$ & $112$ & $22$ & $9/16 = 0.5625$ ($2K_3$) & $279/437$ ($K_6$) & $279/437 \approx 0.6384$ ($K_6$) \\
+$7$ & $1{,}044$ & $2{,}097{,}152$ & $888$ & $853$ & $53$ & $15/28 \approx 0.5357$ ($K_3 \sqcup K_4$) & $45/76$ ($K_3 \sqcup (K_4-e)$) & $33047/54020 \approx 0.6118$ ($K_7$) \\
+$8$ & $12{,}346$ & $268{,}435{,}456$ & $11{,}302$ & $11{,}117$ & $215$ & $185/368 \approx 0.5027$ ($K_3 \sqcup K_5$) & $25/49 \approx 0.5102$ ($2K_4$) & $3109/5485 \approx 0.5668$ ($K_4 \text{---} K_4$) \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\begin{theorem}[Spectral and triangle-count non-determination and $n \le 7$ exact census]\label{thm:srg}
+\begin{theorem}[Spectral and triangle-count non-determination and $n \le 8$ exact census]\label{thm:srg}
 \begin{enumerate}
-\item \emph{Cospectral separation on $\operatorname{SRG}(16, 6, 2, 2)$:} Let $\mathrm{Rook}_{4\times 4} = K_4 \square K_4$ and $\mathrm{Shrikhande}$~\cite{Shrikhande1959} be the unique pair of non-isomorphic strongly regular graphs with parameters $(16, 6, 2, 2)$. Both graphs are $6$-regular on $16$ vertices, share the exact adjacency spectrum $\{6^{(1)}, 2^{(6)}, (-2)^{(9)}\}$ (hence identical $L$- and $Q$-spectra) and the same number of triangles ($32$), yet
+\item \emph{Cospectral separation on $\operatorname{SRG}(16, 6, 2, 2)$:} Let $\mathrm{Rook}_{4\times 4} = K_4 \square K_4$ and $\mathrm{Shrikhande}$~\cite{Shrikhande1959} be the unique pair of non-isomorphic strongly regular graphs with parameters $(16, 6, 2, 2)$. Both are $6$-regular on $16$ vertices with identical adjacency spectrum $\{6^{(1)}, 2^{(6)}, (-2)^{(9)}\}$ (hence identical $L$-, $Q$-, and $P$-spectra) and $32$ triangles, yet
 \begin{align*}
   \Phi(\mathrm{Rook}_{4\times 4}) &= \frac{7{,}585{,}657{,}577{,}472}{12{,}626{,}380{,}603{,}392} = \frac{308{,}661{,}197}{513{,}768{,}742} \approx 0.600778466589,\\
   \Phi(\mathrm{Shrikhande}) &= \frac{7{,}582{,}872{,}207{,}360}{12{,}622{,}306{,}615{,}296} = \frac{308{,}547{,}860}{513{,}602{,}971} \approx 0.600751703985,
 \end{align*}
-both strictly exceeding $f(16) = \frac{5}{7}(3/4)^4 = \frac{405}{1792} \approx 0.22600446$. Thus $\Phi(G)$ is not a spectral invariant of $(L(G), Q(G))$, even when supplemented by vertex degrees and triangle count.
-\item \emph{Orbit-certified exact census for $2 \le n \le 7$:} Across all $1{,}043$ non-isomorphic simple graphs without isolated vertices on $2 \le n \le 7$ vertices (accounting for $1{,}915{,}547$ labeled no-isolate graphs out of $2{,}131{,}018$ total labeled graphs; Table~\ref{tab:census}), $\Phi(G) \ge f(n)$ holds in every case, and for $3 \le n \le 7$ equality holds solely for $K_3, K_4, K_5, 2K_3$, and $K_3 \sqcup K_4$.
+both strictly above $f(16) = \frac{5}{7}(3/4)^4 = \frac{405}{1792} \approx 0.22600446$. Thus $\Phi(G)$ is not determined by the $(L, Q, P)$-spectra, vertex degrees, and triangle count.
+\item \emph{Orbit-certified exact census for $2 \le n \le 8$:} Across all $12{,}345$ non-isomorphic simple graphs without isolated vertices on $2 \le n \le 8$ vertices (accounting for $254{,}438{,}028$ labeled no-isolate graphs out of $270{,}566{,}474$ total labeled simple graphs; Table~\ref{tab:census}), $\Phi(G) \ge f(n)$ holds in every case, and for $3 \le n \le 8$ equality holds solely for $K_3, K_4, K_5, 2K_3, K_3 \sqcup K_4$, and $K_3 \sqcup K_5$.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-In any $\operatorname{SRG}(16, 6, 2, 2)$, adjacency satisfies $A^2 = 6I_{16} + 2A + 2(J_{16} - I_{16} - A) = 4I_{16} + 2J_{16}$, fixing the eigenvalues $6$ (multiplicity~$1$), $2$ (multiplicity~$6$), and $-2$ (multiplicity~$9$), as well as $\frac{1}{6}\operatorname{Tr}(A^3) = 32$ triangles; the differing ratios arise from fourth- and higher-order clique/4-cycle overlaps ($\mathrm{Rook}_{4\times 4}$ contains eight $K_4$'s whereas $\mathrm{Shrikhande}$ is $K_4$-free). Both exact rational ratios in~(1) and the orbit-stabilizer bijection $\sum_{i=1}^{c(n)} n!/|\Aut(G_i)| = 2^{\binom{n}{2}}$ for distinct $S_n$-canonical bitmasks $G_1, \dots, G_{c(n)}$ in~(2) are verified in exact integer arithmetic by \code{anc/verify\_laplacian\_frustration.py}.
+In any $\operatorname{SRG}(16, 6, 2, 2)$, $A^2 = 4I_{16} + 2J_{16}$ fixes spectrum $\{6^{(1)}, 2^{(6)}, (-2)^{(9)}\}$ and $\frac{1}{6}\operatorname{Tr}(A^3) = 32$ triangles ($\mathrm{Rook}_{4\times 4}$ contains eight $K_4$'s whereas $\mathrm{Shrikhande}$ is $K_4$-free). Both exact rational ratios in~(1) and the orbit-stabilizer bijection $\sum_{i=1}^{c(n)} n!/|\Aut(G_i)| = 2^{\binom{n}{2}}$ across distinct $S_n$-canonical bitmasks in~(2) are verified in exact integer arithmetic by \code{anc/verify\_laplacian\_frustration.py}.
 \end{proof}
 
 \section{Lean 4.35.0 Formalization and Two-Way Open-Problem Protocol}\label{sec:lean}
 
-The repository package \code{anc/lean/} (\code{LaplacianFrustration}, Lean~4.35.0 core \code{Init} only~\cite{Lean4}) formalizes Conjecture~\ref{conj:main} as the proposition \code{LaplacianPermanentFrustrationConjecture} over \code{Rat} and proves $23$ supporting theorems with zero custom axioms (\code{anc/lean/AxiomAudit.lean} confirms every theorem depends at most on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}). Table~\ref{tab:ledger} maps each manuscript claim to its Lean declaration and scope.
+The package \code{anc/lean/} (\code{LaplacianFrustration}, Lean~4.35.0 core \code{Init} only~\cite{Lean4}) formalizes Conjecture~\ref{conj:main} as \code{LaplacianPermanentFrustrationConjecture} over \code{Rat} and proves $29$ supporting theorems with zero custom axioms (\code{anc/lean/AxiomAudit.lean} confirms dependence solely on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, or zero axioms; Appendix~\ref{app:audit}). Table~\ref{tab:ledger} maps each manuscript claim to its Lean declaration and scope.
 
 \begin{table}[ht]
 \centering
@@ -393,34 +475,34 @@ The repository package \code{anc/lean/} (\code{LaplacianFrustration}, Lean~4.35.
 \label{tab:ledger}
 \smallskip
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}p{0.23\textwidth}p{0.28\textwidth}p{0.25\textwidth}p{0.24\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.29\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
 \toprule
 Manuscript Claim & Lean 4.35.0 Declaration & Formalized / Checked Domain & Open Boundary / Non-Claims \\
 \midrule
-Conjecture~\ref{conj:main} statement \& $K_2..K_6$ values & \code{LaplacianPermanent\allowbreak FrustrationConjecture}, \code{unit\_clique\_permanents\_n2\_to\_n6} & General $n \times n$ permanent over \code{Rat}; kernel evaluation of $K_2..K_6$ \& $f(n)^3 \ge (3/4)^n$. & Open for general weighted graphs of order $n \ge 5$ outside pseudoforests. \\
+Conjecture~\ref{conj:main} statement \& $K_2..K_6$ values & \code{LaplacianPermanent\allowbreak FrustrationConjecture}, \code{unit\_clique\_permanents\_n2\_to\_n6} & General $n \times n$ permanent over \code{Rat}; kernel evaluation of $K_2..K_6$ \& $f(n)^3 \ge (3/4)^n$. & Open for general weighted graphs of order $n \ge 5$ outside cacti. \\
 \addlinespace[2.5pt]
 Theorem~\ref{thm:gibbs}(3)--(4): Exponential floor \& $C_3$ collapse & \code{frustrationFloor\_cube\_ge\_three\_quarters\_pow}, \code{directed\_c3\_collapse} & All $n \ge 2$ via $(n \bmod 3)$ induction; exact $3 \times 3$ permanent $\per(I_3 - C_3) = 0$. & Bargmann--Fock Gaussian integral~\eqref{eq:fock} proved analytically in Section~\ref{sec:gibbs}. \\
 \addlinespace[2.5pt]
-Theorem~\ref{thm:unicyclic}(1)--(2): Weighted $n = 3$ \& unicyclic polynomials & \code{conjecture\_n3\_weighted}, \code{conjecture\_n3\_eq\_iff}, \code{unicyclic\_triangle\_matching\_bound}, \code{unicyclic\_pentagon\_matching\_bound} & All $a,b,c \in \mathbb{Z}_{\ge 0}$ (homogeneity lifts to $\mathbb{Q}_{\ge 0}$, density to $\mathbb{R}_{\ge 0}$); $0 \le 2p \le q$ matching bounds. & Forest factorization~\eqref{eq:zfact} and AM--GM $\pi_C \le 2^{-k}$ proved analytically in Section~\ref{sec:unicyclic}. \\
+Theorem~\ref{thm:cactus} \& Prop.~\ref{prop:windmill}: Weighted $n=3$, cacti, windmills & \code{conjecture\_n3\_weighted}, \code{conjecture\_n3\_eq\_iff}, \code{cactus\_triangle\_inductive\_step}, \code{cactus\_pentagon\_inductive\_step}, \code{bowtie\_weighted\_permanent\_identities} & Exact $n=3$ SOS; universal cross-multiplied cactus step ($\kappa=14, 82$); weighted bowtie \& $m$-blade windmill $3/4$ invariance. & Block-cut tree leaf selection and AM--GM $\hat{\pi}_C \le 2^{-k}$ proved analytically in Section~\ref{sec:cactus}. \\
 \addlinespace[2.5pt]
-Theorem~\ref{thm:n4}(1): Weighted $n = 4$ bound \& $c K_4$ equality & \code{conjecture\_n4\_weighted}, \code{conjecture\_n4\_eq\_iff}, \code{Q3\_artin\_identity}, \code{Q4\_artin\_identity} & Unconditional on all $(a,b,c,x,y,z) \in \mathbb{Z}_{\ge 0}^6$ (hence $\mathbb{Q}_{\ge 0}^6$, and $\mathbb{R}_{\ge 0}^6$ by continuity; equality on $\mathbb{Q}_{\ge 0}^6$). & Real irrational equality uses continuity of $Q_2$ on $x > 0$ and positivity of $4A_2 Q_4$ at $x = 0$. \\
+Theorem~\ref{thm:n4}: Weighted $n = 4$ bound \& $c K_4$ equality & \code{conjecture\_n4\_weighted}, \code{conjecture\_n4\_eq\_iff}, \code{Q3\_artin\_identity}, \code{Q4\_artin\_identity} & Unconditional on all $(a,b,c,x,y,z) \in \mathbb{Z}_{\ge 0}^6$ (hence $\mathbb{Q}_{\ge 0}^6$, and $\mathbb{R}_{\ge 0}^6$ by continuity; equality on $\mathbb{Q}_{\ge 0}^6$). & Real irrational equality uses positive definiteness of $Q_2$ on $x > 0$ and $Q_4 > 0$ at $x = 0$. \\
 \addlinespace[2.5pt]
-Theorem~\ref{thm:n4}(2): Hilbert non-SOS octic at $n = 4$ & \code{hilbert\_dual\_nonneg\_on\_all\_parity\_blocks}, \code{hilbert\_dual\_strictly\_neg\_on\_P4} & Exact square decompositions of $\Lambda$ on all surviving $\mathbb{F}_2^6$ blocks and $\Lambda(P_4) = -24 < 0$. & Degree/parity support elimination proved analytically in Section~\ref{sec:n4}. \\
+Theorem~\ref{thm:nonsos}: Hilbert non-SOS at $n=4, 5$ \& all $3 \nmid n$ & \code{hilbert\_dual\_nonneg\_on\_all\_parity\_blocks}, \code{hilbert\_dual\_strictly\_neg\_on\_P4}, \code{hilbert\_dual\_n5\_nonneg\_on\_all\_parity\_blocks}, \code{hilbert\_dual\_n5\_strictly\_neg\_on\_P5} & Square decompositions of $\Lambda_4$ and $\Lambda_5$ on all surviving parity blocks; $\Lambda_4(H_4)=-24$, $\Lambda_5(H_5)=-2180$; Python checks all $382$ $H_5$ blocks. & Support elimination and $v^{2d}$-padding lift proved in Section~\ref{sec:n4}; SOS status of $H_6$ ($3 \mid n$) remains open. \\
 \addlinespace[2.5pt]
-Theorems~\ref{thm:kn}--\ref{thm:srg}: $n=12$ crossing, $\operatorname{SRG}(16,6,2,2)$, $n \le 7$ census & \code{clique\_splitting\_strict\_inequalities} + Python exact integer Ryser \& orbit check & Exact rational permanents on $K_2..K_{12}$, $G_{12}^{\mathrm{chain}}$, Rook/Shrikhande, and all $1{,}043$ classes ($n \le 7$). & Unweighted census covers $n \le 7$; weighted $n = 5$ ($185/276$) is the first open weighted order. \\
+Theorems~\ref{thm:kn}--\ref{thm:srg}: $n=8$ crossing, $T_q^{(4)}$, $\operatorname{SRG}$, $n \le 8$ census & \code{clique\_splitting\_strict\_inequalities}, \code{connected\_phase\_transition\_n8\_and\_n12} + Python Ryser \& orbit check & Exact evaluations \& orderings at $n=8, 12$, bridged-$K_4$ rate dominance, Rook/Shrikhande, and all $12{,}345$ classes ($n \le 8$). & Unweighted census covers $n \le 8$; weighted $n = 5$ ($185/276$) and Question~\ref{ques:conn} ($\beta_{\mathrm{conn}}$) remain open. \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\textbf{Two-way resolution protocol for the open problem ($n \ge 5$).} Because Conjecture~\ref{conj:main} makes a sharp universal prediction over an explicit semi-algebraic domain at every order $n \ge 5$, both refutation and partial or complete confirmation admit unambiguous machine verification:
+\textbf{Two-way resolution protocol for the open problems.} Both Conjecture~\ref{conj:main} ($n \ge 5$ outside cacti) and Question~\ref{ques:conn} admit direct machine verification:
 \begin{itemize}
-\item \emph{Refutation witness:} Exhibit an integer $n \ge 5$ and a symmetric zero-diagonal rational matrix $W \in \mathbb{Q}_{\ge 0}^{n \times n}$ with positive row sums $d_i > 0$ such that exact rational permanent evaluation yields $\per(D - W) < f(n)\per(D + W)$ (or equality $\per(D - W) = f(n)\per(D + W)$ on a graph not decomposing into equilateral cliques from $\{K_3, K_4, K_5\}$).
-\item \emph{Next-milestone or full proof:} At $n = 5$ ($10$ edge variables), prove $276\per(D - W) - 185\per(D + W) \ge 0$ for all admissible weighted $5$-vertex graphs (for example via an Artin multiplier certificate generalizing Theorem~\ref{thm:n4}(1)), or prove the universal lower bound $\Phi(G) \ge (3/4)^{n/3}$ (or $\Phi(G) \ge f(n)$) for all admissible weighted graphs of order $n \ge 2$ in Lean~4 for the proposition \code{LaplacianPermanent\allowbreak FrustrationConjecture}.
+\item \emph{Refutation witness:} Exhibit $n \ge 5$ and a symmetric zero-diagonal rational matrix $W \in \mathbb{Q}_{\ge 0}^{n \times n}$ with positive row sums $d_i > 0$ such that exact rational permanent evaluation yields $\per(D - W) < f(n)\per(D + W)$ (or equality outside $\{K_3, K_4, K_5\}$ equilateral clique partitions); for Question~\ref{ques:conn}, exhibit a connected simple-graph family with $\Phi(G)^{1/|V|} < (77/103)^{1/4}$ asymptotically.
+\item \emph{Next-milestone or full proof:} At $n = 5$ ($10$ edge variables, where Theorem~\ref{thm:nonsos}(2) rules out direct polynomial SOS), construct an Artin rational-denominator SOS certificate proving $276\per(D - W) \ge 185\per(D + W)$ across all weighted $5$-vertex graphs, or prove \code{LaplacianPermanent\allowbreak FrustrationConjecture} (or the universal floor $\Phi(G) \ge (3/4)^{n/3}$) in Lean~4.
 \end{itemize}
 
 \subsection*{Code and verification archive}
-The Lean~4.35.0 formalization, recorded axiom audit, committed computational certificate, SHA-256 manifest (Appendix~\ref{app:audit}), and read-only standard-library Python verifier are archived at \href{https://doi.org/10.5281/zenodo.25205728}{doi:10.5281/\allowbreak zenodo.\allowbreak 25205728} and \url{https://github.com/tommac/laplacian-permanent-frustration}.
+The baseline \code{v1.0.0} archive is available at Zenodo (\href{https://doi.org/10.5281/zenodo.25205728}{doi:\allowbreak 10.5281/\allowbreak zenodo.\allowbreak 25205728}) and on GitHub (\href{https://github.com/tommac/laplacian-permanent-frustration}{github.com/\allowbreak tommac/\allowbreak laplacian-\allowbreak permanent-\allowbreak frustration}). The expanded Lean~4.35.0 package ($30$ audited declarations), computational certificate ($2 \le n \le 8$), SHA-256 manifest (Appendix~\ref{app:audit}), and zero-dependency Python~3 verifier are included in \code{anc/}.
 
 \appendix
 \section{Artifact SHA-256 Manifest and Lean 4.35.0 Theorem Signatures}\label{app:audit}
@@ -428,57 +510,45 @@ The Lean~4.35.0 formalization, recorded axiom audit, committed computational cer
 {\scriptsize
 \begin{verbatim}
 # anc/MANIFEST.sha256.txt (verified read-only by verify_laplacian_frustration.py)
-f957f1292d5c4fdad5bc6ee46f71c4e75e5f34a27f4516637e83f677b3bbdf42  certificate_frustration.json
-d7d4fba542505103871364a018f430218a7f0a64d370cfb88e19dbdb1d125e77  lean/LaplacianFrustration/Basic.lean
-4e0665a10fd10ba4615c4c7d68aa73495430d8a6960770bd97aa364fdf353a6d  lean/AxiomAudit.lean
-66bf726d5476960b27ea4b75ecdb56cc0d50e62c8cb71c1df3d5aac4425d5f91  lean/AxiomAudit-output.txt
+4c7be7264d82aded964b72af24c28166eb0f83f713d76e9c091f5e3b048a21ff  certificate_frustration.json
+fbd542df7ccf7b697320fd2d3f6328a4989f62ad45372ddda5d6ae10984aea94  lean/LaplacianFrustration/Basic.lean
+5df1b4788bdc20118c62f30e07c38ea58e223022ad686d70e78d9b092012c1fe  lean/AxiomAudit.lean
+e59915de3905aa0f176bc404a938ffbfafa1d062b02afb659724b739acca2544  lean/AxiomAudit-output.txt
 
-# Exported declarations in namespace LaplacianFrustration (Lean 4.35.0, core Init):
+# 30 exported declarations audited in anc/lean/AxiomAudit.lean (Lean 4.35.0, core Init):
 def LaplacianPermanentFrustrationConjecture : Prop :=
   forall (n : Nat) (W : Nat -> Nat -> Rat), IsAdmissibleWeightedGraph n W ->
     frustrationFloor n * permanent n (signlessLaplacianMat n W) <=
       permanent n (laplacianMat n W)
 theorem unit_clique_permanents_n2_to_n6
-theorem conjecture_n2_exact (w : Int) :
-  per2 w (-w) (-w) w = 2 * w ^ 2 /\ per2 w w w w = 2 * w ^ 2
-theorem directed_c3_collapse :
-  per3 1 (-1) 0 0 1 (-1) (-1) 0 1 = 0 /\ per3 1 1 0 0 1 1 1 0 1 = 2
-theorem gap3_sos_identity (a b c : Int) :
-  4 * lapPer3 a b c - 3 * signlessLapPer3 a b c =
-    2 * (c * (a - b) ^ 2 + b * (a - c) ^ 2 + a * (b - c) ^ 2)
-theorem conjecture_n3_weighted (a b c : Int) (ha : 0 <= a) (hb : 0 <= b) (hc : 0 <= c) :
-  3 * signlessLapPer3 a b c <= 4 * lapPer3 a b c
-theorem conjecture_n3_eq_iff (a b c : Int) (ha : 0 <= a) (hb : 0 <= b) (hc : 0 <= c)
-  (hd1 : 0 < a + b) (hd2 : 0 < a + c) (hd3 : 0 < b + c) :
-  4 * lapPer3 a b c = 3 * signlessLapPer3 a b c <-> (a = b /\ b = c)
-theorem unicyclic_triangle_matching_bound (p q : Int) (hp : 0 <= p) (hbound : 2 * p <= q)
-theorem unicyclic_pentagon_matching_bound (p q : Int) (hp : 0 <= p) (hbound : 2 * p <= q)
-theorem gap4_eq_two_P4 (a b c x y z : Int) :
-  7 * lapPer4 a b c x y z - 5 * signlessLapPer4 a b c x y z = 2 * P4 a b c x y z
+theorem conjecture_n2_exact (w : Int)
+theorem directed_c3_collapse
+theorem gap3_sos_identity (a b c : Int)
+theorem conjecture_n3_weighted (a b c : Int)
+theorem conjecture_n3_eq_iff (a b c : Int)
+theorem unicyclic_triangle_matching_bound (p q : Int)
+theorem unicyclic_pentagon_matching_bound (p q : Int)
+theorem gap4_eq_two_P4 (a b c x y z : Int)
 theorem P4_edge_symmetries (a b c x y z : Int)
-theorem P4_shift_identity (x da db dc dy dz : Int) :
-  P4 (x + da) (x + db) (x + dc) x (x + dy) (x + dz) =
-    Q2 da db dc dy dz * x ^ 2 + Q3 da db dc dy dz * x + Q4 da db dc dy dz
+theorem P4_shift_identity (x da db dc dy dz : Int)
 theorem Q2_nonneg_and_zero_iff (da db dc dy dz : Int)
 theorem Q3_artin_identity (da b c y z : Int)
 theorem Q3_nonneg (da b c y z : Int)
-  (hda : 0 <= da) (hb : 0 <= b) (hc : 0 <= c) (hy : 0 <= y) (hz : 0 <= z)
 theorem Q4_artin_identity (da b c y z : Int)
 theorem Q4_nonneg (da b c y z : Int)
-  (hda : 0 <= da) (hb : 0 <= b) (hc : 0 <= c) (hy : 0 <= y) (hz : 0 <= z)
-theorem Q4_pos_when_min_zero_and_pos_deg (da b c y z : Int) ... : 0 < Q4 da b c y z
+theorem Q4_pos_when_min_zero_and_pos_deg (da b c y z : Int)
 theorem conjecture_n4_weighted (a b c x y z : Int)
-  (ha : 0 <= a) (hb : 0 <= b) (hc : 0 <= c) (hx : 0 <= x) (hy : 0 <= y) (hz : 0 <= z) :
-  5 * signlessLapPer4 a b c x y z <= 7 * lapPer4 a b c x y z
-theorem conjecture_n4_eq_iff (a b c x y z : Int) ... :
-  7 * lapPer4 a b c x y z = 5 * signlessLapPer4 a b c x y z <->
-    (a = x /\ b = x /\ c = x /\ y = x /\ z = x)
+theorem conjecture_n4_eq_iff (a b c x y z : Int)
 theorem hilbert_dual_nonneg_on_all_parity_blocks
-  (a1 a2 a3 bc bx by_ gb gc gy gz d4 dPaw : Int)
 theorem hilbert_dual_strictly_neg_on_P4 : dualValueOnP4 = -24 /\ dualValueOnP4 < 0
 theorem clique_splitting_strict_inequalities
-theorem frustrationFloor_cube_ge_three_quarters_pow (n : Nat) (hn : 2 <= n) :
-  (frustrationFloorDen n) ^ 3 * 3 ^ n <= (frustrationFloorNum n) ^ 3 * 4 ^ n
+theorem frustrationFloor_cube_ge_three_quarters_pow (n : Nat) (hn : 2 <= n)
+theorem cactus_triangle_inductive_step (a1 a0 A B piC L0t Q0t L0p Q0p gNum gDen : Int)
+theorem cactus_pentagon_inductive_step (a1 a0 A B piC L0t Q0t L0p Q0p gNum gDen : Int)
+theorem bowtie_weighted_permanent_identities (c1 c2 C P : Int) (m : Nat)
+theorem hilbert_dual_n5_nonneg_on_all_parity_blocks
+theorem hilbert_dual_n5_strictly_neg_on_P5 : dualValueOnP5 = -2180 /\ dualValueOnP5 < 0
+theorem connected_phase_transition_n8_and_n12
 \end{verbatim}
 }
 

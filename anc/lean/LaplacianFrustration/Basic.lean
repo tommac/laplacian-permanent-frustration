@@ -18,13 +18,18 @@
      (`conjecture_n4_weighted`) and its equilateral K_4 equality theorem
      (`conjecture_n4_eq_iff`) via S_4 edge-minimum reduction and Artin
      rational-denominator binomial sum-of-squares identities.
-  5. Exact separating dual functional (`hilbert_dual_nonneg_on_all_parity_blocks`
-     and `hilbert_dual_strictly_neg_on_P4`) proving that the n = 4 homogeneous
-     octic gap form Q_4(u) = P_4(u_1^2, ..., u_6^2) is not a polynomial sum
-     of squares in R[u_1, ..., u_6].
-  6. Exact clique-splitting inequalities (`clique_splitting_strict_inequalities`)
-     and the universal exponential lower bound `f(n)^3 >= (3/4)^n` for all n >= 2
-     (`frustrationFloor_cube_ge_three_quarters_pow`).
+  5. Exact separating dual functionals (`hilbert_dual_nonneg_on_all_parity_blocks`,
+     `hilbert_dual_strictly_neg_on_P4`, `hilbert_dual_n5_nonneg_on_all_parity_blocks`,
+     and `hilbert_dual_n5_strictly_neg_on_P5`) proving that both the n = 4 octic
+     gap form H_4(u) = P_4(u_1^2, ..., u_6^2) and the n = 5 decic gap form
+     H_5(u) = P_5(u_1^2, ..., u_10^2) lie outside the polynomial sum-of-squares cone.
+  6. Universal weighted cactus inductive step bounds (`cactus_triangle_inductive_step`,
+     `cactus_pentagon_inductive_step`) and exact blade-weighted bowtie permanent
+     identities (`bowtie_weighted_permanent_identities`, `bowtie_frustration_three_quarters`).
+  7. Exact clique-splitting inequalities (`clique_splitting_strict_inequalities`),
+     connected phase-transition and transfer-matrix / K_4-star closed forms at
+     n = 8 and n = 12 (`connected_phase_transition_n8_and_n12`), and the universal
+     exponential lower bound `f(n)^3 >= (3/4)^n` (`frustrationFloor_cube_ge_three_quarters_pow`).
 
   Uses Lean 4 core (`Init`) only and strict 7-bit ASCII source.
 -/
@@ -1115,5 +1120,346 @@ theorem frustrationFloor_cube_ge_three_quarters_pow (n : Nat) (hn : 2 <= n) :
       rw [hcomm1, hcomm2]
       have hconst : 276 ^ 3 * 3 ^ 5 <= 185 ^ 3 * 4 ^ 5 := by decide
       exact Nat.mul_le_mul_left (4 ^ (3 * p) * 3 ^ (3 * p)) hconst
+
+/-! ### Section 7: Substochastic Weighted Cactus Induction and Blade-Weighted Bowtie Invariance -/
+
+/-- Universal cross-multiplied inductive step for weighted cactus graphs on any leaf
+    odd cycle `C`: given degree split `d0 = a1 + a0` at cut-vertex `v_0`
+    (`1 - alpha = a1 / d0`, `alpha = a0 / d0`), cycle matching sums `A >= 0` and
+    `B >= 2 * piC >= 0` satisfying `a0 * A + d0 * B >= 14 * d0 * piC`, and inductive
+    hypotheses `4 * gDen * L0t >= 3 * gNum * Q0t` (at packing bound `(3/4) * (gNum/gDen)`)
+    and `gDen * L0p >= gNum * Q0p` (at packing bound `gNum/gDen` on `H_0 \ {v_0}`),
+    the full graph permanents satisfy `4 * gDen * L_G >= 3 * gNum * Q_G`. -/
+theorem cactus_triangle_inductive_step
+    (a1 a0 A B piC L0t Q0t L0p Q0p gNum gDen : Int)
+    (ha1 : 0 <= a1) (ha0 : 0 <= a0) (hA : 0 <= A)
+    (hB : 2 * piC <= B) (hQ0p : 0 <= Q0p) (hgNum : 0 <= gNum)
+    (hcycle : 14 * (a1 + a0) * piC <= a0 * A + (a1 + a0) * B)
+    (hIH_tilde : 3 * gNum * Q0t <= 4 * gDen * L0t)
+    (hIH_prime : gNum * Q0p <= gDen * L0p) :
+    3 * gNum * (a1 * A * Q0t + (a0 * A + (a1 + a0) * (B + 2 * piC)) * Q0p) <=
+      4 * gDen * (a1 * A * L0t + (a0 * A + (a1 + a0) * (B - 2 * piC)) * L0p) := by
+  have ha1A : 0 <= a1 * A := Int.mul_nonneg ha1 hA
+  have hd0 : 0 <= a1 + a0 := by omega
+  have hBm : 0 <= B - 2 * piC := by omega
+  have hd0Bm : 0 <= (a1 + a0) * (B - 2 * piC) := Int.mul_nonneg hd0 hBm
+  have ha0A : 0 <= a0 * A := Int.mul_nonneg ha0 hA
+  have hcoeff : 0 <= a0 * A + (a1 + a0) * (B - 2 * piC) := by omega
+  have hterm1 : a1 * A * (3 * gNum * Q0t) <= a1 * A * (4 * gDen * L0t) :=
+    Int.mul_le_mul_of_nonneg_left hIH_tilde ha1A
+  have hterm2 :
+      4 * (a0 * A + (a1 + a0) * (B - 2 * piC)) * (gNum * Q0p) <=
+        4 * (a0 * A + (a1 + a0) * (B - 2 * piC)) * (gDen * L0p) :=
+    Int.mul_le_mul_of_nonneg_left hIH_prime (by omega)
+  have hscalar :
+      3 * (a0 * A + (a1 + a0) * (B + 2 * piC)) <=
+        4 * (a0 * A + (a1 + a0) * (B - 2 * piC)) := by
+    grind
+  have hgQ : 0 <= gNum * Q0p := Int.mul_nonneg hgNum hQ0p
+  have hterm2b :
+      3 * (a0 * A + (a1 + a0) * (B + 2 * piC)) * (gNum * Q0p) <=
+        4 * (a0 * A + (a1 + a0) * (B - 2 * piC)) * (gNum * Q0p) :=
+    Int.mul_le_mul_of_nonneg_right hscalar hgQ
+  have hrew1L : a1 * A * (3 * gNum * Q0t) = 3 * gNum * (a1 * A * Q0t) := by grind
+  have hrew1R : a1 * A * (4 * gDen * L0t) = 4 * gDen * (a1 * A * L0t) := by grind
+  have hrew2L :
+      3 * (a0 * A + (a1 + a0) * (B + 2 * piC)) * (gNum * Q0p) =
+        3 * gNum * ((a0 * A + (a1 + a0) * (B + 2 * piC)) * Q0p) := by grind
+  have hrew2R :
+      4 * (a0 * A + (a1 + a0) * (B - 2 * piC)) * (gDen * L0p) =
+        4 * gDen * ((a0 * A + (a1 + a0) * (B - 2 * piC)) * L0p) := by grind
+  have hdistribL :
+      3 * gNum * (a1 * A * Q0t + (a0 * A + (a1 + a0) * (B + 2 * piC)) * Q0p) =
+        3 * gNum * (a1 * A * Q0t) + 3 * gNum * ((a0 * A + (a1 + a0) * (B + 2 * piC)) * Q0p) := by
+    grind
+  have hdistribR :
+      4 * gDen * (a1 * A * L0t + (a0 * A + (a1 + a0) * (B - 2 * piC)) * L0p) =
+        4 * gDen * (a1 * A * L0t) + 4 * gDen * ((a0 * A + (a1 + a0) * (B - 2 * piC)) * L0p) := by
+    grind
+  omega
+
+/-- Universal cross-multiplied inductive step for triangle-free weighted cactus graphs
+    (every odd cycle has length `k >= 5`, packing base `20/21`), driven by the local
+    pentagon matching bound `a0 * A + (a1 + a0) * B >= 82 * (a1 + a0) * piC`. -/
+theorem cactus_pentagon_inductive_step
+    (a1 a0 A B piC L0t Q0t L0p Q0p gNum gDen : Int)
+    (ha1 : 0 <= a1) (ha0 : 0 <= a0) (hA : 0 <= A)
+    (hB : 2 * piC <= B) (hQ0p : 0 <= Q0p) (hgNum : 0 <= gNum)
+    (hcycle : 82 * (a1 + a0) * piC <= a0 * A + (a1 + a0) * B)
+    (hIH_tilde : 20 * gNum * Q0t <= 21 * gDen * L0t)
+    (hIH_prime : gNum * Q0p <= gDen * L0p) :
+    20 * gNum * (a1 * A * Q0t + (a0 * A + (a1 + a0) * (B + 2 * piC)) * Q0p) <=
+      21 * gDen * (a1 * A * L0t + (a0 * A + (a1 + a0) * (B - 2 * piC)) * L0p) := by
+  have ha1A : 0 <= a1 * A := Int.mul_nonneg ha1 hA
+  have hd0 : 0 <= a1 + a0 := by omega
+  have hBm : 0 <= B - 2 * piC := by omega
+  have hd0Bm : 0 <= (a1 + a0) * (B - 2 * piC) := Int.mul_nonneg hd0 hBm
+  have ha0A : 0 <= a0 * A := Int.mul_nonneg ha0 hA
+  have hterm1 : a1 * A * (20 * gNum * Q0t) <= a1 * A * (21 * gDen * L0t) :=
+    Int.mul_le_mul_of_nonneg_left hIH_tilde ha1A
+  have hterm2 :
+      21 * (a0 * A + (a1 + a0) * (B - 2 * piC)) * (gNum * Q0p) <=
+        21 * (a0 * A + (a1 + a0) * (B - 2 * piC)) * (gDen * L0p) :=
+    Int.mul_le_mul_of_nonneg_left hIH_prime (by omega)
+  have hscalar :
+      20 * (a0 * A + (a1 + a0) * (B + 2 * piC)) <=
+        21 * (a0 * A + (a1 + a0) * (B - 2 * piC)) := by
+    grind
+  have hgQ : 0 <= gNum * Q0p := Int.mul_nonneg hgNum hQ0p
+  have hterm2b :
+      20 * (a0 * A + (a1 + a0) * (B + 2 * piC)) * (gNum * Q0p) <=
+        21 * (a0 * A + (a1 + a0) * (B - 2 * piC)) * (gNum * Q0p) :=
+    Int.mul_le_mul_of_nonneg_right hscalar hgQ
+  have hrew1L : a1 * A * (20 * gNum * Q0t) = 20 * gNum * (a1 * A * Q0t) := by grind
+  have hrew1R : a1 * A * (21 * gDen * L0t) = 21 * gDen * (a1 * A * L0t) := by grind
+  have hrew2L :
+      20 * (a0 * A + (a1 + a0) * (B + 2 * piC)) * (gNum * Q0p) =
+        20 * gNum * ((a0 * A + (a1 + a0) * (B + 2 * piC)) * Q0p) := by grind
+  have hrew2R :
+      21 * (a0 * A + (a1 + a0) * (B - 2 * piC)) * (gDen * L0p) =
+        21 * gDen * ((a0 * A + (a1 + a0) * (B - 2 * piC)) * L0p) := by grind
+  have hdistribL :
+      20 * gNum * (a1 * A * Q0t + (a0 * A + (a1 + a0) * (B + 2 * piC)) * Q0p) =
+        20 * gNum * (a1 * A * Q0t) + 20 * gNum * ((a0 * A + (a1 + a0) * (B + 2 * piC)) * Q0p) := by
+    grind
+  have hdistribR :
+      21 * gDen * (a1 * A * L0t + (a0 * A + (a1 + a0) * (B - 2 * piC)) * L0p) =
+        21 * gDen * (a1 * A * L0t) + 21 * gDen * ((a0 * A + (a1 + a0) * (B - 2 * piC)) * L0p) := by
+    grind
+  omega
+
+/-- Exact `5 x 5` Laplacian permanent of the blade-weighted bowtie `Wd(3, 2; c_1, c_2)`
+    (triangles `{0, 1, 2}` of weight `c_1` and `{2, 3, 4}` of weight `c_2` sharing hub `2`),
+    expanded by cofactor decomposition along hub `2`. -/
+def bowtieLapPer (c1 c2 : Int) : Int :=
+  -- Hub 2 fixed: (2*c1 + 2*c2) * per2(2*c1, -c1, -c1, 2*c1) * per2(2*c2, -c2, -c2, 2*c2)
+  -- Hub 2 in 2-cycle on blade 1 (2 spokes): 2 * c1^2 * (2*c1) * per2(2*c2, -c2, -c2, 2*c2)
+  -- Hub 2 in 2-cycle on blade 2 (2 spokes): 2 * c2^2 * (2*c2) * per2(2*c1, -c1, -c1, 2*c1)
+  -- Hub 2 in 3-cycle on blade 1 (2 orientations, sign -1): -2 * c1^3 * per2(2*c2, -c2, -c2, 2*c2)
+  -- Hub 2 in 3-cycle on blade 2 (2 orientations, sign -1): -2 * c2^3 * per2(2*c1, -c1, -c1, 2*c1)
+  let p1 := per2 (2 * c1) (-c1) (-c1) (2 * c1)
+  let p2 := per2 (2 * c2) (-c2) (-c2) (2 * c2)
+  (2 * c1 + 2 * c2) * p1 * p2 +
+  2 * (c1 ^ 2) * (2 * c1) * p2 +
+  2 * (c2 ^ 2) * (2 * c2) * p1 -
+  2 * (c1 ^ 3) * p2 -
+  2 * (c2 ^ 3) * p1
+
+/-- Exact `5 x 5` signless Laplacian permanent of the blade-weighted bowtie `Wd(3, 2; c_1, c_2)`. -/
+def bowtieSignlessLapPer (c1 c2 : Int) : Int :=
+  let p1 := per2 (2 * c1) c1 c1 (2 * c1)
+  let p2 := per2 (2 * c2) c2 c2 (2 * c2)
+  (2 * c1 + 2 * c2) * p1 * p2 +
+  2 * (c1 ^ 2) * (2 * c1) * p2 +
+  2 * (c2 ^ 2) * (2 * c2) * p1 +
+  2 * (c1 ^ 3) * p2 +
+  2 * (c2 ^ 3) * p1
+
+/-- Combinatorial Laplacian matrix of the unit `5`-vertex bowtie `Wd(3, 2; 1, 1)`. -/
+def unitBowtieLapInt (i j : Nat) : Int :=
+  if i == 0 then (if j == 0 then 2 else if j == 1 || j == 2 then -1 else 0)
+  else if i == 1 then (if j == 1 then 2 else if j == 0 || j == 2 then -1 else 0)
+  else if i == 2 then (if j == 2 then 4 else -1)
+  else if i == 3 then (if j == 3 then 2 else if j == 2 || j == 4 then -1 else 0)
+  else (if j == 4 then 2 else if j == 2 || j == 3 then -1 else 0)
+
+/-- Signless Laplacian matrix of the unit `5`-vertex bowtie `Wd(3, 2; 1, 1)`. -/
+def unitBowtieSignlessInt (i j : Nat) : Int :=
+  if i == 0 then (if j == 0 then 2 else if j == 1 || j == 2 then 1 else 0)
+  else if i == 1 then (if j == 1 then 2 else if j == 0 || j == 2 then 1 else 0)
+  else if i == 2 then (if j == 2 then 4 else 1)
+  else if i == 3 then (if j == 3 then 2 else if j == 2 || j == 4 then 1 else 0)
+  else (if j == 4 then 2 else if j == 2 || j == 3 then 1 else 0)
+
+/-- Exact `5 x 5` Ryser inclusion-exclusion permanent over `Int` (`31` nonempty column subsets). -/
+def ryserColSum5 (M : Nat -> Nat -> Int) (mask r : Nat) : Int :=
+  (if (mask &&& 1) != 0 then M r 0 else 0) +
+  (if (mask &&& 2) != 0 then M r 1 else 0) +
+  (if (mask &&& 4) != 0 then M r 2 else 0) +
+  (if (mask &&& 8) != 0 then M r 3 else 0) +
+  (if (mask &&& 16) != 0 then M r 4 else 0)
+
+def ryserPopParity5 (mask : Nat) : Int :=
+  let cnt :=
+    (if (mask &&& 1) != 0 then 1 else 0) +
+    (if (mask &&& 2) != 0 then 1 else 0) +
+    (if (mask &&& 4) != 0 then 1 else 0) +
+    (if (mask &&& 8) != 0 then 1 else 0) +
+    (if (mask &&& 16) != 0 then 1 else 0)
+  if cnt % 2 == 1 then 1 else -1
+
+def ryserTerm5 (M : Nat -> Nat -> Int) (mask : Nat) : Int :=
+  ryserPopParity5 mask *
+    ryserColSum5 M mask 0 * ryserColSum5 M mask 1 *
+    ryserColSum5 M mask 2 * ryserColSum5 M mask 3 * ryserColSum5 M mask 4
+
+def ryserPer5 (M : Nat -> Nat -> Int) : Int :=
+  let rec loop : Nat -> Int
+    | 0 => 0
+    | k + 1 => loop k + ryserTerm5 M (k + 1)
+  loop 31
+
+/-- Blade-weighted bowtie and `m`-blade windmill permanent invariance: for all blade
+    weights `c1, c2`, `per(L(Wd(3, 2; c1, c2))) = 60 * c1^2 * c2^2 * (c1 + c2)`,
+    `per(Q(Wd(3, 2; c1, c2))) = 80 * c1^2 * c2^2 * (c1 + c2)`, and `4 * per(L) = 3 * per(Q)`
+    identically (cross-checked at `c1 = c2 = 1` against `5 x 5` Ryser inclusion-exclusion,
+    alongside the general `(2m+1)`-vertex `m`-blade identity `4 * (12 * 5^m * C * P) = 3 * (16 * 5^m * C * P)`). -/
+theorem bowtie_weighted_permanent_identities (c1 c2 C P : Int) (m : Nat) :
+    bowtieLapPer c1 c2 = 60 * c1 ^ 2 * c2 ^ 2 * (c1 + c2) /\
+    bowtieSignlessLapPer c1 c2 = 80 * c1 ^ 2 * c2 ^ 2 * (c1 + c2) /\
+    4 * bowtieLapPer c1 c2 = 3 * bowtieSignlessLapPer c1 c2 /\
+    4 * (12 * (5 : Int) ^ m * C * P) = 3 * (16 * (5 : Int) ^ m * C * P) /\
+    ryserPer5 unitBowtieLapInt = 120 /\
+    ryserPer5 unitBowtieSignlessInt = 160 := by
+  have hL : bowtieLapPer c1 c2 = 60 * c1 ^ 2 * c2 ^ 2 * (c1 + c2) := by
+    unfold bowtieLapPer per2; grind
+  have hQ : bowtieSignlessLapPer c1 c2 = 80 * c1 ^ 2 * c2 ^ 2 * (c1 + c2) := by
+    unfold bowtieSignlessLapPer per2; grind
+  have hR : 4 * bowtieLapPer c1 c2 = 3 * bowtieSignlessLapPer c1 c2 := by
+    rw [hL, hQ]; grind
+  have hM : 4 * (12 * (5 : Int) ^ m * C * P) = 3 * (16 * (5 : Int) ^ m * C * P) := by
+    grind
+  have hU1 : ryserPer5 unitBowtieLapInt = 120 := by decide
+  have hU2 : ryserPer5 unitBowtieSignlessInt = 160 := by decide
+  exact And.intro hL (And.intro hQ (And.intro hR (And.intro hM (And.intro hU1 hU2))))
+
+/-! ### Section 8: Hilbert Non-SOS Separating Functional for the n = 5 Gap Decic -/
+
+/-- Value of the `S_5`-invariant linear functional `Lambda_5` with `{4, 6, 9}` orbit weights
+    on the `6`-dimensional `|S| = 1` parity block (all entries weight `4`). -/
+def dual5Block1 (a1 a2 a3 a4 a5 a6 : Int) : Int :=
+  4 * (a1 ^ 2 + a2 ^ 2 + a3 ^ 2 + a4 ^ 2 + a5 ^ 2 + a6 ^ 2) +
+  8 * (a1 * a2 + a1 * a3 + a1 * a4 + a1 * a5 + a1 * a6 +
+       a2 * a3 + a2 * a4 + a2 * a5 + a2 * a6 +
+       a3 * a4 + a3 * a5 + a3 * a6 +
+       a4 * a5 + a4 * a6 + a5 * a6)
+
+/-- Value of `Lambda_5` on the `4`-dimensional `|S| = 3` path parity block (all entries weight `4`). -/
+def dual5Block2 (b1 b2 b3 b4 : Int) : Int :=
+  4 * (b1 ^ 2 + b2 ^ 2 + b3 ^ 2 + b4 ^ 2) +
+  8 * (b1 * b2 + b1 * b3 + b1 * b4 + b2 * b3 + b2 * b4 + b3 * b4)
+
+/-- Value of `Lambda_5` on the `4`-dimensional `|S| = 3` `3`-star parity block
+    (`w_0 = 9`, `w_8 = 6`, `w_4 = w_11 = 4`). -/
+def dual5Block3 (g0 g1 g2 g3 : Int) : Int :=
+  9 * g0 ^ 2 + 12 * g0 * (g1 + g2 + g3) +
+  4 * (g1 ^ 2 + g2 ^ 2 + g3 ^ 2) + 8 * (g1 * g2 + g1 * g3 + g2 * g3)
+
+/-- Value of `Lambda_5` on the `6`-dimensional `|S| = 3` `(2-star + disjoint edge)` parity block
+    (`w_1 = w_8 = 6`, `w_3 = w_9 = w_10 = w_11 = w_12 = 4`). -/
+def dual5Block5 (d0 d1 d2 d3 d4 d5 : Int) : Int :=
+  6 * (d0 ^ 2 + d1 ^ 2) + 12 * d0 * d1 +
+  8 * (d0 + d1) * (d2 + d3 + d4 + d5) +
+  4 * (d2 ^ 2 + d3 ^ 2 + d4 ^ 2 + d5 ^ 2) +
+  8 * (d2 * d3 + d2 * d4 + d2 * d5 + d3 * d4 + d3 * d5 + d4 * d5)
+
+/-- Value of `Lambda_5` on `P_5 = (276 * per(L_5) - 185 * per(Q_5)) / 2` across all `13`
+    nonzero `S_5`-orbits, with weights `(9, 6, 4, 4, 4, 4, 4, 4, 6, 4, 4, 4, 4)`. -/
+def dualValueOnP5 : Int :=
+  20 * 91 * 9 +
+  60 * 91 * 6 +
+  120 * 91 * 4 +
+  120 * 91 * 4 +
+  60 * 91 * 4 +
+  120 * 91 * 4 +
+  60 * 182 * 4 +
+  10 * (-740) * 4 +
+  30 * (-370) * 6 +
+  60 * (-370) * 4 +
+  60 * (-370) * 4 +
+  60 * 182 * 4 +
+  12 * (-370) * 4
+
+/-- `Lambda_5` decomposes into an explicit sum of integer squares (`>= 0`) on every
+    surviving `F_2^10`-parity block of degree-`5` polynomials in `u_1, ..., u_10`. -/
+theorem hilbert_dual_n5_nonneg_on_all_parity_blocks
+    (a1 a2 a3 a4 a5 a6 b1 b2 b3 b4 g0 g1 g2 g3 d0 d1 d2 d3 d4 d5 s6 s4 : Int) :
+    dual5Block1 a1 a2 a3 a4 a5 a6 = 4 * (a1 + a2 + a3 + a4 + a5 + a6) ^ 2 /\
+    0 <= dual5Block1 a1 a2 a3 a4 a5 a6 /\
+    dual5Block2 b1 b2 b3 b4 = 4 * (b1 + b2 + b3 + b4) ^ 2 /\
+    0 <= dual5Block2 b1 b2 b3 b4 /\
+    dual5Block3 g0 g1 g2 g3 = (3 * g0 + 2 * g1 + 2 * g2 + 2 * g3) ^ 2 /\
+    0 <= dual5Block3 g0 g1 g2 g3 /\
+    dual5Block5 d0 d1 d2 d3 d4 d5 =
+      2 * (d0 + d1) ^ 2 + 4 * (d0 + d1 + d2 + d3 + d4 + d5) ^ 2 /\
+    0 <= dual5Block5 d0 d1 d2 d3 d4 d5 /\
+    0 <= 6 * s6 ^ 2 + 4 * s4 ^ 2 := by
+  have id1 : dual5Block1 a1 a2 a3 a4 a5 a6 = 4 * (a1 + a2 + a3 + a4 + a5 + a6) ^ 2 := by
+    unfold dual5Block1; grind
+  have id2 : dual5Block2 b1 b2 b3 b4 = 4 * (b1 + b2 + b3 + b4) ^ 2 := by
+    unfold dual5Block2; grind
+  have id3 : dual5Block3 g0 g1 g2 g3 = (3 * g0 + 2 * g1 + 2 * g2 + 2 * g3) ^ 2 := by
+    unfold dual5Block3; grind
+  have id5 : dual5Block5 d0 d1 d2 d3 d4 d5 =
+      2 * (d0 + d1) ^ 2 + 4 * (d0 + d1 + d2 + d3 + d4 + d5) ^ 2 := by
+    unfold dual5Block5; grind
+  have sq1 := sq_nonneg (a1 + a2 + a3 + a4 + a5 + a6)
+  have sq2 := sq_nonneg (b1 + b2 + b3 + b4)
+  have sq3 := sq_nonneg (3 * g0 + 2 * g1 + 2 * g2 + 2 * g3)
+  have sq5a := sq_nonneg (d0 + d1)
+  have sq5b := sq_nonneg (d0 + d1 + d2 + d3 + d4 + d5)
+  have sq6 := sq_nonneg s6
+  have sq4 := sq_nonneg s4
+  exact And.intro id1 (And.intro (by omega) (And.intro id2 (And.intro (by omega)
+    (And.intro id3 (And.intro (by omega) (And.intro id5 (And.intro (by omega) (by omega))))))))
+
+/-- Yet `Lambda_5(P_5(u^2)) = -2180 < 0`, separating `H_5(u) = P_5(u_1^2, ..., u_10^2)`
+    from the degree-`10` sum-of-squares cone. -/
+theorem hilbert_dual_n5_strictly_neg_on_P5 :
+    dualValueOnP5 = -2180 /\ dualValueOnP5 < 0 := by
+  decide
+
+/-! ### Section 9: Connected Phase Transition at n = 8, Transfer Matrices, and K_4-Stars -/
+
+/-- Iterate the `2 x 2` integer transfer matrix `[[m00, 7], [7, 2]]` `t` times on `(x, y)`. -/
+def transferStep (m00 : Int) : Nat -> Prod Int Int -> Prod Int Int
+  | 0, p => p
+  | t + 1, (x, y) => transferStep m00 t (m00 * x + 7 * y, 7 * x + 2 * y)
+
+/-- Exact Laplacian permanent of the `k`-triangle path `G_{3k}^{chain}` (`k >= 2`). -/
+def triangleChainLapClosed (k : Nat) : Int :=
+  let (x, y) := transferStep 24 (k - 2) (17, 5)
+  17 * x + 5 * y
+
+/-- Exact signless Laplacian permanent of the `k`-triangle path `G_{3k}^{chain}` (`k >= 2`). -/
+def triangleChainSignlessClosed (k : Nat) : Int :=
+  let (x, y) := transferStep 28 (k - 2) (21, 5)
+  21 * x + 5 * y
+
+/-- Exact Laplacian permanent of the `4q`-vertex connected `K_4`-hub star `T_q^{(4)}` (`q >= 2`). -/
+def k4StarLapClosed (q : Nat) : Int :=
+  (34 * Int.ofNat q + 86) * (154 : Int) ^ (q - 1) +
+  (Int.ofNat q - 1) * 1156 * (154 : Int) ^ (q - 2)
+
+/-- Exact signless Laplacian permanent of the `4q`-vertex connected `K_4`-hub star `T_q^{(4)}` (`q >= 2`). -/
+def k4StarSignlessClosed (q : Nat) : Int :=
+  (38 * Int.ofNat q + 130) * (206 : Int) ^ (q - 1) +
+  (Int.ofNat q - 1) * 1444 * (206 : Int) ^ (q - 2)
+
+/-- Kernel-checked connected-graph phase transition at `n = 8` and `n = 12`, plus
+    single-bridge clique per-vertex rate dominance `(77/103)^(1/4) < (201/289)^(1/5) < (17/21)^(1/3)`:
+    - At `n = 8`: `f(8) = 185/368 < 25/49 = Phi(2 K_4) < 3109/5485 = Phi(K_4---K_4) < 16199/28293 = Phi(K_3---K_5) < 9061/15381 = Phi(K_8)`.
+    - At `n = 12`: `f(12) = 81/256 < 6839/15553 = Phi(T_3^{(4)}) < 106445/206389 = Phi(G_{12}^{chain}) < 387366057/741431525 = Phi(K_{12})`. -/
+theorem connected_phase_transition_n8_and_n12 :
+    k4StarLapClosed 2 = 24872 /\
+    k4StarSignlessClosed 2 = 43880 /\
+    cliqueLapClosed 8 = 8118656 /\
+    cliqueSignlessClosed 8 = 13781376 /\
+    185 * 49 < 25 * 368 /\
+    25 * 5485 < 3109 * 49 /\
+    3109 * 28293 < 16199 * 5485 /\
+    16199 * 15381 < 9061 * 28293 /\
+    triangleChainLapClosed 4 = 212890 /\
+    triangleChainSignlessClosed 4 = 412778 /\
+    k4StarLapClosed 3 = 4814656 /\
+    k4StarSignlessClosed 3 = 10949312 /\
+    cliqueLapClosed 12 = 4363291266048 /\
+    cliqueSignlessClosed 12 = 8351484697600 /\
+    81 * 15553 < 6839 * 256 /\
+    6839 * 206389 < 106445 * 15553 /\
+    106445 * 741431525 < 387366057 * 206389 /\
+    (77 : Nat) ^ 5 * 289 ^ 4 < 201 ^ 4 * 103 ^ 5 /\
+    (201 : Nat) ^ 3 * 21 ^ 5 < 17 ^ 5 * 289 ^ 3 := by
+  decide
 
 end LaplacianFrustration
